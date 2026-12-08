@@ -1,0 +1,9 @@
+{
+  "file": "assets/maps/sources/mbta-commuter-rail-lines-massgis.geojson.gz",
+  "sha256": "770157d6cea1fb68c32540c486c63c3318412a55e9df2fd70fe720264e17424e",
+  "url": "https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/AGOL/MBTA_Commuter_Rail/FeatureServer/3/query?where=1%3D1&outFields=*&outSR=4326&returnGeometry=true&orderByFields=OBJECTID&f=geojson",
+  "documentation": "https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/AGOL/MBTA_Commuter_Rail/FeatureServer",
+  "layer": "MBTA Commuter Rail Lines",
+  "attribution": "MassGIS (Bureau of Geographic Information), MassDOT / MBTA",
+  "retrieved": "2026-12-07"
+}

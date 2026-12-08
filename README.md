@@ -196,6 +196,12 @@ Nantucket, and surrounding states. These circles are enlarged click targets,
 not municipal boundaries. Every circle has a radius of 12 map units, so nearby
 town targets can overlap. In an overlap, the circle drawn on top receives the tap;
 the exposed portion of either circle remains clickable.
+Zooming in does not enlarge towns: each whole town (circle and dot, with its
+label's anchor) keeps its overview screen size, so it shrinks relative to the
+map. On narrow screens, where overview circles are tiny, they first grow to a
+14 px tap radius (`townScale` in `town-labels.js`). Target circles on every map
+are see-through (22% fill, 45% when solved), so borders, coastlines and rivers
+show beneath them.
 Names stay hidden until a correct guess or reveal checks off the town. Checked
 towns turn green and show their names near their circles, with placement
 chosen to avoid other labels and circles. Curated placements in `maps.js`
@@ -211,6 +217,27 @@ until the movement finishes, with a short pause before the next prompt.
 Manual zoom remains unrestricted by this automatic framing cap. Map-specific
 `focus` settings in `maps.js` override the shared viewport defaults; other maps
 retain their existing reveal behavior. Reduced-motion preferences skip animation.
+
+Reference rivers (Charles, Neponset, Connecticut, Housatonic, Merrimack) are
+USGS NHD main-stem centerlines, archived in
+`assets/maps/sources/nhd-massachusetts-river-flowlines.*`. Each is one continuous
+line, including through wide water, and continues into neighboring states. The
+Census coastline is generalized and fills small harbors, so a river mouth that
+falls inland (the Charles, in Boston's inner harbor) is extended to the nearest
+coastline point. The manifest's `riverMouths` records each extension.
+
+MBTA transit is drawn as a thin reference layer over the town circles. It shows
+the subway (Red Line with the Mattapan trolley, Orange, Blue, and Green lines)
+and the commuter rail in purple, all in official MBTA colors, with small nodes
+at subway stops and commuter rail stations. The Silver Line (bus rapid transit)
+and seasonal or special-event rail (CapeFLYER, Foxboro) are omitted. Sources are
+MassGIS's MBTA Rapid Transit and MBTA Commuter Rail layers, archived in
+`assets/maps/sources/mbta-*`. Lines and nodes keep a constant screen size at
+every zoom. Station nodes stay hidden until the camera is zoomed in to 4 CSS
+px per map unit (about 17 px per km, the SVG's `data-detail-scale`), when
+`viewport.js` adds a `show-detail` class and they fade in. The layer never takes clicks, so taps on a line or node reach the
+town underneath. The NYC maps use the same line style (`scripts/transit.mjs`)
+without station nodes.
 
 The roster is curated in `data/massachusetts-towns.json`. Barnstable's town hall
 is in Hyannis; Salisbury represents the municipality containing Salisbury Beach.

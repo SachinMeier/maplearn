@@ -6,12 +6,21 @@ const node = (tag, attrs = {}) => {
   for (const [key, value] of Object.entries(attrs)) el.setAttribute(key, value);
   return el;
 };
+// Towns keep their overview size relative to the screen as the camera zooms in,
+// so they shrink relative to the map. Small overview circles (narrow phones)
+// still grow until they reach a usable tap radius, then stop growing.
+export const MIN_TOWN_SCREEN_RADIUS = 14;
+export function townScale(scale, baseScale, radius) {
+  const target = Math.max(radius * baseScale, MIN_TOWN_SCREEN_RADIUS);
+  return Math.min(1, target / (radius * scale));
+}
 const intersection = (a, b) => Math.max(0, Math.min(a.x + a.width, b.x + b.width) - Math.max(a.x, b.x))
   * Math.max(0, Math.min(a.y + a.height, b.y + b.height) - Math.max(a.y, b.y));
 
 export class TownLabels {
-  constructor(svg, preferredPositions = {}) {
+  constructor(svg, preferredPositions = {}, { baseScale } = {}) {
     this.svg = svg;
+    this.baseScale = baseScale;
     this.labels = new Map();
     this.layer = node('g', { class: 'town-labels', 'pointer-events': 'none', 'aria-hidden': 'true' });
     svg.append(this.layer);
@@ -20,7 +29,7 @@ export class TownLabels {
     context.font = `600 ${size}px system-ui`;
     const towns = [...svg.querySelectorAll('[data-country]')].map(region => {
       const circle = region.querySelector('circle.hit-area');
-      return { code: region.dataset.country, name: region.getAttribute('aria-label'),
+      return { code: region.dataset.country, name: region.getAttribute('aria-label'), region,
         x: circle.cx.baseVal.value, y: circle.cy.baseVal.value, radius: circle.r.baseVal.value };
     });
     const occupied = [];
@@ -85,8 +94,10 @@ export class TownLabels {
       occupied.push(placement.box);
       this.placements.set(town.code, placement);
     }
+    this.towns = towns;
     this.observer = new MutationObserver(() => this.resize());
     this.observer.observe(svg, { attributes: true, attributeFilter: ['viewBox'] });
+    this.resize();
   }
 
   show(code) {
@@ -115,7 +126,7 @@ export class TownLabels {
       // its radius, meeting the circumference perpendicular to its tangent.
       const startX = x + radius * dx / distance;
       const startY = y + radius * dy / distance;
-      label.append(node('path', { class: 'town-leader', d: `M${startX},${startY}L${endX},${endY}`,
+      label.append(placement.leader = node('path', { class: 'town-leader', d: `M${startX},${startY}L${endX},${endY}`,
         fill: 'none', stroke: '#526050', 'stroke-width': .6, 'vector-effect': 'non-scaling-stroke' }));
     }
     ink.append(text); label.append(ink); this.layer.append(label);
@@ -126,14 +137,26 @@ export class TownLabels {
   resize() {
     const scale = this.svg.getScreenCTM()?.a;
     if (!scale) return;
-    for (const { ink, placement: { labelAnchor, size } } of this.labels.values()) {
-      // Shrink smoothly toward a 16px screen-size cap while retaining the
-      // original anchor and reserved space. No jumping between above/below.
+    const baseScale = this.baseScale?.() || scale;
+    const around = (x, y, k) => k === 1 ? null : `translate(${x} ${y}) scale(${k}) translate(${-x} ${-y})`;
+    const set = (element, transform) => transform ? element.setAttribute('transform', transform) : element.removeAttribute('transform');
+    // Scale each whole town (dashed target and dot) about its center. Hit
+    // testing follows the transform, so the clickable area shrinks with it.
+    for (const town of this.towns) set(town.region, around(town.x, town.y, townScale(scale, baseScale, town.radius)));
+    for (const { ink, placement } of this.labels.values()) {
+      const { labelAnchor: [ax, ay], size, x, y, radius, leader } = placement;
+      const k = townScale(scale, baseScale, radius);
+      // The label's near edge follows its shrinking circle; the text itself
+      // still eases toward a 16px screen-size cap. No jumping between sides.
       const factor = 1 / Math.pow(1 + (size * scale / 16) ** 4, .25);
-      const [x, y] = labelAnchor;
-      ink.setAttribute('transform', `translate(${x} ${y}) scale(${factor}) translate(${-x} ${-y})`);
+      const nx = x + (ax - x) * k, ny = y + (ay - y) * k;
+      ink.setAttribute('transform', `translate(${nx} ${ny}) scale(${factor}) translate(${-ax} ${-ay})`);
+      if (leader) set(leader, around(x, y, k));
     }
   }
 
-  destroy() { this.observer.disconnect(); this.layer.remove(); }
+  destroy() {
+    this.observer.disconnect(); this.layer.remove();
+    for (const town of this.towns) town.region.removeAttribute('transform');
+  }
 }

@@ -42,6 +42,11 @@ h1 { font-size: 34px; font-weight: 620; letter-spacing: -1px; margin: 0; }
 .map-surface [data-country].revealed { fill: var(--solved); }
 .map-surface .hit-area { fill: var(--land); fill-opacity: .35; stroke: #151a1b; stroke-width: 1; stroke-dasharray: 4 4; vector-effect: non-scaling-stroke; }
 .map-surface .solved .hit-area { fill: var(--solved); }
+/* Microstate and town target circles stay see-through on every map, solved or
+   not, so borders, coastlines, and rivers under them remain visible. The svg
+   selector outranks each map's own embedded opacity. */
+.map-surface svg .hit-area { fill-opacity: .22; }
+.map-surface svg .solved .hit-area, .map-surface svg .revealed .hit-area { fill-opacity: .45; }
 .map-surface .placeholder-label { fill: #334337; stroke: none; font-size: 12px; font-weight: 550; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
 .region-titles { pointer-events: none; }
 .region-title { font-family: system-ui, sans-serif; font-weight: 600; text-anchor: middle; stroke: none; fill: #172a2f; }
@@ -99,6 +104,15 @@ h1 { font-size: 34px; font-weight: 620; letter-spacing: -1px; margin: 0; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 @keyframes enter { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 @media (max-width: 600px) { .home { padding-top: max(54px, env(safe-area-inset-top)); }.home-header { margin-bottom: 40px; }.game-topbar { top: max(12px, env(safe-area-inset-top)); left: 12px; right: 12px; grid-template-columns: 48px minmax(0, 1fr) 48px; }.country-pill { min-height: 48px; padding: 11px 15px; gap: 12px; font-size: 14px; max-width: 100%; }.progress { padding-left: 12px; font-size: 12px; }.menu-button { width: 48px; height: 48px; }.menu-dialog { top: max(12px, env(safe-area-inset-top)); right: 12px; }.map-note { left: 12px; bottom: max(15px, env(safe-area-inset-bottom)); }.toast { top: max(88px, calc(env(safe-area-inset-top) + 72px)); } }
+/* Phones: the name pill and menu sit together at the bottom center, within thumb reach. */
+@media (max-width: 600px) {
+  .game-topbar { top: auto; bottom: max(16px, calc(env(safe-area-inset-bottom) + 8px)); display: flex; justify-content: center; align-items: center; gap: 10px; }
+  .country-pill { flex: 0 1 auto; }
+  .menu-button { flex-shrink: 0; }
+  .menu-dialog { inset: auto 0 max(76px, calc(env(safe-area-inset-bottom) + 68px)) 0; margin: 0 auto; width: min(280px, calc(100% - 24px)); }
+  .toast { top: auto; bottom: max(80px, calc(env(safe-area-inset-bottom) + 72px)); transform: translate(-50%, 5px); }
+  .map-note { bottom: auto; top: max(12px, env(safe-area-inset-top)); }
+}
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 
 .offline-help { color: var(--muted); font-size: 13px; line-height: 1.5; margin: -24px 0 24px; }
