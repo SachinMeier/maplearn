@@ -1,0 +1,11 @@
+{
+  "file": "assets/maps/sources/nhd-massachusetts-river-flowlines.geojson.gz",
+  "sha256": "f3c42f84f0b3348355ec29b3aefe34219f63fac4b9ecfe1571d25fbc71baf24d",
+  "url": "https://hydro.nationalmap.gov/arcgis/rest/services/nhd/MapServer/4/query?where=GNIS_NAME%20IN%20%28%27Charles%20River%27%2C%27Neponset%20River%27%2C%27Connecticut%20River%27%2C%27Housatonic%20River%27%2C%27Merrimack%20River%27%29&geometry=-73.65%2C41.17%2C-69.85%2C43.04&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=WBAREACOMI%2CGNIS_NAME%2CGNIS_ID%2CCOMID%2CFTYPE%2CFCODE%2CStreamOrde%2CLevelPathI%2CHydroseq%2CDnHydroseq%2CTerminalPa&outSR=4326&orderByFields=COMID&returnGeometry=true&f=geojson",
+  "layer": "NHD Flowline - Small Scale (NHDPlus V2, 1:100,000)",
+  "note": "Main-stem flowlines (one NHDPlus level path each) of the Charles, Neponset, Connecticut, Housatonic and Merrimack rivers within the map extent, in every state. ArtificialPath reaches carry the centerline through wide water.",
+  "documentation": "https://www.usgs.gov/national-hydrography/national-hydrography-dataset",
+  "attribution": "U.S. Geological Survey, National Hydrography Dataset (NHDPlus V2 medium resolution) via The National Map",
+  "license": "U.S. federal government public-domain data",
+  "retrieved": "2026-12-07"
+}

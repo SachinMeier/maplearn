@@ -50,11 +50,6 @@
     "microstate": false
   },
   {
-    "code": "bridge-plaza-brooklyn",
-    "name": "Bridge Plaza",
-    "microstate": false
-  },
-  {
     "code": "brighton-beach-brooklyn",
     "name": "Brighton Beach",
     "microstate": false
@@ -82,11 +77,6 @@
   {
     "code": "carroll-gardens-brooklyn",
     "name": "Carroll Gardens",
-    "microstate": false
-  },
-  {
-    "code": "city-line-brooklyn",
-    "name": "City Line",
     "microstate": false
   },
   {
@@ -185,11 +175,6 @@
     "microstate": false
   },
   {
-    "code": "fulton-ferry-brooklyn",
-    "name": "Fulton Ferry",
-    "microstate": false
-  },
-  {
     "code": "georgetown-brooklyn",
     "name": "Georgetown",
     "microstate": false
@@ -255,18 +240,8 @@
     "microstate": false
   },
   {
-    "code": "new-lots-brooklyn",
-    "name": "New Lots",
-    "microstate": false
-  },
-  {
     "code": "ocean-hill-brooklyn",
     "name": "Ocean Hill",
-    "microstate": false
-  },
-  {
-    "code": "pacific-park-brooklyn",
-    "name": "Pacific Park",
     "microstate": false
   },
   {
@@ -300,16 +275,6 @@
     "microstate": false
   },
   {
-    "code": "remsen-village-brooklyn",
-    "name": "Remsen Village",
-    "microstate": false
-  },
-  {
-    "code": "sea-gate-brooklyn",
-    "name": "Sea Gate",
-    "microstate": false
-  },
-  {
     "code": "sheepshead-bay-brooklyn",
     "name": "Sheepshead Bay",
     "microstate": false
@@ -322,11 +287,6 @@
   {
     "code": "south-williamsburg-brooklyn",
     "name": "South Williamsburg",
-    "microstate": false
-  },
-  {
-    "code": "southside-brooklyn",
-    "name": "Southside",
     "microstate": false
   },
   {
@@ -357,11 +317,6 @@
   {
     "code": "weeksville-brooklyn",
     "name": "Weeksville",
-    "microstate": false
-  },
-  {
-    "code": "white-sands-brooklyn",
-    "name": "White Sands",
     "microstate": false
   },
   {

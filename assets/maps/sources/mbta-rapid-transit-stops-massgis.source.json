@@ -1,0 +1,9 @@
+{
+  "file": "assets/maps/sources/mbta-rapid-transit-stops-massgis.geojson.gz",
+  "sha256": "261fd3064c1b78d797eaeb52efe394ba6d7e04b69938f539e6fd8f9fbdfadc0e",
+  "url": "https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/AGOL/MBTA_Rapid_Transit/FeatureServer/0/query?where=1%3D1&outFields=*&outSR=4326&returnGeometry=true&orderByFields=OBJECTID&f=geojson",
+  "documentation": "https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/AGOL/MBTA_Rapid_Transit/FeatureServer",
+  "layer": "MBTA Rapid Transit Stops",
+  "attribution": "MassGIS (Bureau of Geographic Information), MassDOT / MBTA",
+  "retrieved": "2026-12-07"
+}

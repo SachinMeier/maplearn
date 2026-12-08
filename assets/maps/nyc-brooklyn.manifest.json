@@ -21,12 +21,97 @@
   "simplification": false,
   "note": "Approximate colloquial boundaries, not official districts. Sub-neighborhoods take precedence over overlapping parent neighborhoods; the parent label applies to its remaining area. Parks start green; other nonresidential areas are muted context. Every playable area is distinct. Derived map licensed CC BY-SA 4.0.",
   "stats": {
-    "playable": 77,
+    "playable": 68,
     "context": 4,
-    "arcs": 402,
-    "sharedArcs": 246,
-    "vertices": 9890,
-    "svgBytes": 376609
+    "arcs": 373,
+    "sharedArcs": 225,
+    "vertices": 9809,
+    "svgBytes": 395154
+  },
+  "subway": {
+    "sources": {
+      "lines": {
+        "file": "assets/maps/sources/mta-subway-service-lines.geojson.gz",
+        "sha256": "6a036fa4c199774a52c880e8511c28a771b2a2de1316e1fa37f90c8cc0100e3f",
+        "url": "https://data.ny.gov/api/geospatial/s692-irgq?method=export&format=GeoJSON",
+        "dataset": "https://data.ny.gov/d/s692-irgq",
+        "attribution": "Metropolitan Transportation Authority, MTA Subway Service Lines (data.ny.gov)",
+        "license": "NY Open Data terms of use — https://data.ny.gov/download/77gx-ii52/application/pdf",
+        "retrieved": "2026-12-07"
+      }
+    },
+    "lineGroups": [
+      {
+        "color": "#A7A9AC",
+        "services": [
+          "L"
+        ]
+      },
+      {
+        "color": "#996633",
+        "services": [
+          "J",
+          "Z"
+        ]
+      },
+      {
+        "color": "#6CBE45",
+        "services": [
+          "G"
+        ]
+      },
+      {
+        "color": "#FCCC0A",
+        "services": [
+          "N",
+          "Q",
+          "R",
+          "W"
+        ]
+      },
+      {
+        "color": "#FF6319",
+        "services": [
+          "B",
+          "D",
+          "F",
+          "M"
+        ]
+      },
+      {
+        "color": "#0039A6",
+        "services": [
+          "A",
+          "C",
+          "E"
+        ]
+      },
+      {
+        "color": "#00933C",
+        "services": [
+          "4",
+          "5",
+          "6"
+        ]
+      },
+      {
+        "color": "#EE352E",
+        "services": [
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      {
+        "color": "#808183",
+        "services": [
+          "SF",
+          "SR",
+          "ST"
+        ]
+      }
+    ],
+    "note": "Official MTA service colors. Lines are clipped to the borough land and simplified to .05 SVG unit. Stations are not marked."
   },
   "regions": {
     "bath-beach-brooklyn": {
@@ -41,7 +126,7 @@
         142.138,
         887.299,
         189.947,
-        215.268
+        232.156
       ],
       "polygons": 1
     },
@@ -189,22 +274,6 @@
       ],
       "polygons": 1
     },
-    "bridge-plaza-brooklyn": {
-      "name": "Bridge Plaza",
-      "playable": true,
-      "park": false,
-      "anchor": [
-        327.194,
-        308.327
-      ],
-      "focusBox": [
-        319.407,
-        300.487,
-        14.421,
-        16.676
-      ],
-      "polygons": 1
-    },
     "brighton-beach-brooklyn": {
       "name": "Brighton Beach",
       "playable": true,
@@ -301,22 +370,6 @@
       ],
       "polygons": 1
     },
-    "city-line-brooklyn": {
-      "name": "City Line",
-      "playable": true,
-      "park": false,
-      "anchor": [
-        924.923,
-        428.326
-      ],
-      "focusBox": [
-        884.085,
-        404.655,
-        76.858,
-        56.316
-      ],
-      "polygons": 1
-    },
     "clinton-hill-brooklyn": {
       "name": "Clinton Hill",
       "playable": true,
@@ -374,9 +427,9 @@
         1133.403
       ],
       "focusBox": [
-        219.059,
+        169.527,
         1085.364,
-        194.77,
+        244.302,
         94.636
       ],
       "polygons": 1
@@ -466,13 +519,13 @@
       "playable": true,
       "park": false,
       "anchor": [
-        891.866,
-        379.663
+        891.835,
+        379.771
       ],
       "focusBox": [
         737.83,
         323.232,
-        197.254,
+        197.306,
         134.284
       ],
       "polygons": 1
@@ -498,7 +551,7 @@
       "playable": true,
       "park": false,
       "anchor": [
-        310.463,
+        310.464,
         344.523
       ],
       "focusBox": [
@@ -514,8 +567,8 @@
       "playable": true,
       "park": false,
       "anchor": [
-        308.733,
-        261.482
+        305.331,
+        265.469
       ],
       "focusBox": [
         262.015,
@@ -546,30 +599,30 @@
       "playable": true,
       "park": false,
       "anchor": [
-        566.88,
-        628.419
+        644.008,
+        608.412
       ],
       "focusBox": [
         515.805,
         519.965,
-        143.579,
+        205.499,
         192.733
       ],
-      "polygons": 2
+      "polygons": 1
     },
     "east-new-york-brooklyn": {
       "name": "East New York",
       "playable": true,
       "park": false,
       "anchor": [
-        795.825,
-        498.942
+        809.005,
+        508.525
       ],
       "focusBox": [
         741.598,
-        421.749,
+        405.079,
         248.685,
-        286.145
+        302.815
       ],
       "polygons": 2
     },
@@ -658,8 +711,8 @@
       "playable": true,
       "park": false,
       "anchor": [
-        365.109,
-        335.769
+        365.11,
+        335.768
       ],
       "focusBox": [
         309.373,
@@ -682,22 +735,6 @@
         839.405,
         98.824,
         123.178
-      ],
-      "polygons": 1
-    },
-    "fulton-ferry-brooklyn": {
-      "name": "Fulton Ferry",
-      "playable": true,
-      "park": false,
-      "anchor": [
-        277.962,
-        268.704
-      ],
-      "focusBox": [
-        265.007,
-        257.685,
-        31.019,
-        21.295
       ],
       "polygons": 1
     },
@@ -909,22 +946,6 @@
       ],
       "polygons": 1
     },
-    "new-lots-brooklyn": {
-      "name": "New Lots",
-      "playable": true,
-      "park": false,
-      "anchor": [
-        884.524,
-        515.112
-      ],
-      "focusBox": [
-        796.083,
-        499.387,
-        110.258,
-        74.032
-      ],
-      "polygons": 1
-    },
     "ocean-hill-brooklyn": {
       "name": "Ocean Hill",
       "playable": true,
@@ -938,22 +959,6 @@
         379.241,
         75.997,
         76.037
-      ],
-      "polygons": 1
-    },
-    "pacific-park-brooklyn": {
-      "name": "Pacific Park",
-      "playable": true,
-      "park": false,
-      "anchor": [
-        390.388,
-        414.926
-      ],
-      "focusBox": [
-        359.304,
-        399.584,
-        51.698,
-        26.071
       ],
       "polygons": 1
     },
@@ -994,14 +999,14 @@
       "playable": true,
       "park": false,
       "anchor": [
-        409.001,
-        446.763
+        405.729,
+        436.863
       ],
       "focusBox": [
-        367.704,
-        414.461,
-        68.339,
-        71.589
+        359.304,
+        399.584,
+        76.739,
+        86.466
       ],
       "polygons": 1
     },
@@ -1053,38 +1058,6 @@
       ],
       "polygons": 1
     },
-    "remsen-village-brooklyn": {
-      "name": "Remsen Village",
-      "playable": true,
-      "park": false,
-      "anchor": [
-        681.46,
-        620.638
-      ],
-      "focusBox": [
-        646.794,
-        550.198,
-        74.51,
-        131.249
-      ],
-      "polygons": 1
-    },
-    "sea-gate-brooklyn": {
-      "name": "Sea Gate",
-      "playable": true,
-      "park": false,
-      "anchor": [
-        197.566,
-        1126.651
-      ],
-      "focusBox": [
-        169.527,
-        1092.46,
-        61.328,
-        84.228
-      ],
-      "polygons": 1
-    },
     "sheepshead-bay-brooklyn": {
       "name": "Sheepshead Bay",
       "playable": true,
@@ -1133,34 +1106,18 @@
       ],
       "polygons": 1
     },
-    "southside-brooklyn": {
-      "name": "Southside",
-      "playable": true,
-      "park": false,
-      "anchor": [
-        429.845,
-        200.632
-      ],
-      "focusBox": [
-        405.449,
-        173.717,
-        68.764,
-        58.547
-      ],
-      "polygons": 1
-    },
     "spring-creek-brooklyn": {
       "name": "Spring Creek",
       "playable": true,
       "park": false,
       "anchor": [
-        893.529,
-        564.312
+        893.496,
+        564.298
       ],
       "focusBox": [
-        842.751,
+        842.69,
         517.808,
-        97.207,
+        97.268,
         96.086
       ],
       "polygons": 1
@@ -1245,29 +1202,13 @@
       ],
       "polygons": 1
     },
-    "white-sands-brooklyn": {
-      "name": "White Sands",
-      "playable": true,
-      "park": false,
-      "anchor": [
-        297.567,
-        1098.675
-      ],
-      "focusBox": [
-        278.883,
-        1074.354,
-        47.778,
-        45.101
-      ],
-      "polygons": 1
-    },
     "williamsburg-brooklyn": {
       "name": "Williamsburg",
       "playable": true,
       "park": false,
       "anchor": [
-        510.368,
-        213.141
+        456.9,
+        188.353
       ],
       "focusBox": [
         392.957,

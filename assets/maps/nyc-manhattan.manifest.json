@@ -26,7 +26,92 @@
     "arcs": 286,
     "sharedArcs": 164,
     "vertices": 4306,
-    "svgBytes": 173711
+    "svgBytes": 204619
+  },
+  "subway": {
+    "sources": {
+      "lines": {
+        "file": "assets/maps/sources/mta-subway-service-lines.geojson.gz",
+        "sha256": "6a036fa4c199774a52c880e8511c28a771b2a2de1316e1fa37f90c8cc0100e3f",
+        "url": "https://data.ny.gov/api/geospatial/s692-irgq?method=export&format=GeoJSON",
+        "dataset": "https://data.ny.gov/d/s692-irgq",
+        "attribution": "Metropolitan Transportation Authority, MTA Subway Service Lines (data.ny.gov)",
+        "license": "NY Open Data terms of use — https://data.ny.gov/download/77gx-ii52/application/pdf",
+        "retrieved": "2026-12-07"
+      }
+    },
+    "lineGroups": [
+      {
+        "color": "#A7A9AC",
+        "services": [
+          "L"
+        ]
+      },
+      {
+        "color": "#996633",
+        "services": [
+          "J",
+          "Z"
+        ]
+      },
+      {
+        "color": "#B933AD",
+        "services": [
+          "7"
+        ]
+      },
+      {
+        "color": "#FCCC0A",
+        "services": [
+          "N",
+          "Q",
+          "R",
+          "W"
+        ]
+      },
+      {
+        "color": "#FF6319",
+        "services": [
+          "B",
+          "D",
+          "F",
+          "M"
+        ]
+      },
+      {
+        "color": "#0039A6",
+        "services": [
+          "A",
+          "C",
+          "E"
+        ]
+      },
+      {
+        "color": "#00933C",
+        "services": [
+          "4",
+          "5",
+          "6"
+        ]
+      },
+      {
+        "color": "#EE352E",
+        "services": [
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      {
+        "color": "#808183",
+        "services": [
+          "SF",
+          "SR",
+          "ST"
+        ]
+      }
+    ],
+    "note": "Official MTA service colors. Lines are clipped to the borough land and simplified to .05 SVG unit. Stations are not marked."
   },
   "regions": {
     "alphabet-city-manhattan": {

@@ -7,7 +7,7 @@ import { maps } from '../maps.js';
 import { usNycMaps } from '../us-nyc-maps.js';
 
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
-const expected = { 'us-states': 50, 'nyc-manhattan': 64, 'nyc-brooklyn': 77, 'nyc-queens': 97 };
+const expected = { 'us-states': 50, 'nyc-manhattan': 64, 'nyc-brooklyn': 68, 'nyc-queens': 97 };
 for (const map of usNycMaps) {
   const svg = read(`assets/maps/${map.id}.svg`);
   const roster = JSON.parse(read(`assets/maps/${map.id}.countries.json`));
@@ -64,8 +64,34 @@ test('NYC uses distinct colloquial neighborhoods and retains nonresidential cont
   for (const name of ['SoHo', 'NoHo', 'Nolita', 'West Village', "Hell's Kitchen", 'Murray Hill', 'Marble Hill']) assert(manhattan.includes(name));
   assert(!manhattan.includes('Central Park'));
   for (const name of ['Astor Row Houses', "Striver's Row", 'Tudor City', 'Little Australia']) assert(!manhattan.includes(name));
+  const brooklyn = JSON.parse(read('assets/maps/nyc-brooklyn.countries.json')).map(r => r.name);
+  for (const name of ['Southside', 'Fulton Ferry', 'Bridge Plaza', 'Pacific Park', 'City Line', 'New Lots',
+    'Remsen Village', 'White Sands', 'Sea Gate']) assert(!brooklyn.includes(name), name);
+  for (const name of ['Williamsburg', 'East New York', 'Coney Island', 'Prospect Heights']) assert(brooklyn.includes(name), name);
   const queens = JSON.parse(read('assets/maps/nyc-queens.countries.json')).map(r => r.name);
   assert.equal(queens.filter(n => n === 'Warnerville').length, 1);
   assert(queens.includes('Jamaica Estates'));
   assert(!queens.includes('John F. Kennedy International Airport'));
+});
+
+test('NYC maps draw a thin, non-interactive subway overlay without station nodes', () => {
+  for (const borough of ['manhattan', 'brooklyn', 'queens']) {
+    const svg = read(`assets/maps/nyc-${borough}.svg`);
+    const manifest = JSON.parse(read(`assets/maps/nyc-${borough}.manifest.json`));
+    for (const source of Object.values(manifest.subway.sources)) {
+      const raw = gunzipSync(readFileSync(new URL('../' + source.file, import.meta.url)));
+      assert.equal(createHash('sha256').update(raw).digest('hex'), source.sha256);
+    }
+    // The overlay is drawn last and never intercepts neighborhood hit testing.
+    assert.match(svg, /<g class="subway" aria-hidden="true" pointer-events="none">[\s\S]*<\/g>\n<\/svg>\n$/);
+    assert(svg.includes('.transit-line{fill:none;stroke-width:1.1;'));
+    const lines = [...svg.matchAll(/<path class="transit-line" data-services="([^"]+)" stroke="(#[0-9A-F]{6})"/g)];
+    assert(lines.length >= 6, `${borough}: too few subway lines`);
+    assert(!svg.includes('transit-station'));
+  }
+  const manhattan = read('assets/maps/nyc-manhattan.svg');
+  assert(manhattan.includes('data-services="1 2 3" stroke="#EE352E"'));
+  assert(manhattan.includes('data-services="4 5 5 Peak 6" stroke="#00933C"'));
+  assert(manhattan.includes('data-services="A C E" stroke="#0039A6"'));
+  assert(read('assets/maps/nyc-queens.svg').includes('data-services="7" stroke="#B933AD"'));
 });

@@ -1,0 +1,9 @@
+{
+  "file": "assets/maps/sources/mta-subway-service-lines.geojson.gz",
+  "sha256": "6a036fa4c199774a52c880e8511c28a771b2a2de1316e1fa37f90c8cc0100e3f",
+  "url": "https://data.ny.gov/api/geospatial/s692-irgq?method=export&format=GeoJSON",
+  "dataset": "https://data.ny.gov/d/s692-irgq",
+  "attribution": "Metropolitan Transportation Authority, MTA Subway Service Lines (data.ny.gov)",
+  "license": "NY Open Data terms of use — https://data.ny.gov/download/77gx-ii52/application/pdf",
+  "retrieved": "2026-12-07"
+}

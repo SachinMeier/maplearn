@@ -108,6 +108,10 @@ export class MapViewport {
     // Discard overshoot so reversing a drag moves immediately at the limit.
     if (this.origin) this.origin.y += camera.y - previousY;
     this.svg.setAttribute('viewBox', `${camera.x - w / 2} ${camera.y - h / 2} ${w} ${h}`);
+    // Maps may hold fine detail (such as station nodes) back until the camera
+    // reaches a screen scale, in CSS pixels per map unit, where it stays legible.
+    const detailScale = Number(this.svg.dataset.detailScale);
+    if (detailScale > 0) this.svg.classList.toggle('show-detail', camera.scale >= detailScale);
   }
   zoom(factor, clientX, clientY) {
     this.stop();

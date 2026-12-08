@@ -163,7 +163,7 @@ async function startGame() {
     // Construct titles before wrapping: the neighboring worlds then reference
     // this same live layer, including labels added later by guesses/reveals.
     viewport = new MapViewport(svg, guess, map.focus);
-    if (map.solvedTownLabels) townLabels = new TownLabels(svg, map.townLabelPositions);
+    if (map.solvedTownLabels) townLabels = new TownLabels(svg, map.townLabelPositions, { baseScale: () => viewport.baseScale });
     locked = false;
     updatePrompt();
     $('country-pill').focus({ preventScroll: true });

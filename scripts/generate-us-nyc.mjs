@@ -6,6 +6,8 @@ import assert from 'node:assert/strict';
 import { topology } from 'topojson-server';
 import polylabel from 'polylabel';
 import polygonClipping from 'polygon-clipping';
+import { landLineClipper } from './reference-water.mjs';
+import { simplifyLine, transitLineStyle } from './transit.mjs';
 
 const root = new URL('../', import.meta.url);
 const round = n => +n.toFixed(3);
@@ -73,7 +75,41 @@ function projectFeatures(features, project) {
 
 const style = `<style>.geographic-map{background:#b5d7e3}.map-region{fill:var(--land,#e1d2b1)}.region-fill{fill:inherit;stroke:none!important;fill-rule:evenodd}.context-land{fill:#c8c4b6;stroke:none!important;fill-rule:evenodd;pointer-events:none}.context-land[data-context-type="park"]{fill:#a7cba0}.map-region.solved{fill:var(--solved,#a7cba0)}.border-mesh{fill:none;stroke:#000;stroke-width:.65;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke;pointer-events:none}.map-region:focus-visible .region-fill{filter:brightness(1.18)}@media(hover:hover){.map-region:hover .region-fill{filter:brightness(1.12)}}</style>`;
 
-async function emit({ id, title, features, source, viewBox, projection, note }) {
+// MTA subway overlay: thin lines in each service's official color.
+// Strokes are non-scaling, so the layer keeps the same screen weight at every zoom.
+const subwaySources = {
+  lines: JSON.parse(await readFile(new URL('assets/maps/sources/mta-subway-service-lines.source.json', root), 'utf8')),
+};
+const subwayCredit = `Subway lines: ${subwaySources.lines.attribution}.`;
+// Official MTA trunk colors, drawn back to front: where different trunks share
+// track (e.g. Queens Blvd, Culver), the later group is visible on top. Shuttles
+// go last so the Rockaway Park S shows over the A's part-time trips there.
+const subwayGroups = [
+  ['#A7A9AC', ['L']], ['#996633', ['J', 'Z']], ['#6CBE45', ['G']],
+  ['#B933AD', ['7']], ['#FCCC0A', ['N', 'Q', 'R', 'W']], ['#FF6319', ['B', 'D', 'F', 'M']],
+  ['#0039A6', ['A', 'C', 'E']], ['#00933C', ['4', '5', '5 Peak', '6']], ['#EE352E', ['1', '2', '3']],
+  ['#808183', ['SF', 'SR', 'ST']],
+];
+const subwayStyle = `<style>${transitLineStyle}</style>`;
+function renderSubway({ lines }, coastline) {
+  const clip = landLineClipper([coastline]);
+  const paths = [], thumbs = [], groups = [];
+  for (const { color, services: group, lines: groupLines } of lines) {
+    const d = clip(groupLines.map(l => simplifyLine(l, .05)));
+    if (!d) continue;
+    groups.push({ color, services: group.filter(s => s !== '5 Peak') });
+    paths.push(`<path class="transit-line" data-services="${group.join(' ')}" stroke="${color}" d="${d}"/>`);
+    thumbs.push(`<path fill="none" stroke="${color}" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" d="${clip(groupLines.map(l => simplifyLine(l, 1.5)))}"/>`);
+  }
+  return {
+    svg: `${subwayStyle}<g class="subway" aria-hidden="true" pointer-events="none">\n${paths.join('\n')}\n</g>`,
+    thumbnail: thumbs.join('\n'),
+    manifest: { sources: subwaySources, lineGroups: groups,
+      note: 'Official MTA service colors. Lines are clipped to the borough land and simplified to .05 SVG unit. Stations are not marked.' },
+  };
+}
+
+async function emit({ id, title, features, source, viewBox, projection, note, subway }) {
   // Fills and the single border mesh derive from the SAME projected topology.
   // Coordinates are rounded before topology construction, never separately per edge.
   const topo = topology({ regions: { type: 'FeatureCollection', features } });
@@ -101,7 +137,7 @@ async function emit({ id, title, features, source, viewBox, projection, note }) 
   assert.equal(new Set(entries.map(e => e.code)).size, entries.length);
   const fillPath = (e, preview = false) => e.arcs.map(p => p.map(r => line(ring(r, preview)) + 'Z').join('')).join('');
   const parts = [`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox.join(' ')}" class="geographic-map" aria-label="${escape(title)} map" data-projection="${escape(projection)}">`,
-    `<title>${escape(title)}</title><desc>${escape(source.attribution + '. ' + source.license + '. ' + (source.modifications ?? '') + ' ' + note)}</desc>`, style];
+    `<title>${escape(title)}</title><desc>${escape(source.attribution + '. ' + source.license + '. ' + (source.modifications ?? '') + ' ' + note + (subway ? ' ' + subwayCredit : ''))}</desc>`, style];
   for (const e of entries) {
     const d = fillPath(e);
     parts.push(e.playable
@@ -118,14 +154,20 @@ async function emit({ id, title, features, source, viewBox, projection, note }) 
   for (const [key, ids] of [...borders].sort(([a], [b]) => a.localeCompare(b))) {
     parts.push(`<path class="border-mesh" data-border-owners="${key}" d="${ids.map(i => line(topo.arcs[i])).join('')}"/>`);
   }
-  parts.push('</g>', '</svg>\n');
+  parts.push('</g>');
+  // Coastline arcs (one owner) bound the borough's land; subway lines are
+  // clipped to it so river tunnels and bridges end at the shore.
+  const overlay = subway && renderSubway(subway, owners.flatMap((o, i) => o.size === 1 ? [topo.arcs[i]] : []));
+  if (overlay) parts.push(overlay.svg);
+  parts.push('</svg>\n');
   const svg = parts.join('\n');
   const manifest = { id, title, source, projection, viewBox, wrapping: false, coordinateDecimals: 3, simplification: false, note,
     stats: { playable: roster.length, context: entries.length - roster.length, arcs: topo.arcs.length,
       sharedArcs: owners.filter(s => s.size === 2).length, vertices: topo.arcs.reduce((s, a) => s + a.length, 0), svgBytes: Buffer.byteLength(svg) },
+    ...(overlay ? { subway: overlay.manifest } : {}),
     regions: Object.fromEntries(entries.map(e => [e.code, { name: e.name, playable: e.playable, park: Boolean(e.park), anchor: e.anchor, focusBox: e.focusBox, polygons: e.polygons.length }])) };
   const thumb = [`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox.join(' ')}"><title>${escape(title)}</title><desc>${escape(source.attribution + '. ' + source.license + '. ' + (source.modifications ?? '') + ' Preview geometry simplified.')}</desc>`,
-    ...entries.map(e => `<path fill="${e.playable ? '#e1d2b1' : e.park ? '#a7cba0' : '#c8c4b6'}" fill-rule="evenodd" stroke="#364747" stroke-width=".35" vector-effect="non-scaling-stroke" d="${fillPath(e, true)}"/>`), '</svg>\n'].join('\n');
+    ...entries.map(e => `<path fill="${e.playable ? '#e1d2b1' : e.park ? '#a7cba0' : '#c8c4b6'}" fill-rule="evenodd" stroke="#364747" stroke-width=".35" vector-effect="non-scaling-stroke" d="${fillPath(e, true)}"/>`), ...(overlay ? [overlay.thumbnail] : []), '</svg>\n'].join('\n');
   await writeFile(new URL(`assets/maps/${id}.svg`, root), svg);
   await writeFile(new URL(`assets/maps/${id}.manifest.json`, root), JSON.stringify(manifest, null, 2) + '\n');
   await writeFile(new URL(`assets/maps/${id}.thumbnail.svg`, root), thumb);
@@ -150,6 +192,8 @@ await emit({ id: 'us-states', title: 'U.S. States', features: stateFeatures, sou
 
 
 const nyc = await readSource(sources.nyc);
+const subwayLines = (await readSource(subwaySources.lines)).filter(f => f.properties.service !== 'SIR');
+for (const f of subwayLines) assert(subwayGroups.some(([, group]) => group.includes(f.properties.service)), `Unknown subway service ${f.properties.service}`);
 const contextNames = new Set(['Central Park', 'Ellis Island', 'Governors Island', 'Liberty Island', 'Mill Rock Park',
   'Randals-Wards Island', 'Floyd Bennett Field', 'Green-Wood Cemetery', 'Prospect Park', 'West Jamaica Bay Islands',
   'East Jamaica Bay Islands', 'Flushing Meadows Corona Park', 'Fort Tilden', 'Jacob Riis Park',
@@ -256,9 +300,18 @@ function partition(features) {
 // Omit these small enclaves before partitioning so their land stays with the
 // surrounding source neighborhoods instead of leaving holes in the map.
 const omittedNeighborhoods = new Set(['astor-row-houses-manhattan', 'strivers-row-manhattan',
-  'tudor-city-manhattan', 'little-australia-manhattan']);
+  'tudor-city-manhattan', 'little-australia-manhattan',
+  'southside-brooklyn', 'fulton-ferry-brooklyn', 'bridge-plaza-brooklyn', 'pacific-park-brooklyn',
+  'city-line-brooklyn', 'new-lots-brooklyn', 'remsen-village-brooklyn', 'white-sands-brooklyn']);
+// Sea Gate has no parent neighborhood covering it; its land joins adjacent
+// Coney Island (merged by the duplicate-slug union) rather than leaving a hole.
+const mergedNeighborhoods = new Map([['sea-gate-brooklyn', 'coney-island-brooklyn']]);
 for (const borough of ['Manhattan', 'Brooklyn', 'Queens']) {
   const features = nyc.filter(f => f.properties.borough === borough.toLowerCase() && !omittedNeighborhoods.has(f.properties.slug));
+  for (const f of features) {
+    const into = mergedNeighborhoods.get(f.properties.slug);
+    if (into) f.properties = { ...features.find(g => g.properties.slug === into).properties };
+  }
   for (const f of features) {
     const p = f.properties, playable = !contextNames.has(p.name);
     const name = p.name.replace(' 🚡', '').replace('Alphabet city', 'Alphabet City').replace('Randals-Wards Island', 'Randalls and Wards Islands');
@@ -268,8 +321,14 @@ for (const borough of ['Manhattan', 'Brooklyn', 'Queens']) {
   const project = ([lon, lat]) => [lon * Math.cos(40.73 * Math.PI / 180), -lat];
   const b = bounds(points(features).map(project));
   const height = 1200, width = round(1160 * b[2] / b[3] + 40);
-  await emit({ id: `nyc-${borough.toLowerCase()}`, title: `${borough} Neighborhoods`,
-    features: partition(projectFeatures(features, fit(features, project, [20, 20, width - 40, height - 40]))),
+  const projector = fit(features, project, [20, 20, width - 40, height - 40]);
+  const subway = {
+    lines: subwayGroups.map(([color, group]) => ({ color, services: group, lines: subwayLines
+      .filter(f => group.includes(f.properties.service)).flatMap(f => f.geometry.type === 'LineString' ? [f.geometry.coordinates] : f.geometry.coordinates)
+      .map(l => l.map(projector)) })),
+  };
+  await emit({ id: `nyc-${borough.toLowerCase()}`, title: `${borough} Neighborhoods`, subway,
+    features: partition(projectFeatures(features, projector)),
     source: sources.nyc, viewBox: [0, 0, width, height], projection: 'Local equirectangular, standard parallel 40.73° N',
     note: 'Approximate colloquial boundaries, not official districts. Sub-neighborhoods take precedence over overlapping parent neighborhoods; the parent label applies to its remaining area. Parks start green; other nonresidential areas are muted context. Every playable area is distinct. Derived map licensed CC BY-SA 4.0.' });
 }

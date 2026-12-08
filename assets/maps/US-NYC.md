@@ -6,7 +6,7 @@ The four options are registered in `us-nyc-maps.js`, imported by the shared `map
 | --- | ---: | ---: |
 | `us-states.svg` | 50 | 0 |
 | `nyc-manhattan.svg` | 68 | 6 |
-| `nyc-brooklyn.svg` | 77 | 4 |
+| `nyc-brooklyn.svg` | 68 | 4 |
 | `nyc-queens.svg` | 97 | 6 |
 
 Each map has a `.countries.json` roster (the existing game's schema), `.manifest.json` provenance/geometry file, and `.thumbnail.svg` preview. Generated SVGs are self-contained and retain usable colors when opened directly. The game fetches only the selected SVG and roster; thumbnails use reduced detail.
@@ -25,11 +25,19 @@ All 50 states are included. Washington, D.C. and territories are excluded. The c
 
 SHA-256 of uncompressed GeoJSON: `c79fc3f434c229b0b57de1554f4220ec27bc1e4db04e4de2518ae7a2ce2877b0`.
 
-The user selected smaller colloquial neighborhoods. These maps do **not** use Neighborhood Tabulation Areas. The source has both neighborhoods and overlapping sub-neighborhoods. We merge duplicate slugs (two Warnerville records), then allocate sub-neighborhoods before parents, from smaller to larger area with a stable slug tie-break. Already allocated areas are removed from subsequent shapes, so Alphabet City and East Village, for example, remain separate clickable answers. Parent names apply to their remaining areas. Park context starts green; other nonresidential context remains gray. Neighborhoods with “Park” in their names remain normal quiz targets. All distinct source neighborhood names in the three boroughs are included except the explicit nonresidential context list and four omitted Manhattan enclaves: Astor Row Houses, Striver’s Row, Tudor City, and Little Australia. These four are excluded before partitioning; their areas stay with the surrounding neighborhoods, preserving continuous coverage. The source's Roosevelt Island emoji is removed and Alphabet City's capitalization is normalized. Marble Hill remains part of Manhattan.
+The user selected smaller colloquial neighborhoods. These maps do **not** use Neighborhood Tabulation Areas. The source has both neighborhoods and overlapping sub-neighborhoods. We merge duplicate slugs (two Warnerville records), then allocate sub-neighborhoods before parents, from smaller to larger area with a stable slug tie-break. Already allocated areas are removed from subsequent shapes, so Alphabet City and East Village, for example, remain separate clickable answers. Parent names apply to their remaining areas. Park context starts green; other nonresidential context remains gray. Neighborhoods with “Park” in their names remain normal quiz targets. All distinct source neighborhood names in the three boroughs are included except the explicit nonresidential context list and these omissions. In Manhattan: Astor Row Houses, Striver’s Row, Tudor City, and Little Australia. In Brooklyn: Southside, Fulton Ferry, Bridge Plaza, Pacific Park, City Line, New Lots, Remsen Village, and White Sands. These sub-neighborhoods are excluded before partitioning; their areas stay with the surrounding neighborhoods, preserving continuous coverage. Sea Gate has no surrounding parent in the source, so its area is merged into adjacent Coney Island. The source's Roosevelt Island emoji is removed and Alphabet City's capitalization is normalized. Marble Hill remains part of Manhattan.
 
 These are approximate, nonofficial interpretations. Nested neighborhood names cannot all retain their entire overlapping extents in a single-choice quiz. This partition convention is described in the map's accessible description and the linked in-game source note. Some source boundaries and coastlines are coarser than city survey data; no block-level survey accuracy is claimed.
 
 **The NYC SVG maps, thumbnails, rosters, and geometry manifests are adaptations licensed CC BY-SA 4.0.** Credit: Chris Whong / NYC Neighborhood Boundaries contributors, derived from Zillow. [License](https://creativecommons.org/licenses/by-sa/4.0/); [archived source notice](sources/nyc-colloquial-LICENSE.md). Changes: borough extraction, duplicate merging, overlap partition, nonresidential classification, shared-edge alignment, local equirectangular projection at 40.73° N, coordinate rounding, SVG/thumbnail conversion. These notices are also embedded in each SVG and linked from each neighborhood game's menu. This asset license does not relicense unrelated application code or Census/world assets.
+
+## NYC subway overlay
+
+The three NYC maps draw the subway as a minor reference layer above the neighborhoods: thin lines in the official MTA trunk colors. Stations are not marked. The source is the MTA's [Subway Service Lines](https://data.ny.gov/d/s692-irgq) on data.ny.gov, archived as `sources/mta-subway-service-lines.geojson.gz`; its URL and checksum are in the matching `.source.json` file and in each manifest's `subway` entry.
+
+- Lines use the same projection as the neighborhoods. They are simplified to .05 SVG unit (about 1 m) and clipped to the borough's coastline, so tunnels and bridges end at the shore. The Staten Island Railway is excluded.
+- Where trunks share track (for example Queens Blvd or Culver), one color is visible. The draw order is in `subwayGroups`, with shuttles last.
+- Line strokes do not scale with zoom. The whole layer is `aria-hidden` and `pointer-events="none"`, so it never affects hit testing.
 
 ## Geometry construction and verification
 
