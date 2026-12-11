@@ -75,8 +75,26 @@ test('geographic samples, both Pacific halves, and excluded lakes',async({page})
     // Aegean and its Sea of Crete subdivision are separate from Mediterranean.
     [25,39,'aegean'],[25,36,'aegean'],[29,33,'mediterranean'],
     // White Sea: both sides of the Arctic Circle, including the southern bays.
-    [36,65.5,'arctic'],[39,65,'arctic'],[37,64.3,'arctic'],[34,66.5,'arctic'],
-    [41,68,'arctic'],[5,64,'atlantic'],
+    [36,65.5,'white'],[39,65,'white'],[37,64.3,'white'],[34,66.5,'white'],
+    [5,64,'norwegian'],[40,72,'barents'],[-25,64,'atlantic'],
+    // The Arctic limit crosses the Denmark Strait to Iceland, not the circle.
+    [-20,66.8,'arctic'],[-17.5,66.3,'arctic'],[-27,66.7,'atlantic'],
+    // North of the Bering Strait, south of the circle, is Arctic.
+    [-163.5,66.3,'arctic'],[-167,58,'bering-sea'],[163.6,59,'bering-sea'],
+    // Baffin Bay, Davis Strait and the Labrador Sea leave no Arctic strip.
+    [-65,73,'baffin'],[-58,67.5,'davis'],[-56,65,'davis'],[-55,57,'labrador'],
+    [-62,48,'st-lawrence'],[-145,58.5,'alaska'],[20,62,'bothnia'],[26,59.85,'finland'],[19,57,'baltic'],
+    // Gulf of Oman is separate. Gujarat's bays and the bay off Duqm are Arabian Sea.
+    [58,24.5,'oman'],[69.5,22.7,'arabian'],[72.4,21.3,'arabian'],[57.9,19.9,'arabian'],
+    // Andaman Sea behind the island chain; Gulf of Thailand apart from the SCS.
+    [96,10,'andaman'],[90,15,'bengal'],[101,10,'thailand'],[110,12,'south-china'],
+    [40,-18,'mozambique'],
+    // Indian/Pacific limit follows the Lesser Sunda chain, then Timor–Cape Don.
+    [118,-10,'indian'],[118,-7.5,'pacific'],[126,-11.5,'indian'],[133,-10,'pacific'],
+    [155,-18,'coral'],[146,-39.5,'bass'],[160,-40,'tasman'],
+    [-40,-72,'weddell'],[-56,-66,'weddell'],[175,-76,'ross'],[165,-75,'ross'],[-120,-73,'southern'],
+    // Atlantic, not Pacific, along Tierra del Fuego's Argentine coast.
+    [-69.1,-51.6,'atlantic'],[-66,-55.5,'atlantic'],[-75,-55,'pacific'],
     // Gulf of Aden, its western passage, and the adjacent Arabian Sea.
     [49.55,12.9,'aden'],[45,12.5,'aden'],[43.4,12.5,'aden'],
     [43.3,12.6,'red-sea'],[60,15,'arabian'],
