@@ -58,3 +58,51 @@ test('each target appears once and a retry starts with clear scores', () => {
   assert.equal(game.correct, countries.length);
   assert.equal(new Game(countries).completed.size, 0);
 });
+
+test('saved progress restores the exact queue, results, scores, and next target', () => {
+  const game = new Game(countries, false, () => .3);
+  game.guess(game.queue[1].code);
+  game.guess(game.queue[1].code);
+  game.guess(game.current.code);
+  game.reveal();
+  const saved = JSON.parse(JSON.stringify(game.snapshot()));
+  const restored = new Game(countries, false, () => .8);
+  assert.equal(restored.restore(saved), true);
+  assert.deepEqual(restored.snapshot(), saved);
+  assert.equal(restored.current.code, game.current.code);
+  while (!game.done) {
+    assert.equal(restored.reveal(), game.reveal());
+  }
+  assert.deepEqual(restored.snapshot(), game.snapshot());
+  const finished = new Game(countries, false);
+  assert.equal(finished.restore(restored.snapshot()), true);
+  assert.equal(finished.done, true);
+  assert.equal(finished.current, null);
+  assert.equal(finished.guess(countries[0].code), 'ignored');
+});
+
+test('invalid or incompatible saves leave a fresh game unchanged', () => {
+  const game = new Game(countries.slice(0, 4), true, () => .5);
+  const initial = game.snapshot();
+  game.guess(game.current.code);
+  const valid = game.snapshot();
+  const invalid = [
+    null, {}, { ...valid, version: 2 },
+    { ...valid, queue: valid.queue.slice(1) },
+    { ...valid, queue: [...valid.queue.slice(0, 3), valid.queue[0]] },
+    { ...valid, queue: [...valid.queue.slice(0, 3), 'unknown'] },
+    { ...valid, completed: [[valid.queue[1], 'correct']] },
+    { ...valid, completed: [null] },
+    { ...valid, completed: [[valid.queue[0], 'wrong']] },
+    { ...valid, correct: 2 }, { ...valid, reveals: 1 },
+    { ...valid, incorrect: -1 }, { ...valid, incorrect: 1.5 },
+    { ...valid, incorrect: '1' },
+    new Game(countries, false).snapshot(),
+  ];
+  const fresh = new Game(countries.slice(0, 4), true, () => .5);
+  for (const state of invalid) {
+    assert.equal(fresh.restore(state), false);
+    assert.deepEqual(fresh.snapshot(), initial);
+  }
+  assert.equal(new Game(countries, true).restore(new Game(countries, false).snapshot()), false);
+});

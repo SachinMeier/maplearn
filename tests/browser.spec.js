@@ -29,7 +29,7 @@ async function target(page) {
   return page.locator('#map-surface').getByRole('button', { name, exact: true });
 }
 
-test('home, microstate preference, guess scoring, reveal, menu, and retry', { tag: '@smoke' }, async ({ page }) => {
+test('home, microstate preference, guess scoring, reveal, menu, and reload', { tag: '@smoke' }, async ({ page }) => {
   const errors = []; page.on('pageerror', error => errors.push(error.message));
   await start(page);
   await expect(page.locator('[data-country="AI"]')).toHaveCount(0);
@@ -44,16 +44,24 @@ test('home, microstate preference, guess scoring, reveal, menu, and retry', { ta
   await expect(page.locator('#progress')).toHaveText('1 / 202');
   await expect(correct).toHaveClass(/solved/);
   await expect(page.locator('#toast')).toHaveText('Correct');
+  const revealedCode = await (await target(page)).getAttribute('data-country');
   await page.locator('#country-pill').click();
   await expect(page.locator('#progress')).toHaveText('2 / 202');
   await expect(page.locator('#country-pill')).toBeEnabled();
   await expect(page.locator('#menu-reveals')).toHaveText('1');
+  const next = await page.locator('#country-name').textContent();
   await page.getByRole('button', { name: 'Open menu' }).click();
   await expect(page.locator('#menu-dialog').getByRole('button', { name: 'Retry', exact: true })).toHaveCount(0);
   await expect(page.locator('#menu-dialog').getByRole('button', { name: 'Reset Zoom', exact: true })).toHaveCount(0);
   await page.reload();
-  await expect(page.locator('#progress')).toHaveText('0 / 202');
-  await expect(page.locator('#menu-incorrect')).toHaveText('0');
+  await expect(page.locator('#progress')).toHaveText('2 / 202');
+  await expect(page.locator('#country-name')).toHaveText(next);
+  await expect(page.locator('#menu-correct')).toHaveText('1');
+  await expect(page.locator('#menu-incorrect')).toHaveText('3');
+  await expect(page.locator('#menu-reveals')).toHaveText('1');
+  await expect(page.locator(`[data-country="${code}"]`)).toHaveClass(/solved/);
+  await expect(page.locator(`[data-country="${code}"]`)).not.toHaveClass(/revealed/);
+  await expect(page.locator(`[data-country="${revealedCode}"]`)).toHaveClass(/revealed/);
   await page.getByRole('button', { name: 'Open menu' }).click();
   await page.getByRole('link', { name: 'Home', exact: true }).click();
   await expect(page.locator('#home')).toBeVisible();
@@ -105,6 +113,10 @@ test('completion totals and retry with a small test map', async ({ page }) => {
   await page.getByRole('button', { name: 'Retry', exact: true }).click();
   await expect(page.locator('#progress')).toHaveText('0 / 3');
   await expect(page.locator('#complete-dialog')).not.toBeVisible();
+  await page.reload();
+  await expect(page.locator('#progress')).toHaveText('0 / 3');
+  await expect(page.locator('#menu-correct')).toHaveText('0');
+  await expect(page.locator('#menu-reveals')).toHaveText('0');
 });
 
 test('touch pinch and canceled touch never submit guesses', async ({ page, context, isMobile }) => {
@@ -168,10 +180,12 @@ test('reveal all preserves scores and completion can close for map exploration',
   await page.getByRole('button', { name: 'Open menu' }).click();
   await expect(page.locator('#menu-reveal-all')).toBeDisabled();
   await page.reload();
-  await expect(page.locator('#progress')).toHaveText('0 / 4');
-  await expect(page.locator('#menu-reveals')).toHaveText('0');
-  await page.getByRole('button', { name: 'Open menu' }).click();
-  await page.getByRole('button', { name: 'Reveal all', exact: true }).click();
+  await expect(page.locator('#progress')).toHaveText('4 / 4');
+  await expect(page.locator('#menu-correct')).toHaveText('1');
+  await expect(page.locator('#menu-incorrect')).toHaveText('1');
+  await expect(page.locator('#menu-reveals')).toHaveText('3');
+  await expect(page.locator('[data-country].solved')).toHaveCount(4);
+  await expect(page.locator('[data-country].revealed')).toHaveCount(3);
   await expect(page.locator('#complete-dialog')).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(page.locator('#complete-dialog')).not.toBeVisible();

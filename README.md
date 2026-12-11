@@ -266,7 +266,7 @@ The original tile fixture remains available through `npm run placeholder`; the g
 - Click the country pill or choose **Reveal** in the menu to fill and center the current country. Reveals count separately from correct guesses.
 - Drag to pan; pinch or wheel to zoom. World wraps continuously east/west; continent maps stop at their frame. **Reset Zoom** in the menu restores the starting view. Drags, pinches, and canceled touches do not submit guesses. World reveals and keyboard focus move to the nearest repeated position.
 - Keyboard: WASD to pan (works without focusing the map), or arrow keys while the map has focus. Tab to regions, Enter/Space to guess, +/− to zoom, 0 to fit. Focusing a region brings it into view. Dialogs contain focus; Escape closes setup and menu. WASD shortcuts pause while typing or using a dialog.
-- Retry starts a fresh shuffled game with the same filter. The filter preference persists when browser storage is available. Reload starts a new round.
+- Retry on the completion screen starts a fresh shuffled game with the same filter. Progress saves automatically in browser local storage after every guess or reveal. Reloading or returning to a map restores its country order, next target, solved/revealed regions and labels, and all three score counts. Each map and microstate option keeps a separate round; completed rounds are saved too. Saves stay in this browser and are lost if site data is cleared. If storage is unavailable or a save no longer matches the playable roster, the game starts a fresh round. The filter preference also persists when browser storage is available.
 
 ## Verify
 

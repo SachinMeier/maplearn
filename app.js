@@ -15,8 +15,13 @@ let includeMicrostates = true;
 let locked = false, generation = 0, toastTimer, advanceTimer;
 let completionShown = false;
 let regions = new Map();
+let progressKey;
 
 try { includeMicrostates = localStorage.getItem('maplearn.includeMicrostates') !== 'false'; } catch { /* Storage is optional. */ }
+
+function saveProgress() {
+  try { localStorage.setItem(progressKey, JSON.stringify(game.snapshot())); } catch { /* Storage is optional. */ }
+}
 
 function closeDialogs() { document.querySelectorAll('dialog[open]').forEach(dialog => dialog.close()); }
 function clearFeedback() {
@@ -64,6 +69,7 @@ function guess(code) {
   if (game.completed.has(code)) { regionTitles?.interact(code); return; }
   const result = game.guess(code);
   if (result === 'ignored') return;
+  saveProgress();
   if (result === 'correct') mark(code, result);
   showToast(result);
   updatePrompt();
@@ -73,6 +79,7 @@ function reveal() {
   clearFeedback();
   locked = true;
   const code = game.reveal();
+  saveProgress();
   const focusDuration = viewport.focus(regions.get(code)[0]);
   mark(code, 'revealed');
   updateScores();
@@ -90,7 +97,9 @@ function reveal() {
 function revealAll() {
   if (!game || locked || game.done) return;
   clearFeedback();
-  for (const code of game.revealAll()) mark(code, 'revealed', false);
+  const codes = game.revealAll();
+  saveProgress();
+  for (const code of codes) mark(code, 'revealed', false);
   regionTitles?.update();
   viewport.reset();
   updatePrompt();
@@ -100,8 +109,10 @@ function closeCompletion() {
   $('menu-button').focus({ preventScroll: true });
 }
 
-async function startGame() {
+async function startGame({ restart = false } = {}) {
   const map = selectedMap;
+  const microstates = map.microstates === false || includeMicrostates;
+  const key = `maplearn.progress.${map.id}.microstates-${microstates ? '1' : '0'}`;
   const currentGeneration = ++generation;
   closeDialogs(); clearFeedback(); viewport?.destroy(); viewport = null;
   townLabels?.destroy(); townLabels = null;
@@ -137,18 +148,21 @@ async function startGame() {
     svg.removeAttribute('title');
     svg.setAttribute('tabindex', '0');
     svg.setAttribute('role', 'group');
-    retainTerritories(svg, countries, includeMicrostates);
+    retainTerritories(svg, countries, microstates);
     regions = new Map();
     const lookup = new Map(countries.map(country => [country.code, country]));
     for (const region of svg.querySelectorAll('[data-country]')) {
       const country = lookup.get(region.dataset.country);
-      if (!country || (!includeMicrostates && country.microstate)) { region.remove(); continue; }
+      if (!country || (!microstates && country.microstate)) { region.remove(); continue; }
       region.setAttribute('role', 'button'); region.setAttribute('tabindex', '0');
       region.setAttribute('aria-label', country.name);
       const entries = regions.get(country.code) ?? [];
       entries.push(region); regions.set(country.code, entries);
     }
-    game = new Game(countries, includeMicrostates);
+    game = new Game(countries, microstates);
+    if (!restart) {
+      try { game.restore(JSON.parse(localStorage.getItem(key))); } catch { /* Missing or unavailable saves start fresh. */ }
+    }
     if (game.countries.some(country => !regions.has(country.code))) throw new Error('Missing country geometry');
     $('map-surface').append(svg);
     $('map-note').hidden = svg.dataset.placeholder !== 'true';
@@ -164,6 +178,10 @@ async function startGame() {
     // this same live layer, including labels added later by guesses/reveals.
     viewport = new MapViewport(svg, guess, map.focus);
     if (map.solvedTownLabels) townLabels = new TownLabels(svg, map.townLabelPositions, { baseScale: () => viewport.baseScale });
+    for (const [code, result] of game.completed) mark(code, result, false);
+    regionTitles?.update();
+    progressKey = key;
+    saveProgress();
     locked = false;
     updatePrompt();
     $('country-pill').focus({ preventScroll: true });
@@ -225,7 +243,7 @@ $('country-pill').addEventListener('click', reveal);
 $('menu-button').addEventListener('click', () => $('menu-dialog').showModal());
 $('menu-reveal').addEventListener('click', () => { $('menu-dialog').close(); reveal(); });
 $('menu-reveal-all').addEventListener('click', () => { $('menu-dialog').close(); revealAll(); });
-$('retry-button').addEventListener('click', startGame);
+$('retry-button').addEventListener('click', () => startGame({ restart: true }));
 $('reload-button').addEventListener('click', startGame);
 document.querySelectorAll('[data-close]').forEach(button => button.addEventListener('click', () => $(button.dataset.close).close()));
 for (const dialog of document.querySelectorAll('dialog')) {
