@@ -35,9 +35,9 @@
         539.933
       ],
       "focusBox": [
-        92,
+        90.469,
         530.978,
-        38,
+        39.531,
         21.677
       ],
       "sourceNames": [],
@@ -63,12 +63,12 @@
     "gibraltar": {
       "name": "Strait of Gibraltar",
       "anchor": [
-        1746.204,
-        941.985
+        1746.198,
+        941.806
       ],
       "focusBox": [
-        1739.954,
-        935.856,
+        1739.999,
+        935.772,
         12,
         12
       ],
@@ -81,14 +81,14 @@
     "malacca": {
       "name": "Strait of Malacca",
       "anchor": [
-        2789.714,
+        2789.713,
         1266.04
       ],
       "focusBox": [
         2754.636,
-        1236.124,
+        1235.593,
         80.24,
-        76.571
+        77.102
       ],
       "sourceNames": [
         "Strait of Malacca"
@@ -99,14 +99,14 @@
     "magellan": {
       "name": "Strait of Magellan",
       "anchor": [
-        1092.759,
-        1911.487
+        1092.835,
+        1911.611
       ],
       "focusBox": [
         1050.654,
-        1892.324,
+        1892.237,
         65.383,
-        32.216
+        39.815
       ],
       "sourceNames": [
         "Estrecho de Magellanes"
@@ -118,13 +118,13 @@
       "name": "James Bay",
       "anchor": [
         992.523,
-        723.086
+        723.087
       ],
       "focusBox": [
-        975.761,
+        975.555,
         708.28,
-        39.756,
-        55.086
+        40.363,
+        55.554
       ],
       "sourceNames": [
         "James Bay"
@@ -158,10 +158,10 @@
         823.808
       ],
       "focusBox": [
-        2148.436,
-        808.433,
-        44.49,
-        25.039
+        2148.113,
+        808.226,
+        45.774,
+        25.678
       ],
       "sourceNames": [
         "Sea of Azov"
@@ -176,9 +176,9 @@
         877.988
       ],
       "focusBox": [
-        1922.255,
+        1921.491,
         827.009,
-        77.712,
+        78.672,
         73.195
       ],
       "sourceNames": [
@@ -191,13 +191,13 @@
       "name": "Ionian Sea",
       "anchor": [
         1985.911,
-        919.695
+        919.694
       ],
       "focusBox": [
-        1950.994,
-        891.11,
-        80.81,
-        47.163
+        1950.895,
+        891.043,
+        81.339,
+        47.23
       ],
       "sourceNames": [
         "Ionian Sea"
@@ -208,14 +208,14 @@
     "aegean": {
       "name": "Aegean Sea",
       "anchor": [
-        2046.531,
-        943.119
+        2046.533,
+        943.12
       ],
       "focusBox": [
-        2025.691,
-        885.398,
-        56.732,
-        68.141
+        2025.251,
+        885.214,
+        58.045,
+        68.414
       ],
       "sourceNames": [
         "Aegean Sea",
@@ -245,14 +245,14 @@
     "aden": {
       "name": "Gulf of Aden",
       "anchor": [
-        2298.295,
+        2298.294,
         1187.705
       ],
       "focusBox": [
-        2225.219,
+        2225.15,
         1166.599,
-        87.455,
-        48.484
+        87.524,
+        48.957
       ],
       "sourceNames": [
         "Gulf of Aden",
@@ -261,20 +261,39 @@
       "artificialTarget": false,
       "schematic": false
     },
+    "oman": {
+      "name": "Gulf of Oman",
+      "anchor": [
+        2396.025,
+        1072.115
+      ],
+      "focusBox": [
+        2362.666,
+        1049.692,
+        51.244,
+        41.637
+      ],
+      "sourceNames": [
+        "Gulf of Oman"
+      ],
+      "artificialTarget": false,
+      "schematic": false
+    },
     "arabian": {
       "name": "Arabian Sea",
       "anchor": [
         2433.654,
-        1186.048
+        1186.049
       ],
       "focusBox": [
-        2310.319,
-        1058.108,
-        232.828,
-        268.455
+        2310.101,
+        1057.852,
+        233.289,
+        268.711
       ],
       "sourceNames": [
-        "Arabian Sea"
+        "Arabian Sea",
+        "Gulf of Kutch"
       ],
       "artificialTarget": false,
       "schematic": false
@@ -286,13 +305,49 @@
         1194.049
       ],
       "focusBox": [
-        2596.932,
-        1079.459,
-        155.375,
-        185.014
+        2596.763,
+        1079.303,
+        155.544,
+        185.17
       ],
       "sourceNames": [
         "Bay of Bengal"
+      ],
+      "artificialTarget": false,
+      "schematic": false
+    },
+    "andaman": {
+      "name": "Andaman Sea",
+      "anchor": [
+        2753.913,
+        1216.334
+      ],
+      "focusBox": [
+        2722,
+        1143.429,
+        66.916,
+        120.529
+      ],
+      "sourceNames": [
+        "Andaman Sea"
+      ],
+      "artificialTarget": false,
+      "schematic": false
+    },
+    "mozambique": {
+      "name": "Mozambique Channel",
+      "anchor": [
+        2208.607,
+        1512.329
+      ],
+      "focusBox": [
+        2124.768,
+        1426.784,
+        167.477,
+        165.021
+      ],
+      "sourceNames": [
+        "Mozambique Channel"
       ],
       "artificialTarget": false,
       "schematic": false
@@ -301,13 +356,13 @@
       "name": "Red Sea",
       "anchor": [
         2203.738,
-        1143.624
+        1143.625
       ],
       "focusBox": [
-        2123.598,
-        1010.876,
-        111.214,
-        183.469
+        2123.377,
+        1010.454,
+        111.442,
+        183.891
       ],
       "sourceNames": [
         "Red Sea",
@@ -320,14 +375,14 @@
     "black-sea": {
       "name": "Black Sea",
       "anchor": [
-        2113.622,
+        2113.621,
         854.759
       ],
       "focusBox": [
         2061.885,
-        813.383,
-        155.744,
-        83.776
+        808.59,
+        155.854,
+        88.649
       ],
       "sourceNames": [
         "Black Sea",
@@ -341,14 +396,14 @@
     "north-sea": {
       "name": "North Sea",
       "anchor": [
-        1831.731,
-        690.425
+        1831.73,
+        690.424
       ],
       "focusBox": [
-        1758.652,
-        623.589,
-        155.231,
-        137.609
+        1755.715,
+        622.631,
+        158.663,
+        138.567
       ],
       "sourceNames": [
         "North Sea",
@@ -358,22 +413,56 @@
       "artificialTarget": false,
       "schematic": false
     },
+    "bothnia": {
+      "name": "Gulf of Bothnia",
+      "anchor": [
+        1994.347,
+        609.41
+      ],
+      "focusBox": [
+        1970.563,
+        541.239,
+        83.872,
+        97.798
+      ],
+      "sourceNames": [
+        "Gulf of Bothnia"
+      ],
+      "artificialTarget": false,
+      "schematic": false
+    },
+    "finland": {
+      "name": "Gulf of Finland",
+      "anchor": [
+        2064.131,
+        634.658
+      ],
+      "focusBox": [
+        2029.359,
+        622.923,
+        73.102,
+        24.851
+      ],
+      "sourceNames": [
+        "Gulf of Finland"
+      ],
+      "artificialTarget": false,
+      "schematic": false
+    },
     "baltic": {
       "name": "Baltic Sea",
       "anchor": [
-        1994.347,
-        609.409
+        1993.498,
+        691.344
       ],
       "focusBox": [
-        1902.872,
-        541.922,
-        198.855,
-        178.965
+        1894.343,
+        636.674,
+        151.261,
+        88.677
       ],
       "sourceNames": [
         "Baltic Sea",
-        "Gulf of Bothnia",
-        "Gulf of Finland",
         "Gulf of Riga",
         "Kattegat",
         "Øresund",
@@ -389,10 +478,10 @@
         1029.348
       ],
       "focusBox": [
-        2277.225,
-        1004.994,
-        83.615,
-        70.446
+        2277.047,
+        1004.886,
+        83.793,
+        70.637
       ],
       "sourceNames": [
         "Persian Gulf"
@@ -400,22 +489,39 @@
       "artificialTarget": false,
       "schematic": false
     },
+    "thailand": {
+      "name": "Gulf of Thailand",
+      "anchor": [
+        2817.986,
+        1221.886
+      ],
+      "focusBox": [
+        2791.448,
+        1182.808,
+        59.685,
+        75.266
+      ],
+      "sourceNames": [
+        "Gulf of Thailand"
+      ],
+      "artificialTarget": false,
+      "schematic": false
+    },
     "south-china": {
       "name": "South China Sea",
       "anchor": [
-        2965.419,
-        1128.922
+        2965.417,
+        1128.923
       ],
       "focusBox": [
-        2791.586,
-        1077.68,
-        231.076,
-        274.283
+        2823.535,
+        1075.699,
+        199.127,
+        276.264
       ],
       "sourceNames": [
         "South China Sea",
         "Gulf of Tonkin",
-        "Gulf of Thailand",
         "Strait of Singapore",
         "Qiongzhou Strait"
       ],
@@ -425,14 +531,14 @@
     "california": {
       "name": "Gulf of California",
       "anchor": [
-        711.278,
-        1071.872
+        711.277,
+        1071.871
       ],
       "focusBox": [
-        650.662,
-        989.645,
-        80.116,
-        93.235
+        649.648,
+        988.869,
+        81.13,
+        94.011
       ],
       "sourceNames": [
         "Golfo de California"
@@ -447,10 +553,10 @@
         1057.853
       ],
       "focusBox": [
-        821.519,
-        1002.962,
-        179.525,
-        133.158
+        821.068,
+        1002.486,
+        179.976,
+        133.857
       ],
       "sourceNames": [
         "Gulf of Mexico",
@@ -467,15 +573,16 @@
       ],
       "focusBox": [
         0,
-        533.562,
-        231.089,
-        225.586
+        532.906,
+        232.168,
+        226.242
       ],
       "sourceNames": [
         "Bering Sea",
         "Bristol Bay",
         "Norton Sound",
-        "Gulf of Anadyr'"
+        "Gulf of Anadyr'",
+        "Karaginskiy Gulf"
       ],
       "artificialTarget": false,
       "schematic": false
@@ -484,13 +591,13 @@
       "name": "Sea of Okhotsk",
       "anchor": [
         3296.914,
-        733.507
+        733.508
       ],
       "focusBox": [
-        3152.117,
+        3151.734,
         592.935,
-        301.995,
-        264.994
+        304.775,
+        265.608
       ],
       "sourceNames": [
         "Sea of Okhotsk",
@@ -505,12 +612,12 @@
       "name": "Yellow Sea",
       "anchor": [
         3027.188,
-        958.413
+        958.412
       ],
       "focusBox": [
         2975.435,
         885.384,
-        94.334,
+        94.985,
         103.476
       ],
       "sourceNames": [
@@ -527,14 +634,16 @@
         631.237
       ],
       "focusBox": [
-        850.428,
-        460.322,
-        227.318,
-        249.879
+        850.008,
+        458.743,
+        305.403,
+        251.458
       ],
       "sourceNames": [
         "Hudson Bay",
-        "Foxe Basin"
+        "Foxe Basin",
+        "Hudson Strait",
+        "Ungava Bay"
       ],
       "artificialTarget": false,
       "schematic": false
@@ -543,12 +652,12 @@
       "name": "Sea of Japan",
       "anchor": [
         3142.3,
-        900.669
+        900.67
       ],
       "focusBox": [
         3073.72,
         728.536,
-        148.358,
+        148.972,
         234.249
       ],
       "sourceNames": [
@@ -562,13 +671,13 @@
     "east-china": {
       "name": "East China Sea",
       "anchor": [
-        3059.94,
+        3059.941,
         1010.637
       ],
       "focusBox": [
         2975.933,
         944.162,
-        133.222,
+        133.301,
         140.946
       ],
       "sourceNames": [
@@ -581,6 +690,243 @@
       "artificialTarget": false,
       "schematic": false
     },
+    "coral": {
+      "name": "Coral Sea",
+      "anchor": [
+        3350.351,
+        1484.786
+      ],
+      "focusBox": [
+        3221.405,
+        1394.276,
+        276.957,
+        233.492
+      ],
+      "sourceNames": [
+        "Coral Sea"
+      ],
+      "artificialTarget": false,
+      "schematic": false
+    },
+    "bass": {
+      "name": "Bass Strait",
+      "anchor": [
+        3263.888,
+        1743.902
+      ],
+      "focusBox": [
+        3235.692,
+        1716.358,
+        58.745,
+        39.968
+      ],
+      "sourceNames": [
+        "Bass Strait"
+      ],
+      "artificialTarget": false,
+      "schematic": false
+    },
+    "tasman": {
+      "name": "Tasman Sea",
+      "anchor": [
+        3398.127,
+        1743.93
+      ],
+      "focusBox": [
+        3267.363,
+        1627.576,
+        285.025,
+        248.928
+      ],
+      "sourceNames": [
+        "Tasman Sea"
+      ],
+      "artificialTarget": false,
+      "schematic": false
+    },
+    "weddell": {
+      "name": "Weddell Sea",
+      "anchor": [
+        1314.026,
+        2205.069
+      ],
+      "focusBox": [
+        961.139,
+        2058.416,
+        730.389,
+        394.785
+      ],
+      "sourceNames": [
+        "Weddell Sea"
+      ],
+      "artificialTarget": false,
+      "schematic": false
+    },
+    "ross": {
+      "name": "Ross Sea",
+      "anchor": [
+        88.585,
+        2292.47
+      ],
+      "focusBox": [
+        0,
+        2203.885,
+        329.329,
+        294.908
+      ],
+      "sourceNames": [],
+      "artificialTarget": false,
+      "schematic": false
+    },
+    "white": {
+      "name": "White Sea",
+      "anchor": [
+        2225.053,
+        510.706
+      ],
+      "focusBox": [
+        2118.509,
+        495.002,
+        127.123,
+        80.583
+      ],
+      "sourceNames": [
+        "White Sea"
+      ],
+      "artificialTarget": false,
+      "schematic": false
+    },
+    "barents": {
+      "name": "Barents Sea",
+      "anchor": [
+        2210.394,
+        377.835
+      ],
+      "focusBox": [
+        1969.191,
+        226.221,
+        519.738,
+        301.138
+      ],
+      "sourceNames": [
+        "Barents Sea"
+      ],
+      "artificialTarget": false,
+      "schematic": false
+    },
+    "norwegian": {
+      "name": "Norwegian Sea",
+      "anchor": [
+        1795.236,
+        521.718
+      ],
+      "focusBox": [
+        1657.666,
+        343.144,
+        418.63,
+        285.054
+      ],
+      "sourceNames": [
+        "Norwegian Sea"
+      ],
+      "artificialTarget": false,
+      "schematic": false
+    },
+    "baffin": {
+      "name": "Baffin Bay",
+      "anchor": [
+        1169.974,
+        412.242
+      ],
+      "focusBox": [
+        978.019,
+        300.152,
+        317.044,
+        177.684
+      ],
+      "sourceNames": [
+        "Baffin Bay"
+      ],
+      "artificialTarget": false,
+      "schematic": false
+    },
+    "davis": {
+      "name": "Davis Strait",
+      "anchor": [
+        1222.863,
+        576.176
+      ],
+      "focusBox": [
+        1099.784,
+        460.356,
+        253.975,
+        171.359
+      ],
+      "sourceNames": [
+        "Davis Strait"
+      ],
+      "artificialTarget": false,
+      "schematic": false
+    },
+    "labrador": {
+      "name": "Labrador Sea",
+      "anchor": [
+        1274.697,
+        684.273
+      ],
+      "focusBox": [
+        1151.717,
+        625.507,
+        208.843,
+        181.085
+      ],
+      "sourceNames": [
+        "Labrador Sea",
+        "Hamilton Inlet"
+      ],
+      "artificialTarget": false,
+      "schematic": false
+    },
+    "st-lawrence": {
+      "name": "Gulf of St. Lawrence",
+      "anchor": [
+        1196.951,
+        784.038
+      ],
+      "focusBox": [
+        1052.87,
+        745.062,
+        200.144,
+        91.791
+      ],
+      "sourceNames": [
+        "Gulf of Saint Lawrence",
+        "Saint Lawrence River",
+        "Strait of Belle Isle"
+      ],
+      "artificialTarget": false,
+      "schematic": false
+    },
+    "alaska": {
+      "name": "Gulf of Alaska",
+      "anchor": [
+        314.379,
+        661.498
+      ],
+      "focusBox": [
+        165.779,
+        611.138,
+        267.511,
+        108.058
+      ],
+      "sourceNames": [
+        "Gulf of Alaska",
+        "Cook Inlet",
+        "Prince William Sound"
+      ],
+      "artificialTarget": false,
+      "schematic": false
+    },
     "mediterranean": {
       "name": "Mediterranean Sea",
       "anchor": [
@@ -589,9 +935,9 @@
       ],
       "focusBox": [
         1743.85,
-        843.961,
-        418.033,
-        163.701
+        843.843,
+        418.312,
+        163.836
       ],
       "sourceNames": [
         "Mediterranean Sea",
@@ -609,14 +955,14 @@
     "caribbean": {
       "name": "Caribbean Sea",
       "anchor": [
-        1051.37,
+        1051.372,
         1171.332
       ],
       "focusBox": [
-        910.885,
-        1088.973,
-        297.026,
-        151.444
+        910.689,
+        1088.792,
+        297.222,
+        151.693
       ],
       "sourceNames": [
         "Caribbean Sea",
@@ -630,14 +976,14 @@
     "southern": {
       "name": "Southern Ocean",
       "anchor": [
-        1388.902,
-        2170.905
+        352.562,
+        2139.541
       ],
       "focusBox": [
         0,
         2005.493,
         3600,
-        493.3
+        315.9
       ],
       "sourceNames": [],
       "artificialTarget": false,
@@ -646,18 +992,16 @@
     "arctic": {
       "name": "Arctic Ocean",
       "anchor": [
-        368.182,
+        368.171,
         234.395
       ],
       "focusBox": [
         0,
         0,
         3600,
-        575.585
+        553.473
       ],
-      "sourceNames": [
-        "White Sea"
-      ],
+      "sourceNames": [],
       "artificialTarget": false,
       "schematic": false
     },
@@ -670,7 +1014,7 @@
       "focusBox": [
         2000,
         1173.03,
-        1269,
+        1268.47,
         832.463
       ],
       "sourceNames": [],
@@ -680,14 +1024,14 @@
     "atlantic": {
       "name": "Atlantic Ocean",
       "anchor": [
-        1478.218,
-        1726.937
+        1478.217,
+        1726.936
       ],
       "focusBox": [
         969.649,
-        530.442,
+        493.879,
         1030.351,
-        1475.051
+        1511.614
       ],
       "sourceNames": [],
       "artificialTarget": false,
@@ -696,14 +1040,14 @@
     "pacific": {
       "name": "Pacific Ocean",
       "anchor": [
-        328.235,
-        902.655
+        335.57,
+        909.194
       ],
       "focusBox": [
         0,
-        611.138,
-        1127,
-        1394.355
+        641.902,
+        1127.3,
+        1363.591
       ],
       "sourceNames": [],
       "artificialTarget": false,

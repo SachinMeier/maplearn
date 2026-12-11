@@ -61,14 +61,29 @@ sea('ionian','Ionian Sea');
 sea('aegean','Aegean Sea',['Aegean Sea','Sea of Crete']);
 sea('english-channel','English Channel');
 sea('aden','Gulf of Aden',['Gulf of Aden','Bab el Mandeb']);
-sea('arabian','Arabian Sea');
+// Allocated before the Arabian Sea, whose coarse source limit leaves the
+// Makran and Omani shores of the gulf otherwise unassigned.
+sea('oman','Gulf of Oman');
+sea('arabian','Arabian Sea',['Arabian Sea','Gulf of Kutch']);
 sea('bengal','Bay of Bengal');
+// The Andaman Sea lies east of the Andaman and Nicobar chain. As its own
+// answer it no longer leaves an enclosed pocket of Indian Ocean behind the islands.
+sea('andaman','Andaman Sea');
+sea('mozambique','Mozambique Channel');
 sea('red-sea','Red Sea',['Red Sea','Gulf of Suez','Gulf of Aqaba']);
 sea('black-sea','Black Sea',['Black Sea','Sea of Marmara','Bosporus','Dardanelles']);
 sea('north-sea','North Sea',['North Sea','Waddenzee','Skagerrak']);
-sea('baltic','Baltic Sea',['Baltic Sea','Gulf of Bothnia','Gulf of Finland','Gulf of Riga','Kattegat','Øresund','Mecklenburger Bucht']);
+sea('bothnia','Gulf of Bothnia');
+sea('finland','Gulf of Finland');
+sea('baltic','Baltic Sea',['Baltic Sea','Gulf of Riga','Kattegat','Øresund','Mecklenburger Bucht']);
 sea('persian-gulf','Persian Gulf');
-sea('south-china','South China Sea',['South China Sea','Gulf of Tonkin','Gulf of Thailand','Strait of Singapore','Qiongzhou Strait'], {
+sea('thailand','Gulf of Thailand',undefined,{
+  // Thai, Cambodian and Vietnamese shores inland of the coarse label limit.
+  // The open edge stays on the Ca Mau–Kota Bharu closing line.
+  extension:shape([[102.2,6.15],[101.3,6.3],[100.3,7],[99.6,8.5],[99,10.5],[99,13.8],
+    [101,14],[102.8,12.8],[104,11.5],[105,10],[105.1,9],[104.75,8.55]]),
+});
+sea('south-china','South China Sea',['South China Sea','Gulf of Tonkin','Strait of Singapore','Qiongzhou Strait'], {
   // Carry the label mask inland along the mainland and western Borneo.
   // The ocean intersection still supplies every coastline/island; these
   // catchments close bays and coastal slivers without buffering open-sea limits.
@@ -84,7 +99,8 @@ sea('south-china','South China Sea',['South China Sea','Gulf of Tonkin','Gulf of
 });
 sea('california','Gulf of California',['Golfo de California']);
 sea('mexico','Gulf of Mexico',['Gulf of Mexico','Bahía de Campeche']);
-sea('bering-sea','Bering Sea',['Bering Sea','Bristol Bay','Norton Sound','Gulf of Anadyr\'']);
+// Karaginskiy Gulf, with Proliv Litke behind Karaginsky Island, opens onto the Bering Sea.
+sea('bering-sea','Bering Sea',['Bering Sea','Bristol Bay','Norton Sound','Gulf of Anadyr\'','Karaginskiy Gulf']);
 sea('okhotsk','Sea of Okhotsk',['Sea of Okhotsk','Shelikhova Gulf','Gulf of Sakhalin','Uda Bay']);
 sea('yellow-sea','Yellow Sea',['Yellow Sea','Bo Hai'], {
   // Both northern arms (Bohai and Korea Bay) form one answer. Enclose their
@@ -92,7 +108,9 @@ sea('yellow-sea','Yellow Sea',['Yellow Sea','Bo Hai'], {
   extension:clipping.union(rectangle(117,37.5,126,41.5),
     shape([[120.8,32.2],[119,33],[118,37],[121,39],[122,38],[121,35],[122,33]])),
 });
-sea('hudson','Hudson Bay',['Hudson Bay','Foxe Basin']);
+// Hudson Strait and Ungava Bay are the bay's outlet; alone they would leave an
+// Atlantic enclave between Hudson Bay, the Labrador Sea and Davis Strait.
+sea('hudson','Hudson Bay',['Hudson Bay','Foxe Basin','Hudson Strait','Ungava Bay']);
 sea('japan','Sea of Japan',['Sea of Japan','East Korea Bay','Tatar Strait'], {
   extension:clipping.union(
     // Stay on the Sea of Japan side of Honshu's inland divide.
@@ -109,6 +127,31 @@ sea('east-china','East China Sea',['East China Sea','Taiwan Strait','Hangzhou Ba
     // Korea's southern bays belong with the Korea Strait, rather than Pacific.
     shape([[126,34],[126.2,35],[128.5,35.5],[129.6,36],[130,35.5],[128,33.5]])),
 });
+
+sea('coral','Coral Sea');
+sea('bass','Bass Strait');
+sea('tasman','Tasman Sea');
+sea('weddell','Weddell Sea',undefined,{
+  // The source polygon stops at 71°S. Extend north to the Joinville–Cape
+  // Norvegia limit, closing along the Antarctic Peninsula's spine.
+  extension:shape([[-57.75,-63.5],[-12.07,-71.3],[-61.07,-71.13],[-64,-70.5],[-65,-69],
+    [-66,-68],[-66,-67],[-64.75,-66.5],[-63.75,-66],[-62.75,-65.5],[-62.3,-65],
+    [-61.5,-64.7],[-60,-64]]),
+});
+// The source polygon continues along Marie Byrd Land into the Amundsen Sea.
+// End it at Cape Colbeck (158°W).
+sea('ross','Ross Sea',[],{mask:clipping.intersection(named('Ross Sea'),
+  clipping.union(rectangle(150,-90,180,-60),rectangle(-180,-90,-158,-60)))});
+// The White Sea extends south of the Arctic Circle. Enclose its detailed
+// shoreline as well as the source label area.
+sea('white','White Sea',undefined,{extension:rectangle(31,63,45,67)});
+sea('barents','Barents Sea');
+sea('norwegian','Norwegian Sea');
+sea('baffin','Baffin Bay');
+sea('davis','Davis Strait');
+sea('labrador','Labrador Sea',['Labrador Sea','Hamilton Inlet']);
+sea('st-lawrence','Gulf of St. Lawrence',['Gulf of Saint Lawrence','Saint Lawrence River','Strait of Belle Isle']);
+sea('alaska','Gulf of Alaska',['Gulf of Alaska','Cook Inlet','Prince William Sound']);
 
 sea('mediterranean','Mediterranean Sea',['Mediterranean Sea','Alboran Sea','Balearic Sea','Ligurian Sea','Tyrrhenian Sea','Gulf of Sidra','Gulf of Gabès','Golfe du Lion']);
 // The connected Maracaibo basin is grouped with the Caribbean, not a separate
@@ -137,20 +180,50 @@ for (const spec of specs) {
 let remaining = clipping.difference(water, ...allocated);
 // Broad ocean divisions cross land where possible. Only the open-water sections
 // matter: 60°S, Cape Agulhas (20°E), Tasmania (146.9°E), Cape Horn (67.3°W).
+// The Denmark Strait south-west of the Greenland–Iceland crossing, north of
+// the Arctic Circle, remains Atlantic.
+const denmarkStrait = shape([[-45,66.562],[-45,69],[-27,69],[-26.417,68.659],[-23.283,66.562]]);
 const basins = [
   ['southern','Southern Ocean',rectangle(-180,-90,180,-60)],
-  // The White Sea extends south of the Arctic Circle. Enclose its detailed
-  // shoreline as well as the source label area, so none falls into the Atlantic.
-  ['arctic','Arctic Ocean',clipping.union(rectangle(-180,66.562,180,90),
-    named('White Sea'),rectangle(31,63,45,67)),['White Sea']],
-  ['indian','Indian Ocean',shape([[20,-60],[146.9,-60],[146.9,-40],[130,-12],[105,-5],[99,8],[99,30],[45,35],[35,30],[20,30]])],
+  // North of the Bering Strait, the Chukchi Sea reaches south of the Arctic
+  // Circle. Between Greenland and Iceland the limit crosses the Denmark Strait
+  // at its narrowest, then follows Iceland to the Norwegian Sea's limit, rather
+  // than the circle grazing Iceland's north coast.
+  ['arctic','Arctic Ocean',clipping.union(clipping.difference(rectangle(-180,66.562,180,90),denmarkStrait),
+    rectangle(-178,65.5,-155,66.562),
+    shape([[-30,69.5],[-27,69],[-26.417,68.659],[-23.105,66.443],[-22.905,66.37],[-22.625,66.37],
+      [-22.305,66.27],[-21.085,65.09],[-13.665,65.53],[-13.67,65.55],[-10,66.3],[-10,69.5]]))],
+  // East of Tasmania the limit runs through Tasman Sea water (already
+  // allocated) back to the mainland. North of Australia it crosses open water
+  // only between Cape Don and Timor, then through each strait of the Lesser
+  // Sunda chain at its narrowest point, over land between crossings: Timor,
+  // Alor, Pantar, Lembata, Adonara, Flores, Komodo, Sumbawa, Lombok, Bali,
+  // Java, then the Sunda Strait to Sumatra.
+  ['indian','Indian Ocean',shape([[20,-60],[146.847,-60],[146.847,-43.641],[147.027,-42.881],
+    [148.25,-41.1],[149,-40.5],[150.5,-37.6],[149.5,-37.2],[140,-25],[133,-15],[133,-12.5],
+    [132.678,-11.59],[132.378,-11.4],[132.108,-11.42],[131.848,-11.27],[131.768,-11.311],
+    [127.313,-8.415],[125.164,-8.625],
+    [125.1,-8.358],[124.345,-8.396],
+    [124.283,-8.339],[124.055,-8.409],[123.985,-8.338],
+    [123.932,-8.271],[123.726,-8.294],[123.526,-8.414],[123.476,-8.314],[123.366,-8.304],
+    [123.345,-8.288],[123.036,-8.332],
+    [123.026,-8.32],[122.814,-8.377],[122.384,-8.657],[119.804,-8.597],
+    [119.587,-8.562],[119.451,-8.56],[119.381,-8.6],
+    [119.204,-8.611],[118.99,-8.691],[118.36,-8.571],[118.23,-8.691],[117.82,-8.781],[116.79,-8.584],
+    [116.681,-8.556],[116.028,-8.445],
+    [115.714,-8.375],[114.448,-8.122],
+    [114.405,-8.158],[111.412,-7.482],[106.5,-6.6],[105.997,-5.918],
+    [105.783,-5.829],[105,-5],[102.812,-2.216],[99,8],[99,30],[45,35],[35,30],[20,30]])],
   // Follow the continental interior through Mexico and the Central American
   // isthmus. A straight shortcut crosses the Pacific off southern Mexico.
-  ['atlantic','Atlantic Ocean',shape([[-67.3,-60],[20,-60],[20,30],[45,35],[45,66.562],
+  ['atlantic','Atlantic Ocean',clipping.union(denmarkStrait,shape([[-67.27,-60],[20,-60],[20,30],[45,35],[45,66.562],
     [-100,66.562],[-100,25],[-99,20],[-97,18],[-94.5,17.5],[-92,16.5],
     [-90.5,15.2],[-88.8,14.5],[-86.5,13.3],[-85.2,11.8],[-84,10.1],
     [-83,9.2],[-82,8.7],[-81.2,8.5],[-80.6,8.6],[-80,9.05],[-79.5,9.2],
-    [-78.5,9.1],[-77.5,8],[-76.5,6],[-75,1],[-70,-20],[-67.3,-56]])],
+    [-78.5,9.1],[-77.5,8],[-76.5,6],[-75,1],[-70,-20],
+    // East of the Andes, across the Strait of Magellan (already allocated)
+    // and Tierra del Fuego, then south along Cape Horn's meridian.
+    [-70.5,-40],[-71,-45],[-71.5,-50],[-70.6,-52.2],[-69.3,-52.9],[-67.27,-54.8]]))],
   ['pacific','Pacific Ocean',rectangle(-180,-90,180,90)],
 ];
 for (const [code,name,mask,names = []] of basins) {
@@ -160,7 +233,91 @@ for (const [code,name,mask,names = []] of basins) {
   console.log(`Allocated ${name}`);
 }
 assert.equal(remaining.length,0,'All marine water must be allocated');
+const pocketLimit = 50;
 const area = ring => Math.abs(ring.reduce((a,p,i)=>{const q=ring[(i+1)%ring.length];return a+p[0]*q[1]-q[0]*p[1]},0)/2);
+// No answer may be split into separate pieces of water. Coarse sea limits
+// strand small coastal pockets: bays between a label polygon and the detailed
+// shoreline, channels behind island chains, or slivers beside a basin limit.
+// Each pocket joins the neighboring region it shares most boundary with.
+// Pockets resolve in rounds, so a pocket bordered only by other pockets
+// follows them into their final region. Neighbors share boundary vertices,
+// because every region is cut from the same geometry.
+const pieces = entries.flatMap(entry => {
+  const largest = Math.max(...entry.geometry.map(p=>area(p[0])));
+  return entry.geometry.map(polygon => {
+    const size = area(polygon[0]);
+    // Large pieces cut by the cylindrical seam continue across it.
+    const seam = size >= 1 && polygon[0].some(p=>Math.abs(p[0])===180);
+    return {entry, owner:entry, polygon, size, resolved: size===largest || seam};
+  });
+});
+for (const piece of pieces) if (!piece.resolved && piece.size >= pocketLimit)
+  throw new Error(`${piece.entry.name} has a large detached piece at ${piece.polygon[0][0]}`);
+const key = p => `${p[0].toFixed(6)},${p[1].toFixed(6)}`;
+const vertexPieces = new Map();
+pieces.forEach((piece,i) => { for (const ring of piece.polygon) for (const p of ring) {
+  const k=key(p); if (!vertexPieces.has(k)) vertexPieces.set(k,new Set()); vertexPieces.get(k).add(i);
+}});
+for (const [i,piece] of pieces.entries()) {
+  if (piece.resolved) continue;
+  piece.shared = new Map(); piece.touching = new Map();
+  for (const ring of piece.polygon) for (const p of ring) for (const j of vertexPieces.get(key(p)))
+    if (j!==i) piece.touching.set(j,(piece.touching.get(j)??0)+1);
+  for (const ring of piece.polygon) for (let v=1;v<ring.length;v++) {
+    const a=vertexPieces.get(key(ring[v-1])), b=vertexPieces.get(key(ring[v]));
+    for (const j of a) if (j!==i&&b.has(j))
+      piece.shared.set(j,(piece.shared.get(j)??0)+Math.hypot(ring[v][0]-ring[v-1][0],ring[v][1]-ring[v-1][1]));
+  }
+}
+for (let progress=true; progress;) {
+  progress=false;
+  for (const piece of pieces) {
+    if (piece.resolved) continue;
+    // Where several limits meet a coast, one side may carry an extra vertex
+    // on the shared edge. Without a matched edge, count shared vertices.
+    const byOwner = new Map();
+    for (const [j,length] of piece.shared) if (pieces[j].resolved)
+      byOwner.set(pieces[j].owner,(byOwner.get(pieces[j].owner)??0)+length);
+    if (!byOwner.size) for (const [j,count] of piece.touching) if (pieces[j].resolved)
+      byOwner.set(pieces[j].owner,(byOwner.get(pieces[j].owner)??0)+count);
+    if (!byOwner.size) continue;
+    piece.owner = [...byOwner].sort((x,y)=>y[1]-x[1])[0][0];
+    piece.resolved = progress = true;
+    if (piece.owner!==piece.entry && piece.size>.05)
+      console.log(`Moved ${piece.entry.name} pocket (${piece.size.toFixed(3)} sq°) at ${piece.polygon[0][0].map(n=>n.toFixed(2))} to ${piece.owner.name}`);
+  }
+}
+// polygon-clipping occasionally fails on one batch of near-coincident edges.
+// Merging the pockets one at a time then succeeds.
+function mergePockets(entry, native, incoming) {
+  try { return clipping.union(native, ...incoming.map(p=>[p])); } catch {}
+  let geometry = native;
+  for (const polygon of incoming) {
+    const snapped = polygon.map(r=>r.map(p=>p.map(n=>+n.toFixed(9))));
+    try { geometry = clipping.union(geometry, [polygon]); continue; } catch {}
+    try { geometry = clipping.union(geometry, clipping.union([snapped])); }
+    catch (error) { console.log(`FAILED merging pocket at ${polygon[0][0]} into ${entry.name}: ${error.message}`); }
+  }
+  return geometry;
+}
+for (const entry of entries) {
+  const own = pieces.filter(p=>p.owner===entry);
+  const moved = own.some(p=>p.entry!==entry) || own.length!==entry.geometry.length;
+  const native = own.filter(p=>p.entry===entry).map(p=>p.polygon), incoming = own.filter(p=>p.entry!==entry);
+  entry.geometry = incoming.length ? mergePockets(entry, native, incoming.map(p=>p.polygon)) : native;
+  if (moved) console.log(`${entry.name}: ${own.filter(p=>p.entry!==entry).length} pockets in, now ${entry.geometry.length} pieces`);
+}
+// Enforce contiguity: besides an answer's main body and the far half of a
+// seam-crossing body, only isolated lagoons touching no other region remain.
+for (const entry of entries) {
+  const main = Math.max(...entry.geometry.map(p=>area(p[0])));
+  for (const polygon of entry.geometry) {
+    if (area(polygon[0])===main || (area(polygon[0])>=1&&polygon[0].some(p=>Math.abs(p[0])===180))) continue;
+    const others = new Set(polygon.flatMap(r=>r.flatMap(p=>[...(vertexPieces.get(key(p))??[])].map(j=>pieces[j].owner))));
+    others.delete(entry);
+    assert.equal(others.size, 0, `${entry.name} has a detached piece at ${polygon[0][0]}`);
+  }
+}
 const path = ps => ps.map(p=>p.map(r=>'M'+r.map(p=>p.join(',')).join('L')+'Z').join('')).join('');
 // Project shared vertices identically. Topology makes a single border mesh.
 for (const e of entries) {

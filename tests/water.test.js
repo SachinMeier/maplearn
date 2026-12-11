@@ -10,7 +10,7 @@ const manifest=JSON.parse(readFileSync(new URL('assets/maps/world-waters.manifes
 const roster=JSON.parse(readFileSync(new URL('assets/maps/world-waters.countries.json',root)));
 
 test('water roster is complete, source snapshots are pinned, and menu registration is unique',()=>{
-  assert.equal(roster.length,38);
+  assert.equal(roster.length,57);
   assert(roster.every(r=>r.microstate===false));
   assert(!roster.some(r=>/lake/i.test(r.name)));
   assert.equal(roster.find(r=>r.code==='california')?.name,'Gulf of California');
@@ -20,6 +20,12 @@ test('water roster is complete, source snapshots are pinned, and menu registrati
   assert.equal(roster.find(r=>r.code==='okhotsk')?.name,'Sea of Okhotsk');
   assert.equal(roster.find(r=>r.code==='aden')?.name,'Gulf of Aden');
   assert.equal(roster.find(r=>r.code==='east-china')?.name,'East China Sea');
+  for(const [code,name] of [['oman','Gulf of Oman'],['andaman','Andaman Sea'],['mozambique','Mozambique Channel'],
+    ['thailand','Gulf of Thailand'],['coral','Coral Sea'],['bass','Bass Strait'],['tasman','Tasman Sea'],
+    ['weddell','Weddell Sea'],['ross','Ross Sea'],['white','White Sea'],['barents','Barents Sea'],
+    ['norwegian','Norwegian Sea'],['baffin','Baffin Bay'],['davis','Davis Strait'],['labrador','Labrador Sea'],
+    ['st-lawrence','Gulf of St. Lawrence'],['alaska','Gulf of Alaska'],['bothnia','Gulf of Bothnia'],['finland','Gulf of Finland']])
+    assert.equal(roster.find(r=>r.code===code)?.name,name);
   for(const code of ['singapore','kamchatka-gulf','korea-bay'])assert(!roster.some(r=>r.code===code));
   const codes=[...svg.matchAll(/<g data-country="([^"]+)"/g)].map(m=>m[1]);
   assert.deepEqual(codes.sort(),roster.map(r=>r.code).sort());
