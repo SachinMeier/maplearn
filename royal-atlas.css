@@ -120,7 +120,7 @@ button,.map-download-card,.map-card,.download-button,.menu-actions a{-webkit-use
 .map-download-card .download-status,.map-download-card .download-message{color:#4d5138}
 .map-download-card .download-status.offline-saved{color:#705326}
 .map-download-card .download-button{color:#76551e;border:1px solid #a17a36;border-radius:2px;background:transparent;min-height:32px;padding:5px 10px;font-weight:600}
-.map-download-card .download-button:hover:not(:disabled){background:#ead7a650;border-color:#745420}
+.map-download-card .download-button:hover:not(:disabled){background:transparent;border-color:#745420}
 .map-download-card .remove-download{color:#844d39;border-color:#a27655}
 .geolearn-card .map-download{justify-content:center}
 @media(max-width:600px){.map-download-card .map-download{padding:5px 8px}}
@@ -132,6 +132,5 @@ button,.map-download-card,.map-card,.download-button,.menu-actions a{-webkit-use
 .section-toggle{padding:4px 0;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer}
 .section-toggle:hover{color:#f1dfaf}
 .section-count[hidden],.region-options[hidden]{display:none!important}
-/* Small parchment backings keep overlaid controls legible over coastlines. */
-.map-download-card .download-status{padding:3px 5px;background:#eadcb5de;border-radius:2px}
-.map-download-card .download-button{background:#eadcb5de}
+/* Controls sit directly over the map without a background panel. */
+.map-download-card .download-status{padding:3px 5px;background:transparent}
