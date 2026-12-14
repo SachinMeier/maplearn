@@ -18,7 +18,9 @@
     "maps:france": "node scripts/generate-france.mjs",
     "maps:massachusetts": "node scripts/generate-massachusetts.mjs",
     "maps:india": "node scripts/generate-india.mjs",
-    "maps:china": "node scripts/generate-china.mjs"
+    "maps:china": "node scripts/generate-china.mjs",
+    "maps:atlas": "node scripts/generate-atlas-water.mjs && node scripts/generate-atlas-thumbnails.mjs && node scripts/offline-manifest.mjs",
+    "maps:atlas-colors": "node scripts/generate-atlas-colors.mjs && node scripts/generate-atlas-thumbnails.mjs && node scripts/offline-manifest.mjs"
   },
   "devDependencies": {
     "polygon-clipping": "0.15.7",

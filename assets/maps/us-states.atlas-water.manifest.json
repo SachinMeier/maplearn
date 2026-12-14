@@ -1,0 +1,51 @@
+{
+  "id": "us-states",
+  "projection": "Albers equal-area",
+  "viewBox": [
+    0,
+    0,
+    1200,
+    760
+  ],
+  "clippedToLand": true,
+  "sources": [
+    {
+      "file": "assets/maps/sources/ne_10m_rivers_lake_centerlines.v5.1.2.geojson.gz",
+      "sha256": "bb854a900ecbd3b408df46d5e16e3e0f974ba55993f9d8b5c26e855273c0905a",
+      "license": "Public domain",
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_rivers_lake_centerlines.geojson"
+    },
+    {
+      "file": "assets/maps/sources/us-states-census-2024.geojson.gz",
+      "sha256": "3c426c67e70afe5b79aa9896bfae96f94027565dd5728c6c54f30f55f5dc19db",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/Generalized_ACS2024/State_County/MapServer/7/query?where=1%3D1&outFields=STATE%2CSTUSAB%2CNAME&outSR=4326&returnGeometry=true&f=geojson",
+      "attribution": "U.S. Census Bureau, 2024 generalized state boundaries, 1:500,000",
+      "license": "U.S. federal government public-domain geographic data"
+    }
+  ],
+  "selection": "Natural Earth scale rank ≤ 5",
+  "rivers": [
+    "Snake",
+    "Rio Grande",
+    "Arkansas",
+    "Mississippi",
+    "Stikine",
+    "Colorado",
+    "Sacramento",
+    "Tennessee",
+    "Klamath",
+    "Holston",
+    "Sprague",
+    "St. Lawrence",
+    "Mississippi",
+    "Yukon",
+    "Columbia",
+    "Madison",
+    "Allegheny",
+    "Niagara",
+    "St. Clair",
+    "Missouri",
+    "Ohio"
+  ],
+  "svgBytes": 152488
+}

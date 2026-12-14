@@ -1,3 +1,4 @@
+import { definitions } from './europe-river-selection.mjs';
 // Offline generation from pinned, public-domain Natural Earth snapshots.
 import { readFile, writeFile } from 'node:fs/promises';
 import { gunzipSync } from 'node:zlib';
@@ -35,39 +36,6 @@ const data = await Promise.all(sources.map(async s => {
 
 // A balanced learning selection, not a ranking of Europe's 31 longest rivers.
 // Combine international names, lake centerlines, and named supplements.
-const definitions = [
-  ['shannon', 'Shannon', ['Shannon']],
-  ['thames', 'Thames', ['Thames']],
-  ['severn', 'Severn', ['Severn']],
-  ['loire', 'Loire', ['Loire']],
-  ['seine', 'Seine', ['Seine']],
-  ['somme', 'Somme', ['Somme']],
-  ['garonne', 'Garonne', ['Garonne']],
-  ['rhone', 'Rhône', ['Rhône', 'Rhne']],
-  ['rhine', 'Rhine', ['Rhine', 'Rhein', 'Rhin', 'Waal', 'Nederrijn', 'Lek']],
-  ['meuse', 'Meuse', ['Maas']],
-  ['elbe', 'Elbe', ['Elbe']],
-  ['oder', 'Oder', ['Oder']],
-  ['vistula', 'Vistula', ['Vistula']],
-  ['danube', 'Danube', ['Danube', 'Donau', 'Bratul Chillia', 'Bratul Sulina', 'Bratul Sfintu Gheorghe']],
-  ['po', 'Po', ['Po']],
-  ['tiber', 'Tiber', ['Tevere']],
-  ['douro', 'Douro', ['Duero']],
-  ['tagus', 'Tagus', ['Tajo', 'Tejo']],
-  ['guadiana', 'Guadiana', ['Guadiana']],
-  ['guadalquivir', 'Guadalquivir', ['Guadalquivir']],
-  ['ebro', 'Ebro', ['Ebro']],
-  ['dnieper', 'Dnieper (Dnipro)', ['Dnipro', 'Dnepre', 'Dnepr']],
-  ['dniester', 'Dniester', ['Dniester']],
-  ['don', 'Don', ['Don']],
-  ['volga', 'Volga (upper course)', ['Volga']],
-  ['daugava', 'Daugava', ['Daugava']],
-  ['neva', 'Neva', ['Neva']],
-  ['glomma', 'Glomma', ['Glomma']],
-  ['sava', 'Sava', ['Sava']],
-  ['kemijoki', 'Kemijoki', ['Kemijoki']],
-  ['dalalven', 'Dalälven', ['Dalälven']],
-];
 assert.equal(definitions.length, 31);
 
 // Liang–Barsky clipping keeps open paths open; never close a river or draw

@@ -1,0 +1,60 @@
+{
+  "id": "europe",
+  "projection": "Miller cylindrical",
+  "viewBox": [
+    1470,
+    198.30233,
+    1040,
+    779.118091
+  ],
+  "clippedToLand": true,
+  "sources": [
+    {
+      "file": "assets/maps/sources/ne_10m_rivers_lake_centerlines.v5.1.2.geojson.gz",
+      "sha256": "bb854a900ecbd3b408df46d5e16e3e0f974ba55993f9d8b5c26e855273c0905a",
+      "license": "Public domain",
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_rivers_lake_centerlines.geojson"
+    },
+    {
+      "file": "assets/maps/sources/ne_10m_rivers_europe.v5.1.2.geojson.gz",
+      "sha256": "90712202ac46985812e90840df9acd5101599a9c649868d5bc55ee96c2fedd4c",
+      "license": "Public domain",
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_rivers_europe.geojson"
+    }
+  ],
+  "selection": "The existing 31 European Rivers quiz selections, in the country map’s Miller projection",
+  "rivers": [
+    "Shannon",
+    "Thames",
+    "Severn",
+    "Loire",
+    "Seine",
+    "Somme",
+    "Garonne",
+    "Rhône",
+    "Rhine",
+    "Meuse",
+    "Elbe",
+    "Oder",
+    "Vistula",
+    "Danube",
+    "Po",
+    "Tiber",
+    "Douro",
+    "Tagus",
+    "Guadiana",
+    "Guadalquivir",
+    "Ebro",
+    "Dnieper (Dnipro)",
+    "Dniester",
+    "Don",
+    "Volga",
+    "Daugava",
+    "Neva",
+    "Glomma",
+    "Sava",
+    "Kemijoki",
+    "Dalälven"
+  ],
+  "svgBytes": 210177
+}

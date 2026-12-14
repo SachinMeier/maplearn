@@ -52,3 +52,10 @@ maps.push({ id: 'chinese-provinces', name: 'Chinese Provinces', unit: 'province-
   credit: 'Made with Natural Earth · 33 province-level divisions, excluding Taiwan · dashed circles enlarge small targets',
   creditUrl: 'https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/',
   svg: './assets/maps/chinese-provinces.svg', countries: './assets/maps/chinese-provinces.countries.json' });
+
+// Optional cartographic layers share the map projection and offline download.
+for (const map of maps.filter(map => ['world', 'us-states', 'europe', 'africa', 'oceania'].includes(map.id))) {
+  map.atlasWater = `./assets/maps/${map.id}.atlas-water.svg`;
+  map.extraFiles = [...(map.extraFiles ?? []), map.atlasWater, `./assets/maps/${map.id}.atlas-water.manifest.json`];
+  map.credit = `${map.credit ?? 'Boundaries: Natural Earth'} · Reference rivers: Natural Earth, public domain`;
+}

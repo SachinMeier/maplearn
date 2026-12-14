@@ -163,3 +163,78 @@ h1 { font-size: 34px; font-weight: 620; letter-spacing: -1px; margin: 0; }
 /* SVG focus uses shape highlighting, never a rectangular browser outline. */
 .map-surface svg, .map-surface svg * { outline: none !important; -webkit-tap-highlight-color: transparent; }
 .map-surface { -webkit-user-select: none; -webkit-touch-callout: none; }
+
+/* Explorer's atlas: warm paper, engraved rules, yellow cover trim. */
+:root { color-scheme: light; color: #252721; background: #f5f1e7; --panel: #fbf8f0; --line: #cdc9b9; --muted: #67695d; --ocean: #c8dfe2; --land: #f6f0db; --solved: #dce6bc; --atlas-yellow: #f0ca28; }
+body { border-top: 10px solid var(--atlas-yellow); }
+.home { width: min(1320px, 100%); padding: 30px 52px 24px; }
+.home-header { padding-bottom: 25px; border-bottom: 1px solid #35392d; margin-bottom: 28px; }
+.home-header h1 { font: 36px/1.2 Georgia, serif; }
+.section-label { display: flex; align-items: center; gap: 13px; font-size: 10px; letter-spacing: .14em; color: #34372e; font-weight: 700; margin: 0 0 14px; }
+.section-label span { color: #34372e; font-weight: 700; }
+.section-label::after { content: ''; height: 1px; background: #d2cebf; flex: 1; margin-left: 6px; }
+.region-options { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.home > section + section, #world-options + section { margin-top: 30px; }
+.map-download-card { aspect-ratio: auto; display: grid; grid-template-rows: minmax(0, 1fr) auto; min-width: 0; border-radius: 0; border-color: #c4c4b5; background: #faf8f0; box-shadow: 0 3px 0 #dedacd66; }
+.map-download-card > .map-card { border-radius: 0; padding: 0; gap: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: 156px auto; background: transparent; }
+.map-card:hover, .geolearn-card:hover > .map-card { background: #f0ebdd; }
+.map-download-card:hover { border-color: #7e8874; }
+.map-download-card .thumbnail { grid-column: 1/-1; width: 100%; height: 100%; border-radius: 0; background: #c8dfe2; border-bottom: 1px solid #c4c4b5; overflow: hidden; }
+.map-download-card .thumbnail img { width: 100%; height: 100%; padding: 8px; object-fit: contain; }
+.map-download-card .card-name { padding: 14px 16px; font: 20px/1.2 Georgia, 'Times New Roman', serif; }
+.map-download-card .arrow { margin: 0 16px 0 0; width: 16px; color: #686c59; }
+.map-download { padding: 0 8px 0 16px; min-height: 42px; border-color: #e3dfd2; }
+.download-status, .download-button { font-size: 10px; }
+.download-button { min-height: 38px; color: #4b5842; letter-spacing: .02em; border-radius: 0; }
+.download-button:hover:not(:disabled) { background: #e7e7d7; }
+.remove-download { color: #8b3735; border-color: #c9a892; }
+.remove-download:hover:not(:disabled) { background: #edd8ca; }
+.offline-saved { color: #326543; }
+#world-options { grid-template-columns: 1fr; }
+#world-options .map-download-card { position: relative; min-height: 205px; }
+#world-options .map-card { grid-template-columns: 53% 1fr 40px; grid-template-rows: 1fr; }
+#world-options .thumbnail { grid-column: 1; grid-row: 1 / 3; border: 0; border-right: 1px solid #b5c8c6; background: #c8dfe2; }
+#world-options .thumbnail img { max-height: 205px; padding: 8px; }
+#world-options .card-name { font-size: 36px; padding: 28px; align-self: center; }
+#world-options .map-download { position: absolute; bottom: 0; left: 53%; right: 0; border-top: 0; padding-left: 28px; }
+.offline-help { margin: 15px 0; }
+.game { background: #f5f1e7; color: #252721; border: 12px solid var(--atlas-yellow); }
+.game::after { content: ''; position: absolute; inset: 5px; border: 1px solid #6d705d; pointer-events: none; }
+.map-surface { inset: 18px; border: 1px solid #707c71; background: var(--ocean); }
+.map-surface > svg.atlas-map { background: var(--ocean); }
+.atlas-edge { fill: none; stroke-linejoin: round; stroke-linecap: round; pointer-events: none; }
+.atlas-map .context-land { fill: #e7e4d6; }
+.atlas-map .border-mesh { stroke: #252d29; stroke-width: .7; }
+.atlas-map .hit-outline { stroke: #485348; }
+.game-topbar { top: 32px; left: 30px; right: 30px; grid-template-columns: 46px minmax(0, 1fr) 46px; gap: 20px; align-items: center; }
+.country-pill { grid-column: 2; justify-self: center; min-height: 48px; border-radius: 0; border: 1px solid #31382c; background: #283127; color: #fffdf2; box-shadow: -4px 0 0 var(--atlas-yellow); padding: 11px 18px; font-size: 15px; }
+.country-pill:hover { background: #3c4938; }
+.progress { color: #d6dbcd; border-color: #64705e; font-size: 11px; }
+.icon-button { border-radius: 0; background: #faf7ec; color: #2c3528; border-color: #c3c6b5; }
+.icon-button:hover { background: #e5e6d6; }
+.menu-button { grid-column: 3; width: 46px; height: 48px; border-radius: 0; background: #f7f4e9; }
+.map-note { bottom: 55px; left: 32px; background: #f5f1e7d9; color: #4a5c54; border-radius: 0; }
+.modal { color: #292f24; background: #f7f3e7; border: 1px solid #7a806b; border-top: 6px solid var(--atlas-yellow); border-radius: 0; }
+.modal h2 { font-family: Georgia, serif; font-size: 25px; font-weight: 400; }
+.modal::backdrop { background: #1d291d77; }
+.button, .menu-actions button, .menu-actions a { border-radius: 0; }
+.button { background: #e7e8d8; color: #303b2c; border-color: #b8c0a8; }.success { background: #cedeb6; color: #253920; }.danger { background: #edd8ca; border-color: #c9a892; color: #6e3c2d; }
+.menu-scores { border-color: #d3d1c1; color: #47583e; }
+.menu-actions button, .menu-actions a { color: #303b2c; }.menu-actions button:hover, .menu-actions a:hover { background: #e6e7d6; }
+.close-button { color: #555f4c; }.final-scores dt { color: #526247; }
+.toast { top: 105px; z-index: 3; border-radius: 0; }
+button:focus-visible, a:focus-visible { outline-color: #856b12; }
+@media (min-width: 1440px) { .region-options { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 800px) {
+  .home { padding: 24px; }.region-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }#world-options .card-name { font-size: 28px; padding: 20px; }#world-options .map-download { padding-left: 20px; }
+}
+@media (max-width: 600px) {
+  body { border-top-width: 6px; }.home { padding: 22px 18px; }.home-header { padding-bottom: 20px; margin-bottom: 24px; }
+  .region-options { gap: 12px; }.map-download-card > .map-card { grid-template-rows: 105px auto; }.map-download-card .card-name { font-size: 17px; padding: 12px 10px; }.map-download-card .arrow { width: 12px; margin-right: 8px; }.map-download { padding-left: 10px; gap: 0; }.download-status { font-size: 9px; }.download-button { padding: 5px; font-size: 9px; }.download-actions { gap: 2px; }
+  #world-options .map-download-card { min-height: 200px; }#world-options .map-card { grid-template-columns: 45% 1fr 20px; }#world-options .card-name { padding: 14px; font-size: 27px; }#world-options .map-download { left: 45%; padding-left: 14px; }.game { border-width: 7px; }.game::after { inset: 3px; }
+  .map-surface { inset: 10px 10px 80px; }.game-topbar { left: 20px; right: 20px; bottom: max(20px, env(safe-area-inset-bottom)); top: auto; display: flex; gap: 12px; }.country-pill { font-size: 13px; padding: 10px 13px; gap: 10px; }.menu-button { width: 44px; height: 46px; }.toast { top: auto; bottom: 99px; }.map-note { top: 96px; bottom: auto; left: 18px; font-size: 9px; }.menu-dialog { bottom: 88px; }
+}
+/* Completed-region callouts use the same print-atlas typography as map labels. */
+.atlas-title-callout .map-title-name { font: 400 13px/1.4 Georgia, "Times New Roman", serif; letter-spacing: .06em; text-transform: uppercase; color: #2c3b35; background: #f8f2e5f5; border: 1px solid #929780; border-radius: 0; box-shadow: 0 2px 8px #27382e20; }
+.atlas-title-callout > svg { stroke: #667461; stroke-width: 1; }
+.atlas-title-callout circle { fill: #f8f2e5; stroke: #667461; }

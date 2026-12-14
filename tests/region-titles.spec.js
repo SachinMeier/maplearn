@@ -60,7 +60,9 @@ for (const map of areaMaps) {
     expect(await page.evaluate(() => window.auditTitles())).toEqual([]);
     expect(await page.evaluate(() => window.titleSnapshot.every(p => p.node.isConnected && p.node.innerHTML === p.html && p.node.dataset.labelBox === p.box))).toBe(true);
     await expect(page.locator('.region-titles rect, .region-titles path')).toHaveCount(0);
-    await page.locator('#menu-button').click(); await page.reload();
+    await page.reload();
+    await expect(page.locator('#complete-dialog')).toBeVisible();
+    await page.locator('#retry-button').click();
     await expect(page.locator('#progress')).toHaveText(`0 / ${roster.length}`);
     await expect(page.locator('[data-title-for]')).toHaveCount(0);
     await expect(page.locator('.map-title-callout')).toBeHidden();

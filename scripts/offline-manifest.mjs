@@ -16,7 +16,7 @@ export async function writeOfflineManifest(root) {
   };
   const catalog = [];
   for (const map of maps) {
-    const files = [map.svg, map.countries, map.svg.replace('.svg', '.manifest.json')]
+    const files = [map.svg, map.countries, map.svg.replace('.svg', '.manifest.json'), ...(map.extraFiles ?? [])]
       .map(path => path.replace(/^\.\//, ''));
     let bytes = 0;
     const fileHashes = {};

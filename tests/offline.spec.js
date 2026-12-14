@@ -242,6 +242,6 @@ test('Saved is prominent; Remove appears on hover, keyboard focus, and touch', a
     await download(page, id).focus();
   }
   await expect(download(page, id)).toHaveCSS('opacity', '1');
-  await expect(download(page, id)).toHaveCSS('color', 'rgb(255, 157, 165)');
-  await expect(download(page, id)).toHaveCSS('border-top-color', 'rgb(175, 89, 99)');
+  await expect(download(page, id)).toHaveCSS('color', 'rgb(139, 55, 53)');
+  await expect(download(page, id)).toHaveCSS('border-top-color', 'rgb(201, 168, 146)');
 });

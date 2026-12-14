@@ -1,3 +1,4 @@
+import { styleAtlas } from './atlas-style.js';
 import { retainTerritories } from './territories.js';
 import { addDownloadControl, initializeDownloads } from './offline.js';
 import { Game } from './game.js';
@@ -131,13 +132,15 @@ async function startGame({ restart = false } = {}) {
   $('game').setAttribute('aria-label', `${map.name} map game`);
   try {
     if (!mapCache.has(map.id)) {
-      const responses = await Promise.all([fetch(map.countries), fetch(map.svg), fetch(map.svg.replace('.svg', '.manifest.json'))]);
+      const files = [map.countries, map.svg, map.svg.replace('.svg', '.manifest.json'), ...(map.atlasWater ? [map.atlasWater] : [])];
+      const responses = await Promise.all(files.map(file => fetch(file)));
       if (responses.some(response => !response.ok)) throw new Error('Map files unavailable');
       const [countries, mapSource, manifest] = await Promise.all([responses[0].json(), responses[1].text(), responses[2].json()]);
-      mapCache.set(map.id, { countries, mapSource, manifest });
+      const waterSource = responses[3] ? await responses[3].text() : null;
+      mapCache.set(map.id, { countries, mapSource, manifest, waterSource });
     }
     if (generation !== currentGeneration) return;
-    const { countries, mapSource, manifest } = mapCache.get(map.id);
+    const { countries, mapSource, manifest, waterSource } = mapCache.get(map.id);
     const doc = new DOMParser().parseFromString(mapSource, 'image/svg+xml');
     if (doc.querySelector('parsererror') || doc.documentElement.localName !== 'svg') throw new Error('Invalid map SVG');
     const svg = document.importNode(doc.documentElement, true);
@@ -148,7 +151,13 @@ async function startGame({ restart = false } = {}) {
     svg.removeAttribute('title');
     svg.setAttribute('tabindex', '0');
     svg.setAttribute('role', 'group');
+    if (waterSource) {
+      const water = new DOMParser().parseFromString(waterSource, 'image/svg+xml');
+      if (water.querySelector('parsererror') || water.documentElement.localName !== 'svg') throw new Error('Invalid river SVG');
+      for (const layer of water.documentElement.children) svg.append(document.importNode(layer, true));
+    }
     retainTerritories(svg, countries, microstates);
+    styleAtlas(svg, map.id);
     regions = new Map();
     const lookup = new Map(countries.map(country => [country.code, country]));
     for (const region of svg.querySelectorAll('[data-country]')) {
@@ -222,6 +231,7 @@ for (const map of maps) {
   const button = document.createElement('button');
   button.id = `${map.id}-button`;
   button.className = 'map-card';
+  button.setAttribute('aria-label', map.name);
   button.innerHTML = `<span class="thumbnail"><img src="assets/maps/${map.id}.thumbnail.svg" alt="" loading="lazy"></span><span class="card-name">${map.name}</span><svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>`;
   button.addEventListener('click', () => {
     selectedMap = map;

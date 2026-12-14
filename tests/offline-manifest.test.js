@@ -14,7 +14,7 @@ test('catalogs are deterministic; only a changed map receives a new content vers
   try {
     const files = ['index.html', 'styles.css', 'sw.js', 'assets/icons.svg', 'assets/globe.svg', 'favicon.ico', 'site.webmanifest',
       ...[16, 32, 48, 180, 192, 512].map(size => `assets/favicons/icon-${size}.png`),
-      ...maps.flatMap(map => [map.svg, map.countries, map.svg.replace('.svg', '.manifest.json'), `assets/maps/${map.id}.thumbnail.svg`])];
+      ...maps.flatMap(map => [map.svg, map.countries, map.svg.replace('.svg', '.manifest.json'), `assets/maps/${map.id}.thumbnail.svg`, ...(map.extraFiles ?? [])])];
     for (const file of files) {
       await mkdir(dirname(new URL(file, root).pathname), { recursive: true });
       await writeFile(new URL(file, root), file);

@@ -70,6 +70,9 @@ test('home, microstate preference, guess scoring, reveal, menu, and reload', { t
 });
 
 test('pointer hit testing after zoom and drag; dragging does not guess', async ({ page }) => {
+  // Exercise hit testing with a settled camera; decorative map rendering can
+  // otherwise outlast the fixed wait during the keyboard focus animation.
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await start(page, true);
   const correct = await target(page);
   await page.keyboard.press('Tab');

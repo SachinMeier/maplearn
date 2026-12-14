@@ -1,0 +1,54 @@
+{
+  "id": "africa",
+  "projection": "Miller cylindrical",
+  "viewBox": [
+    1540,
+    908.919088,
+    910,
+    845.262757
+  ],
+  "clippedToLand": true,
+  "sources": [
+    {
+      "file": "assets/maps/sources/ne_10m_rivers_lake_centerlines.v5.1.2.geojson.gz",
+      "sha256": "bb854a900ecbd3b408df46d5e16e3e0f974ba55993f9d8b5c26e855273c0905a",
+      "license": "Public domain",
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_rivers_lake_centerlines.geojson"
+    }
+  ],
+  "selection": "Natural Earth scale rank ≤ 5",
+  "rivers": [
+    "Vaal",
+    "Bafing",
+    "Bénoué",
+    "Sénégal",
+    "Benue",
+    "Bahr el Jebel",
+    "Bahr el Jebel",
+    "Mouhoun",
+    "Volta",
+    "El Bahr el Abyad",
+    "Rosetta Branch",
+    "Damietta Branch",
+    "Lualaba",
+    "Congo",
+    "Lualaba",
+    "Congo",
+    "Nile",
+    "Niger",
+    "Victoria Nile",
+    "Ubangi",
+    "Abay",
+    "Kagera",
+    "Zambezi",
+    "Shire",
+    "El Bahr el Azraq",
+    "Kibali",
+    "Kasai",
+    "Uele",
+    "Abay",
+    "Orange",
+    "Albert Nile"
+  ],
+  "svgBytes": 204039
+}

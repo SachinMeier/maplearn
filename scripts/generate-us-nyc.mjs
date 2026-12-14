@@ -1,3 +1,4 @@
+import { albers, fit } from './fitted-albers.mjs';
 // Offline, reproducible state and NYC neighborhood assets. No network at runtime.
 import { readFile, writeFile } from 'node:fs/promises';
 import { gunzipSync } from 'node:zlib';
@@ -46,28 +47,6 @@ async function readSource(source) {
   return JSON.parse(raw).features;
 }
 
-// Spherical Albers equal-area; each inset has its own central meridian/parallels.
-function albers(center, parallels) {
-  const rad = Math.PI / 180;
-  const n = (Math.sin(parallels[0] * rad) + Math.sin(parallels[1] * rad)) / 2;
-  const c = Math.cos(parallels[0] * rad) ** 2 + 2 * n * Math.sin(parallels[0] * rad);
-  return ([longitude, latitude]) => {
-    let delta = longitude - center;
-    while (delta > 180) delta -= 360;
-    while (delta < -180) delta += 360;
-    const r = Math.sqrt(c - 2 * n * Math.sin(latitude * rad)) / n;
-    return [r * Math.sin(n * delta * rad), r * Math.cos(n * delta * rad)];
-  };
-}
-function fit(features, project, frame) {
-  const b = bounds(points(features).map(project));
-  const scale = Math.min(frame[2] / b[2], frame[3] / b[3]);
-  return p => {
-    const xy = project(p);
-    return [frame[0] + (frame[2] - b[2] * scale) / 2 + (xy[0] - b[0]) * scale,
-      frame[1] + (frame[3] - b[3] * scale) / 2 + (xy[1] - b[1]) * scale].map(round);
-  };
-}
 function projectFeatures(features, project) {
   return features.map(f => ({ type: 'Feature', properties: f.properties,
     geometry: { type: 'MultiPolygon', coordinates: polygons(f.geometry).map(p => p.map(r => r.map(project))) } }));

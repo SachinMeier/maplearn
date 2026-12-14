@@ -2,6 +2,8 @@ import { readGeometry, placeTitles, titleScale, titleOpacity } from './title-pla
 import { nearestX } from './wrapped-map.js';
 
 const ns = 'http://www.w3.org/2000/svg';
+const atlasFont = 'Georgia, "Times New Roman", serif';
+const atlasTracking = .8;
 const node = (tag, attrs = {}) => {
   const element = document.createElementNS(ns, tag);
   for (const [key, value] of Object.entries(attrs)) element.setAttribute(key, value);
@@ -17,6 +19,8 @@ export class RegionTitles {
     this.regions = new Map(regions.map(r => [r.code, r]));
     this.placements = new Map();
     this.unit = unit;
+    this.atlas = svg.classList.contains('atlas-map');
+    this.displayName = text => this.atlas ? text.toUpperCase() : text;
     this.enabled = true;
     this.always = false;
     this.preference = 12 * unit;
@@ -26,6 +30,7 @@ export class RegionTitles {
     this.ownsOverlay = !overlay;
     this.overlay = overlay ?? document.createElement('div');
     this.overlay.classList.add('map-title-callout');
+    this.overlay.classList.toggle('atlas-title-callout', this.atlas);
     this.overlay.hidden = true;
     if (!overlay) {
       this.overlay.innerHTML = '<svg aria-hidden="true"><path/><circle r="2.5"/></svg><div role="status"></div>';
@@ -36,7 +41,12 @@ export class RegionTitles {
     this.link = this.overlay.querySelector('path');
     this.dot = this.overlay.querySelector('circle');
     this.context = document.createElement('canvas').getContext('2d');
-    this.context.font = `600 ${18 * unit}px system-ui`;
+    this.context.font = this.atlas ? `400 ${18 * unit}px ${atlasFont}` : `600 ${18 * unit}px system-ui`;
+    // Fit using the same capitalization, font and tracking as the SVG ink.
+    this.measure = value => {
+      const text = this.displayName(value);
+      return this.context.measureText(text).width + (this.atlas ? [...text].length * atlasTracking * unit : 0);
+    };
     this.abort = new AbortController();
     const listen = (type, fn) => svg.addEventListener(type, fn, { signal: this.abort.signal });
     const codeAt = element => element?.closest('[data-country], [data-wrap-country]')?.dataset;
@@ -66,7 +76,7 @@ export class RegionTitles {
     // Artificial water targets have no physical surface in which to fit text.
     // Keep their names in the same on-demand callout used for tiny islands.
     const placement = path ? placeTitles([{ ...region, geometry: readGeometry(path) }], {
-      size: 18 * this.unit, measure: text => this.context.measureText(text).width,
+      size: 18 * this.unit, measure: this.measure,
     })[0] : { ...region, kind: 'callout', size: 0, lines: [],
       box: { x: region.anchor[0], y: region.anchor[1], width: 0, height: 0 } };
     const { box, size, lines } = placement;
@@ -77,10 +87,12 @@ export class RegionTitles {
     // Inline paint/font properties also survive SVG <use> shadow trees in the
     // neighboring world copies (ancestor-based CSS does not always cross them).
     const solvedColor = region.element.classList.contains('solved') && region.element.dataset.solvedTitleColor;
-    text.style.cssText = `font-family:system-ui,sans-serif;font-weight:600;text-anchor:middle;stroke:none;fill:${solvedColor || (this.svg.classList.contains('water-map') ? '#fff' : '#172a2f')}`;
+    text.style.cssText = this.atlas
+      ? `font-family:${atlasFont};font-weight:400;letter-spacing:${atlasTracking}px;text-anchor:middle;fill:#2c3b35;stroke:rgba(250,246,230,.65);stroke-width:1.15;stroke-linejoin:round;paint-order:stroke fill`
+      : `font-family:system-ui,sans-serif;font-weight:600;text-anchor:middle;stroke:none;fill:${solvedColor || (this.svg.classList.contains('water-map') ? '#fff' : '#172a2f')}`;
     lines.forEach((line, i) => {
       const span = node('tspan', { x: 0, y: (i - (lines.length - 1) / 2) * 18 * 1.15 + 18 * .34 });
-      span.textContent = line;
+      span.textContent = this.displayName(line);
       text.append(span);
     });
     ink.append(text); label.append(ink); this.layer.append(label);
