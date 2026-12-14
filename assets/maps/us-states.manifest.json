@@ -25,7 +25,7 @@
     "arcs": 2150,
     "sharedArcs": 750,
     "vertices": 235413,
-    "svgBytes": 9184123
+    "svgBytes": 9431110
   },
   "referenceWater": {
     "sources": [
@@ -146,6 +146,42 @@
           "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Hydro/MapServer/1/query?where=MTFCC+NOT+IN+%28%27H3010%27%2C%27H2051%27%2C%27H2053%27%29&geometry=-121.85%2C37.9%2C-121.4%2C38.2&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=MTFCC%2CNAME%2CAREAWATER&outSR=4326&returnGeometry=true&maxAllowableOffset=0.0002&geometryPrecision=5&f=geojson"
         ],
         "supplementRetrieved": "2026-12-14"
+      },
+      {
+        "file": "assets/maps/sources/tiger-sf-bay-inlets.geojson.gz",
+        "sha256": "5f61a7e41361d262739927915f7c75ff2451b60900427c3a98d7b26f217b10ac",
+        "attribution": "U.S. Census Bureau, TIGERweb native-resolution areal hydrography",
+        "license": "Public domain",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Hydro/MapServer/1",
+        "retrieved": "2026-12-14",
+        "bounds": {
+          "Golden Gate": [
+            -122.56,
+            37.77,
+            -122.4,
+            37.86
+          ],
+          "Carquinez Strait": [
+            -122.31,
+            38.02,
+            -122.1,
+            38.08
+          ],
+          "Sacramento–San Joaquin confluence": [
+            -121.9,
+            37.98,
+            -121.4,
+            38.18
+          ]
+        },
+        "queries": [
+          "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Hydro/MapServer/1/query?where=1%3D1&geometry=-122.56%2C37.77%2C-122.4%2C37.86&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=MTFCC%2CNAME%2CAREAWATER&outSR=4326&returnGeometry=true&geometryPrecision=7&orderByFields=OBJECTID&resultRecordCount=1000&resultOffset=0&f=geojson",
+          "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Hydro/MapServer/1/query?where=1%3D1&geometry=-122.31%2C38.02%2C-122.1%2C38.08&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=MTFCC%2CNAME%2CAREAWATER&outSR=4326&returnGeometry=true&geometryPrecision=7&orderByFields=OBJECTID&resultRecordCount=1000&resultOffset=0&f=geojson",
+          "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Hydro/MapServer/1/query?where=1%3D1&geometry=-121.9%2C37.98%2C-121.4%2C38.18&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=MTFCC%2CNAME%2CAREAWATER&outSR=4326&returnGeometry=true&geometryPrecision=7&orderByFields=OBJECTID&resultRecordCount=1000&resultOffset=0&f=geojson"
+        ],
+        "coordinateDecimals": 7,
+        "simplification": false,
+        "note": "All water classes, including unnamed and ocean polygons at the Golden Gate. Native shoreline vertices retained, clipped to the recorded inlet rectangles. Complements the regional outlet snapshot; no inferred straight channel bridges."
       }
     ],
     "note": "Continuous main stems include reservoir centerlines; Census polygons retain wide tidal outlets. Columbia and Yukon begin at the Canadian border. Colorado ends at its downstream crossing into Mexico. Rivers are geographic context, not quiz targets.",
@@ -445,10 +481,10 @@
         "inset": "contiguous",
         "maxSourceJoinDegrees": 0.00020280039448219184,
         "vertices": 258,
-        "outletGap": 0.033,
+        "outletGap": 0,
         "outletPoint": [
-          119.725,
-          287.049
+          119.695,
+          287.037
         ]
       },
       {
@@ -462,7 +498,7 @@
         "vertices": 181,
         "outletGap": 0.016,
         "outletPoint": [
-          123.303,
+          123.302,
           291.786
         ]
       },
@@ -587,7 +623,100 @@
         ]
       }
     ],
-    "tidalWaterFeatures": 552
+    "sanFranciscoBay": {
+      "minimumChannelWidth": 1.3,
+      "passages": [
+        {
+          "name": "Delta confluence",
+          "coordinate": [
+            -121.85,
+            38.06
+          ],
+          "point": [
+            116.107,
+            288.323
+          ]
+        },
+        {
+          "name": "Suisun Bay",
+          "coordinate": [
+            -122.02,
+            38.06
+          ],
+          "point": [
+            112.934,
+            287.435
+          ]
+        },
+        {
+          "name": "Carquinez Strait",
+          "coordinate": [
+            -122.23,
+            38.06
+          ],
+          "point": [
+            109.016,
+            286.33
+          ]
+        },
+        {
+          "name": "San Pablo Bay",
+          "coordinate": [
+            -122.4,
+            38.03
+          ],
+          "point": [
+            105.64,
+            286.154
+          ]
+        },
+        {
+          "name": "San Pablo Strait",
+          "coordinate": [
+            -122.43,
+            37.92
+          ],
+          "point": [
+            104.323,
+            288.649
+          ]
+        },
+        {
+          "name": "San Francisco Bay",
+          "coordinate": [
+            -122.4,
+            37.85
+          ],
+          "point": [
+            104.401,
+            290.499
+          ]
+        },
+        {
+          "name": "Golden Gate",
+          "coordinate": [
+            -122.48,
+            37.82
+          ],
+          "point": [
+            102.699,
+            290.796
+          ]
+        },
+        {
+          "name": "Pacific Ocean",
+          "coordinate": [
+            -122.55,
+            37.82
+          ],
+          "point": [
+            101.39,
+            290.421
+          ]
+        }
+      ]
+    },
+    "tidalWaterFeatures": 362
   },
   "regions": {
     "AK": {

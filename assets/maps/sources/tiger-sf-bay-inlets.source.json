@@ -1,0 +1,36 @@
+{
+  "file": "assets/maps/sources/tiger-sf-bay-inlets.geojson.gz",
+  "sha256": "5f61a7e41361d262739927915f7c75ff2451b60900427c3a98d7b26f217b10ac",
+  "attribution": "U.S. Census Bureau, TIGERweb native-resolution areal hydrography",
+  "license": "Public domain",
+  "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Hydro/MapServer/1",
+  "retrieved": "2026-12-14",
+  "bounds": {
+    "Golden Gate": [
+      -122.56,
+      37.77,
+      -122.4,
+      37.86
+    ],
+    "Carquinez Strait": [
+      -122.31,
+      38.02,
+      -122.1,
+      38.08
+    ],
+    "Sacramento–San Joaquin confluence": [
+      -121.9,
+      37.98,
+      -121.4,
+      38.18
+    ]
+  },
+  "queries": [
+    "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Hydro/MapServer/1/query?where=1%3D1&geometry=-122.56%2C37.77%2C-122.4%2C37.86&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=MTFCC%2CNAME%2CAREAWATER&outSR=4326&returnGeometry=true&geometryPrecision=7&orderByFields=OBJECTID&resultRecordCount=1000&resultOffset=0&f=geojson",
+    "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Hydro/MapServer/1/query?where=1%3D1&geometry=-122.31%2C38.02%2C-122.1%2C38.08&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=MTFCC%2CNAME%2CAREAWATER&outSR=4326&returnGeometry=true&geometryPrecision=7&orderByFields=OBJECTID&resultRecordCount=1000&resultOffset=0&f=geojson",
+    "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Hydro/MapServer/1/query?where=1%3D1&geometry=-121.9%2C37.98%2C-121.4%2C38.18&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=MTFCC%2CNAME%2CAREAWATER&outSR=4326&returnGeometry=true&geometryPrecision=7&orderByFields=OBJECTID&resultRecordCount=1000&resultOffset=0&f=geojson"
+  ],
+  "coordinateDecimals": 7,
+  "simplification": false,
+  "note": "All water classes, including unnamed and ocean polygons at the Golden Gate. Native shoreline vertices retained, clipped to the recorded inlet rectangles. Complements the regional outlet snapshot; no inferred straight channel bridges."
+}

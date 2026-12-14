@@ -105,3 +105,45 @@ test('US river overlay stays visible through zoom and passes pointer input to st
   expect(after.hit).toBeTruthy();
   await expect(page.locator('[data-country]')).toHaveCount(50);
 });
+
+test('San Francisco Bay stays visibly connected to the Pacific at overview and detail scales', async ({ page, isMobile }) => {
+  const water = JSON.parse(readFileSync(new URL('../assets/maps/us-states.manifest.json', import.meta.url))).referenceWater;
+  await page.goto('/assets/maps/us-states.svg');
+  const result = await page.locator('svg').evaluate(async (svg, { water, width }) => {
+    const samples = ['Sacramento', 'San Joaquin'].map(name => ({ name, point: water.rivers.find(r => r.name === name).outletPoint }))
+      .concat(water.sanFranciscoBay.passages);
+    const results = [];
+    for (const viewBox of [[0, 0, 1200, 760], [95, 275, 40, 40]]) {
+      const height = Math.round(width * viewBox[3] / viewBox[2]);
+      const clone = svg.cloneNode(true);
+      clone.setAttribute('viewBox', viewBox.join(' '));
+      clone.setAttribute('width', width); clone.setAttribute('height', height);
+      // Recolor the real SVG to a water mask while preserving geometry, draw
+      // order, borders, and non-scaling stroke widths. This tests visible pixels,
+      // not merely whether a water polygon touches an arbitrary shoreline.
+      const style = document.createElementNS('http://www.w3.org/2000/svg', 'style');
+      style.textContent = '.geographic-map{background:white!important}.map-region{fill:black!important}.border-mesh{stroke:black!important}.reference-lake{fill:white!important}.reference-river{stroke:white!important}[data-tidal-water="San Francisco Bay system"]{stroke:white!important}';
+      clone.append(style);
+      const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(clone)], { type: 'image/svg+xml' }));
+      const image = new Image(); image.src = url; await image.decode();
+      const canvas = new OffscreenCanvas(width, height);
+      const context = canvas.getContext('2d'); context.fillStyle = 'white'; context.fillRect(0, 0, width, height);
+      context.drawImage(image, 0, 0, width, height); URL.revokeObjectURL(url);
+      const pixels = context.getImageData(0, 0, width, height).data;
+      const index = ([x, y]) => Math.floor((y - viewBox[1]) * height / viewBox[3]) * width + Math.floor((x - viewBox[0]) * width / viewBox[2]);
+      const ocean = index(samples.find(p => p.name === 'Pacific Ocean').point);
+      const visited = new Uint8Array(width * height), queue = [ocean]; visited[ocean] = 1;
+      for (let i = 0; i < queue.length; i++) {
+        const p = queue[i], x = p % width, y = Math.floor(p / width);
+        for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+          const nx = x + dx, ny = y + dy, next = ny * width + nx;
+          if (nx < 0 || nx >= width || ny < 0 || ny >= height || visited[next] || pixels[next * 4] < 128) continue;
+          visited[next] = 1; queue.push(next);
+        }
+      }
+      results.push({ viewBox, disconnected: samples.filter(s => !visited[index(s.point)]).map(s => s.name) });
+    }
+    return results;
+  }, { water, width: isMobile ? 390 : 1500 });
+  for (const r of result) expect(r.disconnected, `View ${r.viewBox.join(' ')}`).toEqual([]);
+});

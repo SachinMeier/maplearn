@@ -75,3 +75,19 @@ test('main-stem assembly rejects disconnected sources instead of drawing a strai
   assert.deepEqual(route[0], [0, 0]);
   assert.deepEqual(route.at(-1), [.059, 0]);
 });
+
+test('both California rivers share one water polygon through the Golden Gate to open Pacific water', () => {
+  const match = svg.match(/data-tidal-water="San Francisco Bay system" d="([^"]+)"/);
+  assert(match, 'Missing connected Bay system');
+  const bay = rings(match[1]);
+  for (const { name, point } of manifest.sanFranciscoBay.passages) {
+    assert(inPolygon(point, bay), `Missing passage: ${name}`);
+  }
+  for (const name of ['Sacramento', 'San Joaquin']) {
+    const mouth = rivers.get(name)[0].at(-1);
+    assert(inPolygon(mouth, bay) || closestPoint(mouth, bay).distance < .002, `${name}: disconnected from the Bay`);
+  }
+  const ocean = manifest.sanFranciscoBay.passages.find(p => p.name === 'Pacific Ocean').point;
+  const california = rings(svg.match(/data-country="CA"[^>]*>[\s\S]*?<path class="region-fill" d="([^"]+)"/)[1]);
+  assert(!california.reduce((inLand, ring) => inLand !== inside(ocean, ring), false), 'Pacific endpoint must reach open water, not an inland shoreline');
+});

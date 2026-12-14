@@ -1,5 +1,6 @@
 // Continuous reference main stems, retaining reservoir centerlines and tidal water.
 import assert from 'node:assert/strict';
+import clipping from 'polygon-clipping';
 import { readFile } from 'node:fs/promises';
 import { readReferenceSource, riverLines, referenceStyle } from './reference-water.mjs';
 
@@ -9,6 +10,15 @@ const escape = s => String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;').r
 const path = ps => 'M' + ps.map(p => p.map(round).join(',')).join('L');
 const distance = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
 const polygons = g => g.type === 'Polygon' ? [g.coordinates] : g.coordinates;
+const insideRing = ([x, y], ring) => {
+  let inside = false;
+  for (let i = 1; i < ring.length; i++) {
+    const a = ring[i - 1], b = ring[i];
+    if ((a[1] > y) !== (b[1] > y) && x < a[0] + (y - a[1]) * (b[0] - a[0]) / (b[1] - a[1])) inside = !inside;
+  }
+  return inside;
+};
+const insidePolygon = (p, polygon) => insideRing(p, polygon[0]) && !polygon.slice(1).some(r => insideRing(p, r));
 
 // Headwater and downstream anchors select the main stem rather than disconnected
 // delta distributaries. IDs also disambiguate the Snake (mislabeled Columbia).
@@ -130,8 +140,31 @@ export async function usStateRivers(projectors, coastlines) {
   atchafalaya.source.selection = 'Features named Atchafalaya River, retaining lake centerlines.';
   const tidalSource = JSON.parse(await readFile(new URL('assets/maps/sources/tiger-us-river-outlets.source.json', root)));
   const tidal = await readReferenceSource(tidalSource.file, tidalSource.sha256);
-  const waters = tidal.features.map(f => ({ name: f.properties.NAME,
+  const inletSource = JSON.parse(await readFile(new URL('assets/maps/sources/tiger-sf-bay-inlets.source.json', root)));
+  const inlets = await readReferenceSource(inletSource.file, inletSource.sha256);
+  const isBayArea = f => {
+    const [lon, lat] = polygons(f.geometry)[0][0][0];
+    return lon > -123 && lon < -120 && lat > 37 && lat < 39;
+  };
+  // Union in geographic coordinates before projection/rounding. Keep the actual
+  // connected bay, not administrative tile seams or isolated delta ponds.
+  const bayComponents = clipping.union(...[...tidal.features.filter(isBayArea), ...inlets.features]
+    .flatMap(f => polygons(f.geometry)));
+  const bay = bayComponents.find(p => insidePolygon([-122.4, 37.85], p));
+  assert(bay, 'Missing San Francisco Bay water');
+  const passages = Object.entries({
+    'Delta confluence': [-121.85, 38.06], 'Suisun Bay': [-122.02, 38.06],
+    'Carquinez Strait': [-122.23, 38.06], 'San Pablo Bay': [-122.4, 38.03],
+    'San Pablo Strait': [-122.43, 37.92], 'San Francisco Bay': [-122.4, 37.85],
+    'Golden Gate': [-122.48, 37.82], 'Pacific Ocean': [-122.55, 37.82],
+  }).map(([name, coordinate]) => {
+    assert(insidePolygon(coordinate, bay), `San Francisco outlet disconnected at ${name}`);
+    return { name, coordinate, point: projectors.contiguous(coordinate) };
+  });
+  const bayPolygon = bay.map(r => r.map(projectors.contiguous));
+  const waters = tidal.features.filter(f => !isBayArea(f)).map(f => ({ name: f.properties.NAME,
     polygons: polygons(f.geometry).map(poly => poly.map(r => r.map(projectors[r[0][0] < -130 ? 'alaska' : 'contiguous']))) }));
+  waters.push({ name: 'San Francisco Bay system', polygons: [bayPolygon], minimumWidth: 1.3 });
   const rivers = definitions.map(([name, ids, start, end, outlet, inset = 'contiguous']) => {
     const sourceLines = (name === 'Atchafalaya' ? atchafalaya.features : data.features.filter(f => ids.includes(f.properties.rivernum))).flatMap(riverLines);
     let { route, maxSourceJoinDegrees } = continuousMainStem(sourceLines, start, end, name);
@@ -147,16 +180,19 @@ export async function usStateRivers(projectors, coastlines) {
     return { name, ids, outlet: outlet ?? 'coast', inset, maxSourceJoinDegrees, points: route.map(projectors[inset]) };
   });
   const tidalRivers = {
-    Atchafalaya: ['Atchafalaya Riv', 'Lower Atchafalaya Riv'], Columbia: ['Columbia Riv'], Sacramento: ['Sacramento Riv'], 'San Joaquin': ['San Joaquin Riv'],
+    Atchafalaya: ['Atchafalaya Riv', 'Lower Atchafalaya Riv'], Columbia: ['Columbia Riv'],
     Hudson: ['Hudson Riv'], Delaware: ['Delaware Riv'], Susquehanna: ['Susquehanna Riv'],
     Potomac: ['Potomac Riv'], Kuskokwim: ['Kuskokwim Riv'],
   };
   for (const river of rivers) {
     const parent = rivers.find(r => r.name === river.outlet);
-    const targets = parent ? [parent.points] : tidalRivers[river.name]
+    const bayRiver = ['Sacramento', 'San Joaquin'].includes(river.name);
+    const targets = bayRiver ? bayPolygon : parent ? [parent.points] : tidalRivers[river.name]
       ? waters.filter(w => tidalRivers[river.name].includes(w.name)).flatMap(w => w.polygons.map(p => p[0]))
       : coastlines[river.inset];
-    const closest = closestPoint(river.points.at(-1), targets);
+    const end = river.points.at(-1);
+    const closest = bayRiver && insidePolygon(end, bayPolygon)
+      ? { point: end, distance: 0 } : closestPoint(end, targets);
     assert(closest.distance < 2, `${river.name}: outlet is ${closest.distance.toFixed(3)} units from receiving water`);
     // Preserve a real confluence vertex in the receiving river as well.
     const point = closest.point.map(round);
@@ -165,7 +201,14 @@ export async function usStateRivers(projectors, coastlines) {
     river.outletGap = round(closest.distance);
     river.outletPoint = point;
   }
-  const waterPaths = waters.flatMap(w => w.polygons.map(p => `<path class="reference-lake" style="stroke:none" data-tidal-water="${escape(w.name ?? 'Unnamed water')}" d="${p.map(r => path(r) + 'Z').join('')}"/>`)).join('\n');
+  const waterPaths = waters.flatMap(w => {
+    // A same-color, non-scaling shoreline stroke keeps subpixel channels open
+    // at overview scale without introducing a fictional river across the bay.
+    const style = w.minimumWidth
+      ? `fill:var(--ocean,#b5d7e3);stroke:var(--ocean,#b5d7e3);stroke-width:${w.minimumWidth};stroke-linejoin:round;stroke-linecap:round`
+      : 'stroke:none';
+    return w.polygons.map(p => `<path class="reference-lake" style="${style}" data-tidal-water="${escape(w.name ?? 'Unnamed water')}" d="${p.map(r => path(r) + 'Z').join('')}"/>`);
+  }).join('\n');
   const riverPaths = rivers.map(r => `<path class="reference-river" data-river="${r.name}" d="${path(r.points)}"><title>${r.name}${r.name === 'Colorado' ? ' — continues through Mexico to the Gulf of California' : ''}</title></path>`).join('\n');
   const colorado = rivers.find(r => r.name === 'Colorado');
   const tip = colorado.points.at(-1), before = colorado.points.at(-2);
@@ -173,8 +216,9 @@ export async function usStateRivers(projectors, coastlines) {
   const arrow = [-.6, .6].map(offset => [tip[0] - 3 * Math.cos(angle + offset), tip[1] - 3 * Math.sin(angle + offset)]);
   const continuation = `<path class="reference-river" data-continuation="Mexico" d="${path([arrow[0], tip, arrow[1]])}"><title>Colorado River continues through Mexico to the Gulf of California</title></path>`;
   const svg = `${referenceStyle}<g class="reference-water" aria-hidden="true" pointer-events="none">\n${waterPaths}\n${riverPaths}\n${continuation}\n</g>`;
-  return { svg, manifest: { sources: [data.source, atchafalaya.source, tidalSource],
+  return { svg, manifest: { sources: [data.source, atchafalaya.source, tidalSource, inletSource],
     note: 'Continuous main stems include reservoir centerlines; Census polygons retain wide tidal outlets. Columbia and Yukon begin at the Canadian border. Colorado ends at its downstream crossing into Mexico. Rivers are geographic context, not quiz targets.',
     rivers: rivers.map(({ name, ids, outlet, inset, maxSourceJoinDegrees, points, outletGap, outletPoint }) => ({ name, ids, outlet, inset, maxSourceJoinDegrees, vertices: points.length, outletGap, outletPoint })),
+    sanFranciscoBay: { minimumChannelWidth: 1.3, passages },
     tidalWaterFeatures: waters.length } };
 }
