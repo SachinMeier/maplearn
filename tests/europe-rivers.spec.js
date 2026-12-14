@@ -1,3 +1,4 @@
+import { completeMap } from './helpers/complete-map.js';
 import { test, expect } from '@playwright/test';
 
 test('European Rivers appears under Other and countries are noninteractive context', { tag: '@smoke' }, async ({ page }, testInfo) => {
@@ -73,8 +74,10 @@ test('all 31 rivers accept pointer guesses after zoom/pan, with mistakes, reveal
   await expect(page.locator('#country-pill')).toBeEnabled();
   await page.locator('#menu-button').click();
   await expect(page.locator('#menu-reveals')).toHaveText('1');
-  await page.locator('#menu-reveal-all').click();
+  await page.locator('[data-close="menu-dialog"]').click();
+  await completeMap(page);
   await expect(page.locator('#complete-dialog')).toBeVisible();
-  await expect(page.locator('#final-reveals')).toHaveText('31');
+  await expect(page.locator('#final-reveals')).toHaveText('1');
+  await expect(page.locator('#final-correct')).toHaveText('30');
   expect(errors).toEqual([]);
 });

@@ -1,3 +1,4 @@
+import { completeMap } from './helpers/complete-map.js';
 import { test, expect } from '@playwright/test';
 import { maps } from '../maps.js';
 
@@ -42,8 +43,7 @@ test('each map downloads separately and survives a new offline tab with playable
     await offline.locator('#map-surface').getByRole('button', { name, exact: true }).first().press('Enter');
     await expect(offline.locator('#menu-correct')).toHaveText('1');
     expect(await offline.locator('#menu-button use').evaluate(el => el.getBBox().width)).toBeGreaterThan(0);
-    await offline.getByRole('button', { name: 'Open menu' }).click();
-    await offline.getByRole('button', { name: 'Reveal all', exact: true }).click();
+    await completeMap(offline);
     await expect(offline.locator('#complete-dialog')).toBeVisible();
     expect(await offline.locator('#complete-close use').evaluate(el => el.getBBox().width)).toBeGreaterThan(0);
     await offline.getByRole('button', { name: 'Retry', exact: true }).click();

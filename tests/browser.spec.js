@@ -1,3 +1,4 @@
+import { completeMap } from './helpers/complete-map.js';
 import { test, expect } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 const mapManifest = JSON.parse(readFileSync(new URL('../assets/maps/world.manifest.json', import.meta.url)));
@@ -51,7 +52,7 @@ test('home, microstate preference, guess scoring, reveal, menu, and reload', { t
   await expect(page.locator('#menu-reveals')).toHaveText('1');
   const next = await page.locator('#country-name').textContent();
   await page.getByRole('button', { name: 'Open menu' }).click();
-  await expect(page.locator('#menu-dialog').getByRole('button', { name: 'Retry', exact: true })).toHaveCount(0);
+  await expect(page.locator('#menu-dialog').getByRole('button', { name: 'Retry', exact: true })).toBeVisible();
   await expect(page.locator('#menu-dialog').getByRole('button', { name: 'Reset Zoom', exact: true })).toHaveCount(0);
   await page.reload();
   await expect(page.locator('#progress')).toHaveText('2 / 202');
@@ -110,6 +111,15 @@ test('completion totals and retry with a small test map', async ({ page }) => {
   await expect(page.locator('#final-correct')).toHaveText('2');
   await expect(page.locator('#final-incorrect')).toHaveText('0');
   await expect(page.locator('#final-reveals')).toHaveText('1');
+  await page.locator('#complete-close').click();
+  await page.getByRole('button', { name: 'Complete', exact: true }).click();
+  await expect(page.locator('#complete-dialog')).toBeVisible();
+  await expect(page.locator('#final-correct')).toHaveText('2');
+  await expect(page.locator('#final-reveals')).toHaveText('1');
+  await expect(page.locator('#complete-dialog').getByRole('link', { name: 'Home', exact: true })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await page.getByRole('button', { name: 'Complete', exact: true }).press('Enter');
+  await expect(page.locator('#complete-dialog')).toBeVisible();
   await page.getByRole('button', { name: 'Retry', exact: true }).click();
   await expect(page.locator('#progress')).toHaveText('0 / 3');
   await expect(page.locator('#complete-dialog')).not.toBeVisible();
@@ -141,7 +151,7 @@ test('touch pinch and canceled touch never submit guesses', async ({ page, conte
   await expect(page.locator('#progress')).toHaveText('1 / 250');
 });
 
-test('reveal all preserves scores and completion can close for map exploration', async ({ page }) => {
+test('completion preserves scores and can reopen after map exploration', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.route('**/data/countries.json', async route => {
     const response = await route.fetch();
@@ -158,15 +168,14 @@ test('reveal all preserves scores and completion can close for map exploration',
   await correct.press('Enter');
   await page.locator('#country-pill').click();
   await expect(page.locator('#country-pill')).toBeEnabled();
-  await page.getByRole('button', { name: 'Open menu' }).click();
-  await page.getByRole('button', { name: 'Reveal all', exact: true }).click();
+  await completeMap(page);
   await expect(page.locator('#complete-dialog')).toBeVisible();
   await expect(page.locator('#progress')).toHaveText('4 / 4');
-  await expect(page.locator('#final-correct')).toHaveText('1');
+  await expect(page.locator('#final-correct')).toHaveText('3');
   await expect(page.locator('#final-incorrect')).toHaveText('1');
-  await expect(page.locator('#final-reveals')).toHaveText('3');
+  await expect(page.locator('#final-reveals')).toHaveText('1');
   await expect(page.locator('[data-country].solved')).toHaveCount(4);
-  await expect(page.locator('[data-country].revealed')).toHaveCount(3);
+  await expect(page.locator('[data-country].revealed')).toHaveCount(1);
   await page.getByRole('button', { name: 'Close completion' }).click();
   await expect(page.locator('#complete-dialog')).not.toBeVisible();
   await expect(page.locator('#menu-button')).toBeFocused();
@@ -177,14 +186,38 @@ test('reveal all preserves scores and completion can close for map exploration',
   await correct.press('Enter');
   await expect(page.locator('#complete-dialog')).not.toBeVisible();
   await expect(page.locator('#menu-incorrect')).toHaveText('1');
+  await page.getByRole('button', { name: 'Complete', exact: true }).click();
+  await expect(page.locator('#final-correct')).toHaveText('3');
+  await expect(page.locator('#final-incorrect')).toHaveText('1');
+  await expect(page.locator('#final-reveals')).toHaveText('1');
+  await page.locator('#complete-close').click();
   await page.getByRole('button', { name: 'Open menu' }).click();
-  await expect(page.locator('#menu-reveal-all')).toBeDisabled();
+  await expect(page.locator('#menu-restart')).toBeVisible();
   // A finished round is not saved: reopening the map starts fresh.
   await page.reload();
   await expect(page.locator('#progress')).toHaveText('0 / 4');
   await expect(page.locator('#menu-reveals')).toHaveText('0');
   await expect(page.locator('[data-country].solved')).toHaveCount(0);
   await expect(page.locator('#complete-dialog')).not.toBeVisible();
+});
+
+test('menu Retry resets an active round and removes reveal actions', async ({ page }) => {
+  await start(page);
+  await (await target(page)).press('Enter');
+  await page.locator('#country-pill').click();
+  // Retry also cancels a pending reveal transition.
+  await page.locator('#menu-button').click();
+  const menu = page.locator('#menu-dialog');
+  await expect(menu.getByRole('button', { name: /^Reveal/ })).toHaveCount(0);
+  await menu.getByRole('button', { name: 'Retry', exact: true }).click();
+  await expect(menu).toBeHidden();
+  await expect(page.locator('#progress')).toHaveText('0 / 202');
+  await expect(page.locator('#menu-correct')).toHaveText('0');
+  await expect(page.locator('#menu-incorrect')).toHaveText('0');
+  await expect(page.locator('#menu-reveals')).toHaveText('0');
+  await expect(page.locator('[data-country].solved')).toHaveCount(0);
+  await page.reload();
+  await expect(page.locator('#progress')).toHaveText('0 / 202');
 });
 
 test('load failure offers retry and home', { tag: '@smoke' }, async ({ page }) => {

@@ -83,7 +83,8 @@ export class CitiesSession {
   }
   render() {
     const { count, misses } = this.round;
-    $('country-name').textContent = this.ended ? 'Finished' : this.pending ? 'Name this city' : 'Tap where a city is';
+    $('country-name').textContent = this.ended ? 'Complete' : this.pending ? 'Name this city' : 'Tap where a city is';
+    $('country-pill').setAttribute('aria-label', $('country-name').textContent);
     const found = `${count} found`;
     if (this.seconds && !this.ended) {
       const seconds = Math.ceil(this.remaining);

@@ -64,14 +64,13 @@ function updateScores() {
 function updatePrompt() {
   updateScores();
   $('country-name').textContent = game.current?.name ?? 'Complete';
-  $('country-pill').disabled = locked || game.done;
-  $('menu-reveal').disabled = locked || game.done;
-  $('menu-reveal-all').disabled = locked || game.done;
-  $('country-pill').setAttribute('aria-label', game.current ? `Reveal ${game.current.name}` : 'Map complete');
+  $('country-pill').disabled = locked;
+  $('country-pill').setAttribute('aria-label', game.current ? `Reveal ${game.current.name}` : 'Complete');
+  if (game.done) setCompletionPrompt();
   $('game-announcement').textContent = game.current ? `${game.current.name}. ${game.completed.size} of ${game.total}.` : 'Map complete.';
   if (game.done && !completionShown) {
     completionShown = true;
-    closeDialogs(); $('complete-dialog').showModal();
+    openCompletion();
   }
 }
 function mark(code, result, updateTitles = true) {
@@ -104,8 +103,6 @@ function reveal() {
   mark(code, 'revealed');
   updateScores();
   $('country-pill').disabled = true;
-  $('menu-reveal').disabled = true;
-  $('menu-reveal-all').disabled = true;
   const currentGeneration = generation;
   advanceTimer = setTimeout(() => {
     if (generation !== currentGeneration) return;
@@ -114,25 +111,24 @@ function reveal() {
   }, Math.max(700, focusDuration + 350));
 }
 
-function revealAll() {
-  if (!game || locked || game.done) return;
-  clearFeedback();
-  const codes = game.revealAll();
-  saveProgress();
-  for (const code of codes) mark(code, 'revealed', false);
-  regionTitles?.update();
-  viewport.reset();
-  updatePrompt();
+function setCompletionPrompt() {
+  $('country-pill').title = 'View scores';
+  $('country-pill').setAttribute('aria-label', 'Complete');
+  $('reveal-hint').textContent = 'View your scores, return home, or retry this map.';
+}
+function openCompletion() {
+  closeDialogs(); $('complete-dialog').showModal();
 }
 function showCityResults({ count, guesses, score, averageDistance, foundDistance, timed }) {
   $('final-score').textContent = score.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   $('final-found-distance').textContent = foundDistance;
-  $('menu-finish').hidden = true; $('menu-restart').hidden = false;
+  $('menu-finish').hidden = true;
   $('final-found').textContent = count;
   $('final-average').textContent = averageDistance;
   $('final-guesses').textContent = guesses;
   $('complete-title').textContent = timed ? 'Time’s up' : 'Finished';
-  closeDialogs(); $('complete-dialog').showModal();
+  setCompletionPrompt();
+  openCompletion();
 }
 function closeCompletion() {
   $('complete-dialog').close();
@@ -150,16 +146,15 @@ async function startGame({ restart = false } = {}) {
   cities?.destroy(); cities = null;
   game = null; locked = true; completionShown = false; progressKey = null;
   const citiesMode = map.mode === 'cities';
-  $('menu-reveal').hidden = $('menu-reveal-all').hidden = $('menu-reveals-score').hidden = citiesMode;
-  $('menu-finish').hidden = !citiesMode; $('menu-restart').hidden = true;
+  $('menu-reveals-score').hidden = citiesMode;
+  $('menu-finish').hidden = !citiesMode;
   $('final-country-scores').hidden = citiesMode; $('final-city-scores').hidden = !citiesMode;
   $('complete-title').textContent = 'Congratulations';
   $('map-note').textContent = 'Placeholder map';
   $('home').hidden = true; $('game').hidden = false;
   $('map-surface').replaceChildren(); $('load-error').hidden = true;
   $('country-name').textContent = 'Loading…'; $('progress').textContent = '0 / 0';
-  $('country-pill').disabled = true; $('menu-reveal').disabled = true;
-  $('menu-reveal-all').disabled = true;
+  $('country-pill').disabled = true;
   $('map-note').hidden = true;
   const variant = citiesMode ? map.variants[cityScope] : null;
   const title = variant ? `${map.name}: ${variant.name}` : map.name;
@@ -322,7 +317,11 @@ for (const toggle of document.querySelectorAll('.section-toggle')) {
 }
 $('with-microstates').addEventListener('click', () => chooseMicrostates(true));
 $('without-microstates').addEventListener('click', () => chooseMicrostates(false));
-$('country-pill').addEventListener('click', () => cities ? cities.focus() : reveal());
+$('country-pill').addEventListener('click', () => {
+  if (game?.done || cities?.ended) openCompletion();
+  else if (cities) cities.focus();
+  else reveal();
+});
 // The Cities setup: where (World or US), then how long, which starts the round.
 function chooseScope(scope) {
   cityScope = scope;
@@ -341,8 +340,6 @@ for (const button of document.querySelectorAll('[data-time]')) button.addEventLi
 $('menu-restart').addEventListener('click', () => { $('menu-dialog').close(); startGame({ restart: true }); });
 $('menu-finish').addEventListener('click', () => { $('menu-dialog').close(); cities?.finish(); });
 $('menu-button').addEventListener('click', () => $('menu-dialog').showModal());
-$('menu-reveal').addEventListener('click', () => { $('menu-dialog').close(); reveal(); });
-$('menu-reveal-all').addEventListener('click', () => { $('menu-dialog').close(); revealAll(); });
 $('retry-button').addEventListener('click', () => startGame({ restart: true }));
 $('reload-button').addEventListener('click', startGame);
 document.querySelectorAll('[data-close]').forEach(button => button.addEventListener('click', () => $(button.dataset.close).close()));

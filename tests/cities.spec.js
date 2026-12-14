@@ -102,16 +102,30 @@ test('World or US and time modes replace the microstate question; a timed round 
   // The finished round can be explored but takes no new pins.
   await pin(page, 139.7, 35.7);
   await expect(page.locator('#city-form')).toBeHidden();
+  await page.getByRole('button', { name: 'Complete', exact: true }).click();
+  await expect(page.locator('#complete-dialog')).toBeVisible();
+  await expect(page.locator('#complete-title')).toHaveText('Time’s up');
+  await expect(page.locator('#final-found')).toHaveText('1');
+  await expect(page.locator('#final-guesses')).toHaveText('2');
+  await expect(page.locator('#final-score')).toHaveText('0.0');
+  await expect(page.locator('#complete-dialog').getByRole('link', { name: 'Home', exact: true })).toBeVisible();
+  await expect(page.locator('#retry-button')).toBeVisible();
+  await page.locator('#complete-close').click();
   await page.getByRole('button', { name: 'Open menu' }).click();
   await expect(page.getByRole('button', { name: 'Reveal', exact: true })).toBeHidden();
-  // A finished round offers Restart in the menu, in place of End game.
+  // Retry is available both after completion and during the next round.
   await expect(page.getByRole('button', { name: 'End game', exact: true })).toBeHidden();
-  await page.getByRole('button', { name: 'Restart', exact: true }).click();
+  await page.getByRole('button', { name: 'Retry', exact: true }).click();
   await expect(page.locator('#progress')).toHaveText(/^(2:00|1:5\d) · 0 found$/);
   await expect(page.locator('.city-mark')).toHaveCount(0);
   await page.getByRole('button', { name: 'Open menu' }).click();
-  await expect(page.getByRole('button', { name: 'Restart', exact: true })).toBeHidden();
+  await expect(page.getByRole('button', { name: 'Retry', exact: true })).toBeVisible();
   await expect(page.getByRole('button', { name: 'End game', exact: true })).toBeVisible();
+  await page.clock.runFor(10000);
+  await page.getByRole('button', { name: 'Retry', exact: true }).click();
+  await expect(page.locator('#progress')).toHaveText(/^(2:00|1:5\d) · 0 found$/);
+  await expect(page.locator('#menu-dialog')).toBeHidden();
+  await page.getByRole('button', { name: 'Open menu' }).click();
   await page.getByRole('link', { name: 'Home', exact: true }).click();
   await expect(page.locator('#home')).toBeVisible();
   expect(errors).toEqual([]);
@@ -205,7 +219,8 @@ test('unlimited rounds end from the menu; links without a time ask for one', asy
   await page.goto('/#/world?microstates=1');
   await expect(page.locator('#final-country-scores')).toBeAttached();
   await page.getByRole('button', { name: 'Open menu' }).click();
-  await expect(page.getByRole('button', { name: 'Reveal', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Reveal', exact: true })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Retry', exact: true })).toBeVisible();
   await expect(page.getByRole('button', { name: 'End game', exact: true })).toBeHidden();
 });
 
