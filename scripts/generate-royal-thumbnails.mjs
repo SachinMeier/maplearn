@@ -23,6 +23,9 @@ for (const map of [...maps, {id:'geolearn',name:'GeoLearn'}]) {
   const source=await read(`assets/maps/${id==='cities'?'world':id}.thumbnail.svg`);
   viewBox=source.match(/viewBox="([^"]+)"/)[1];
   body=replaceColors(source.replace(/^<svg[^>]*>/,'').replace(/<\/svg>\s*$/,''));
+  // The plate already supplies the ocean background. Let its grid continue
+  // behind the land instead of covering it with a rectangular inset.
+  if (id==='world-waters') body=body.replace(/<rect[^>]*\/>/,'');
   if (id==='europe-rivers') {
    // The source uses stylesheet-driven land and rivers. Restore these after
    // stripping gameplay styles, without carrying invisible hit paths into the plate.

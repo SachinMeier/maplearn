@@ -64,9 +64,25 @@ export async function generateWaterThumbnail() {
   assert.equal(createHash('sha256').update(raw).digest('hex'), 'f9696a1337c746a0f6c8c13bc60d0f230d2ef8d105198d5657726c8f8e763fc2');
   const { geometry } = JSON.parse(raw).features[0];
   const polygons = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates;
-  const water = polygons.map(polygon => polygon.map(ring =>
-    line(simplify(ring.map(project), worldWidth / 3000)) + 'Z').join('')).join('');
-  const thumbnail = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${worldWidth} ${worldHeight}"><title>World Oceans &amp; Seas</title><desc>Natural Earth ocean coastlines in the game's Miller cylindrical projection.</desc><rect width="${worldWidth}" height="${worldHeight}" fill="#e1d2b1"/><path d="${water}" fill="#286890" fill-rule="evenodd" stroke="#172f3c" stroke-width=".6" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>\n`;
+  const rings = polygons.flatMap(polygon => polygon.map(ring =>
+    simplify(ring.map(project), worldWidth / 3000)));
+  const water = rings.map(ring => line(ring) + 'Z').join('');
+  // Ocean polygons close along the map extent. Keep those edges for the fill,
+  // but omit them from the coastline stroke so the thumbnail has no box outline.
+  const onFrame = (a, b) => [[0, 0], [0, worldWidth], [1, 0], [1, worldHeight]]
+    .some(([axis, edge]) => Math.abs(a[axis] - edge) < .01 && Math.abs(b[axis] - edge) < .01);
+  const coastlines = rings.map(ring => {
+    let path = '', drawing = false;
+    for (let i = 1; i < ring.length; i++) {
+      const a = ring[i - 1], b = ring[i];
+      if (onFrame(a, b)) { drawing = false; continue; }
+      const segment = line([a, b]);
+      path += drawing ? segment.slice(segment.indexOf('L')) : segment;
+      drawing = true;
+    }
+    return path;
+  }).join('');
+  const thumbnail = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${worldWidth} ${worldHeight}"><title>World Oceans &amp; Seas</title><desc>Natural Earth ocean coastlines in the game's Miller cylindrical projection.</desc><rect width="${worldWidth}" height="${worldHeight}" fill="#286890"/><path d="M0,0L${worldWidth},0L${worldWidth},${worldHeight}L0,${worldHeight}Z${water}" fill="#e1d2b1" fill-rule="evenodd"/><path d="${coastlines}" fill="none" stroke="#172f3c" stroke-width=".6" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>\n`;
   await writeFile(new URL('assets/maps/world-waters.thumbnail.svg', root), thumbnail);
   console.log(`Oceans thumbnail: ${Buffer.byteLength(thumbnail)} bytes`);
 }
