@@ -54,3 +54,26 @@ npx playwright test tests/us-nyc.spec.js --workers=2
 ```
 
 The generator checks the archived sources' checksums and needs no network. It changes only these four maps and their derived assets. Use the normal `npm run dev` server for local previews.
+
+## U.S. river references
+
+The states map includes 33 river main stems as non-interactive geographic context, in the existing Albers projection and Alaska inset. State geometry and the 50-answer roster are unchanged. The menu thumbnails include the same river network.
+
+`scripts/us-state-rivers.mjs` assembles main stems from the pinned [Natural Earth 1:10m rivers and lake centerlines](https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-rivers-lake-centerlines/) archive, plus an archived Atchafalaya subset of its North America supplement. Both are public domain. Reservoir centerlines are retained. A graph connects source endpoint mismatches of at most 0.04 degrees and selects a continuous route between explicit upstream/downstream anchors. Larger gaps fail generation. The Columbia includes its short confluence reach stored under Snake river ID 103 in Natural Earth; the full Snake remains a separate tributary.
+
+Wide tidal river sections and bays come from public-domain [Census TIGERweb areal hydrography](https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Hydro/MapServer/1), archived in `sources/tiger-us-river-outlets.geojson.gz`. Its adjacent `.source.json` records selection bounds, exact supplemental queries, retrieval dates, and checksum. This includes small connecting channels and lake-classified delta water, avoiding gaps between the Atchafalaya/San Joaquin and their coastal bays. Polygon holes are retained, and internal source seams have no stroke.
+
+Each main stem is one open SVG subpath. Tributaries meet a vertex inserted into the receiving river; coastal outlets meet the state coastline or a connected tidal-water polygon. Source-to-map outlet adjustments are limited to two SVG units. No river is clipped against individual state polygons. The Columbia and Yukon start at their Canadian-border crossings. The Colorado ends at its downstream U.S.–Mexico crossing, with a continuation arrow: its Mexican course is outside this states map. The layer depicts geographic courses, not current discharge or guaranteed perennial flow.
+
+Regenerate offline with `npm run maps:us-nyc` and `node scripts/generate-royal-thumbnails.mjs`. `tests/us-state-rivers.test.js` checks source checksums, single-path continuity, exact tributary junctions, drainage without cycles, and a connected tidal polygon reaching the visible coastline for every estuarine outlet. `tests/us-nyc.spec.js` checks that rivers remain visible on zoom without intercepting state clicks on desktop and mobile.
+
+### San Francisco Bay inlets
+
+The Sacramento and San Joaquin share a single unioned bay polygon through the delta, Suisun Bay, Carquinez Strait, San Pablo Strait, and the Golden Gate to an explicit Pacific Ocean point. `sources/tiger-sf-bay-inlets.geojson.gz` supplements the regional water with native-resolution Census vertices at the three narrow inlet areas, including unnamed and ocean-classified water at the Golden Gate. The adjacent source manifest records the exact queries and clipping rectangles; `node scripts/fetch-sf-bay-inlets.mjs` is an optional network refresh, not part of offline map generation.
+
+The union is built before projection and coordinate rounding so source tile seams do not divide the inlet. A 1.3-screen-pixel stroke in the same color as the ocean keeps narrow channels legible when zoomed out; it does not add artificial centerlines across bays. The actual shoreline and island holes remain in the underlying polygon. Regression checks require both river outlets and each named passage to lie in the same connected water component, with the Pacific point outside California land. Browser tests additionally flood-fill rendered water pixels at overview and detail scales on desktop and mobile, rather than accepting contact with any shoreline as proof of an ocean outlet.
+
+
+### Georgia border rivers
+
+The Chattahoochee follows Georgia’s Alabama border and connects to the Apalachicola at Lake Seminole, preserving its downstream route to the Gulf. Natural Earth stores both under river ID 250; the overlay gives the downstream Apalachicola its own name. Along the South Carolina border, the Savannah is joined by its upstream Tugaloo and Chattooga courses, including reservoir centerlines. All three junctions are checked for continuity, and the two systems terminate at their coastal outlets. No additional source download is needed.
