@@ -135,8 +135,8 @@ for (const definition of definitions) {
   }
   const water = await regionalReferenceWater(id, project, crop, cropLines, path);
   if (water.svg) {
-    output.push(water.svg);
-    manifest.referenceWater = { rivers: water.rivers, lakes: water.lakes, sources: water.sources };
+    if (id !== 'africa') output.push(water.svg);
+    manifest.referenceWater = { rivers: water.rivers, lakes: water.lakes, sources: water.sources, ...(water.audit ? { audit: water.audit } : {}) };
   }
   output.push('<g class="borders" aria-hidden="true" pointer-events="none">');
   for (const border of borders) {
@@ -146,7 +146,9 @@ for (const definition of definitions) {
     const d = cropLines(border.lines);
     if (d) output.push(`<path class="border-mesh" data-border-owners="${owners.join(' ')}" d="${d}"/>`);
   }
-  output.push('</g></svg>\n');
+  // Draw Africa's rivers above shared borders so border-following reaches stay visible.
+  if (id === 'africa' && water.svg) output.push('</g>', water.svg, '</svg>\n');
+  else output.push('</g></svg>\n');
   await writeFile(new URL(`assets/maps/${id}.svg`, root), output.join('\n'));
   await writeFile(new URL(`assets/maps/${id}.manifest.json`, root), JSON.stringify(manifest, null, 2) + '\n');
   await writeFile(new URL(`assets/maps/${id}.countries.json`, root), JSON.stringify(roster, null, 2) + '\n');

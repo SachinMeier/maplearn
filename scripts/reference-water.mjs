@@ -70,6 +70,7 @@ const regional = {
   ],
 };
 export async function regionalReferenceWater(id, project, crop, cropLines, path) {
+  if (id === 'africa') return (await import('./africa-water.mjs')).africaReferenceWater(project, crop, cropLines, path);
   if (!regional[id]) return { svg: '', rivers: [], lakes: [], sources: [] };
   const riverData = await readReferenceSource('assets/maps/sources/ne_10m_rivers_lake_centerlines.v5.1.2.geojson.gz', 'bb854a900ecbd3b408df46d5e16e3e0f974ba55993f9d8b5c26e855273c0905a');
   const sources = [riverData.source], rivers = [], lakes = [], output = [referenceStyle];
