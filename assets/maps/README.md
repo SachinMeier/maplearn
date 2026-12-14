@@ -102,3 +102,25 @@ Europe's eastern crop follows an approximate Ural-range polyline from 70°E in t
 Oceania covers 94°E through 239°E (121°W), from 31°N to 56°S. It includes Indonesia and Timor-Leste, all Pacific countries and territories in the roster, French Polynesia, and every Pitcairn component including Ducie. Hawaii and other U.S. country geometry are absent, as are Taiwan, Christmas Island, Cocos (Keeling), and Antarctic territories. The U.S. Minor Outlying Islands entry retains its Pacific geometry; Caribbean Navassa lies outside the frame. Australia and New Zealand retain their southern island groups. South Georgia and the South Sandwich Islands appear in South America.
 
 Regional tests check rosters, source checksums, coordinate bounds, absence of wrapping, unique border segments, Pacific island rings, full Russia coastline retention in Asia, and every country's native hit target on desktop and mobile. Thumbnails alone use reduced rings to keep the home menu lightweight; full game assets retain the world's coastline detail.
+
+### Asia reference rivers
+
+Asia includes the major Russian basins from the Volga and Northern Dvina to
+Siberia and the Pacific, plus major rivers across Central, Western, Southern,
+Southeastern and Eastern Asia. These are noninteractive reference lines; the
+country quiz roster, Miller projection, coastlines and country hit targets stay
+unchanged. Both the standard and Royal Atlas menu thumbnails include them.
+
+The selection lives in `scripts/reference-water.mjs`. Numeric Natural Earth
+`rivernum` IDs join differently named reaches (for example, Irtysh/Ertis/Ertix,
+Amur/Heilong Jiang and the Tibetan headwaters of the Brahmaputra and Mekong),
+retain reservoir centerlines and distinguish namesakes such as Russia's two
+Oka rivers. Lena delta channels and the Irrawaddy delta are included. This is
+a curated reference network, not every tributary or a ranking by length.
+
+Geometry comes from the existing pinned, public-domain
+[Natural Earth rivers and lake centerlines](https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-rivers-lake-centerlines/)
+snapshot, with its checksum recorded in `asia.manifest.json`. Source-era courses,
+including inland drainage in Central Asia, are retained rather than redrawn as
+present-day water extents. Regenerate with `npm run maps:regions`, then
+`node scripts/generate-royal-thumbnails.mjs`.

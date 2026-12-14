@@ -112,3 +112,47 @@ test('land clipping trims foreign reaches, holes and gaps between islands', asyn
   assert.equal(clip([[[-2, 5], [16, 5]]]), 'M0,5L3,5M7,5L10,5M12,5L14,5');
   assert.equal(clip([[[1, 1], [2, 2]], [[15, 15], [20, 20]]]), 'M1,1L2,2');
 });
+
+test('Asia retains Russian basins and cross-border Asian headwaters without namesakes', () => {
+  const svg = read('assets/maps/asia.svg');
+  const manifest = json('assets/maps/asia.manifest.json');
+  const source = JSON.parse(gunzipSync(readFileSync(new URL('../assets/maps/sources/ne_10m_rivers_lake_centerlines.v5.1.2.geojson.gz', import.meta.url))));
+  const paths = new Map([...svg.matchAll(/data-river="([^"]+)" d="([^"]+)"/g)].map(m => [m[1], m[2]]));
+  const coordinates = d => new Set([...d.matchAll(/[ML]([\d.-]+),([\d.-]+)/g)].map(m => `${+m[1]},${+m[2]}`));
+  // Check full source courses, including easily lost upstream names, reservoir
+  // centerlines, and delta branches. Oka 693 is an unrelated Siberian namesake.
+  const courses = {
+    Volga: [68], Kama: [699], Oka: [464], Don: [277], 'Northern Dvina': [136],
+    Pechora: [122], Ural: [111], Ob: [24, 114, 633], Irtysh: [44, 29, 30],
+    Yenisei: [113, 145, 144, 133, 107], Angara: [32, 28],
+    Lena: [12, 21, 22, 202, 203], Kolyma: [124], Indigirka: [188],
+    Amur: [72, 93], Ussuri: [553, 611], Songhua: [366, 646, 967],
+    Yangtze: [1, 18, 15, 13, 11], Indus: [56, 63], Mekong: [46, 40, 35],
+    Brahmaputra: [51, 47, 42, 31], Salween: [153, 146, 134],
+    'Amu Darya': [199, 195, 186], 'Syr Darya': [170, 171],
+    Euphrates: [62, 69, 65], Tigris: [135, 120], 'Shatt al-Arab': [94],
+    Kapuas: [311], 'Han (Korea)': [626, 555],
+  };
+  for (const [name, ids] of Object.entries(courses)) {
+    const points = source.features.filter(f => ids.includes(f.properties.rivernum)).flatMap(f =>
+      f.geometry.type === 'LineString' ? f.geometry.coordinates : f.geometry.coordinates.flat());
+    assert(points.length > 10, `${name}: source course exists`);
+    const expected = new Set(points.map(p => project(p).map(n => +n.toFixed(6)).join(',')));
+    assert.deepEqual(coordinates(paths.get(name)), expected, `${name}: all source vertices and no namesakes`);
+  }
+  assert.deepEqual([...paths.keys()], manifest.referenceWater.rivers);
+  const [x, y, w, h] = manifest.viewBox;
+  for (const [name, d] of paths) {
+    assert(!d.includes('Z'), `${name}: rivers remain open lines`);
+    for (const p of coordinates(d)) {
+      const [px, py] = p.split(',').map(Number);
+      assert(px >= x && px <= x + w && py >= y && py <= y + h, `${name}: stays in Asia frame`);
+    }
+  }
+  const standard = read('assets/maps/asia.thumbnail.svg');
+  const royal = read('assets/royal/thumbnails/asia.svg');
+  for (const [asset, stroke] of [[standard, '#70afca'], [royal, '#829983']]) {
+    assert.equal([...asset.matchAll(new RegExp(`stroke="${stroke}" stroke-width=".6"`, 'g'))].length, paths.size,
+      'Both menu thumbnails contain every reference river');
+  }
+});
