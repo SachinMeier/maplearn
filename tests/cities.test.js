@@ -34,7 +34,7 @@ test('Cities is one map in Other with World and US variants and time modes inste
   // One download covers both variants.
   assert.deepEqual(map.extraFiles, ['./assets/maps/cities-us.svg', './assets/maps/cities-us.places.json', './assets/maps/cities-us.manifest.json']);
   assert.equal(LOW_TIME_SECONDS, 30);
-  assert.match(map.note, /GeoNames, CC BY 4\.0/);
+  assert.match(map.credit, /GeoNames, CC BY 4\.0/);
   assert.deepEqual(TIME_MODES, { 2: 120, 5: 300, unlimited: 0 });
   assert.equal(THRESHOLD_MILES, 100);
 });

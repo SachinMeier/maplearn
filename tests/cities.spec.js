@@ -43,7 +43,7 @@ test('World or US and time modes replace the microstate question; a timed round 
   // The installed clock still advances in real time, so a slow load may tick once.
   await expect(page.locator('#progress')).toHaveText(/^(2:00|1:5\d) · 0 found$/);
   await expect(page.locator('#country-name')).toHaveText('Tap where a city is');
-  await expect(page.locator('#map-note')).toHaveText('City data: GeoNames, CC BY 4.0');
+  await expect(page.locator('#map-note')).toBeHidden();
 
   // Within 100 miles: kept on the map as a red pin, green city and dashed line.
   await pin(page, 2.9, 48.7);
@@ -87,7 +87,7 @@ test('World or US and time modes replace the microstate question; a timed round 
   await page.clock.runFor(90000);
   await expect(page.locator('.city-clock')).toHaveText(/^0:(2\d|30)$/);
   await expect(page.locator('.city-clock')).toHaveClass(/low/);
-  expect(await page.locator('.city-clock').evaluate(el => getComputedStyle(el).color)).toBe('rgb(157, 47, 33)');
+  await expect(page.locator('.city-clock')).toHaveCSS('color', 'rgb(157, 47, 33)');
   await page.clock.runFor(31000);
   await expect(page.locator('#complete-dialog')).toBeVisible();
   await expect(page.locator('#complete-title')).toHaveText('Time’s up');
@@ -113,19 +113,14 @@ test('World or US and time modes replace the microstate question; a timed round 
   await page.locator('#complete-close').click();
   await page.getByRole('button', { name: 'Open menu' }).click();
   await expect(page.getByRole('button', { name: 'Reveal', exact: true })).toBeHidden();
-  // Retry is available both after completion and during the next round.
+  // Retry is available after completion; the next round offers End game.
   await expect(page.getByRole('button', { name: 'End game', exact: true })).toBeHidden();
   await page.getByRole('button', { name: 'Retry', exact: true }).click();
   await expect(page.locator('#progress')).toHaveText(/^(2:00|1:5\d) · 0 found$/);
   await expect(page.locator('.city-mark')).toHaveCount(0);
   await page.getByRole('button', { name: 'Open menu' }).click();
-  await expect(page.getByRole('button', { name: 'Retry', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Retry', exact: true })).toBeHidden();
   await expect(page.getByRole('button', { name: 'End game', exact: true })).toBeVisible();
-  await page.clock.runFor(10000);
-  await page.getByRole('button', { name: 'Retry', exact: true }).click();
-  await expect(page.locator('#progress')).toHaveText(/^(2:00|1:5\d) · 0 found$/);
-  await expect(page.locator('#menu-dialog')).toBeHidden();
-  await page.getByRole('button', { name: 'Open menu' }).click();
   await page.getByRole('link', { name: 'Home', exact: true }).click();
   await expect(page.locator('#home')).toBeVisible();
   expect(errors).toEqual([]);
@@ -172,6 +167,7 @@ test('the mouse pointer is a native pushpin cursor that straightens as it is pre
   test.skip(isMobile, 'Phones have no pointer.');
   await page.goto('/#/cities?scope=world&time=unlimited');
   await expect(page.locator('#progress')).toHaveText('0 found');
+  await expect(page.locator('#map-note')).toBeHidden();
   const map = page.locator('#map-surface > svg');
   const cursor = () => map.evaluate(el => getComputedStyle(el).cursor);
   // A real cursor image (drawn by the system: no lag, the user's own pointer
@@ -205,6 +201,7 @@ test('unlimited rounds end from the menu; links without a time ask for one', asy
   await expect(page.locator('#time-dialog')).toBeVisible();
   await page.getByRole('button', { name: 'Unlimited', exact: true }).click();
   await expect(page.locator('#progress')).toHaveText('0 found');
+  await expect(page.locator('#map-note')).toBeHidden();
   await pin(page, 139.8, 35.7);
   await name(page, 'TOKYO');
   await expect(page.locator('#progress')).toHaveText('1 found');
@@ -215,12 +212,13 @@ test('unlimited rounds end from the menu; links without a time ask for one', asy
   // Retry starts a fresh round in the same mode; other maps restore their own scores.
   await page.getByRole('button', { name: 'Retry', exact: true }).click();
   await expect(page.locator('#progress')).toHaveText('0 found');
+  await expect(page.locator('#map-note')).toBeHidden();
   await expect(page.locator('.city-mark')).toHaveCount(0);
   await page.goto('/#/world?microstates=1');
   await expect(page.locator('#final-country-scores')).toBeAttached();
   await page.getByRole('button', { name: 'Open menu' }).click();
-  await expect(page.getByRole('button', { name: 'Reveal', exact: true })).toHaveCount(0);
-  await expect(page.getByRole('button', { name: 'Retry', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Reveal', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Retry', exact: true })).toBeHidden();
   await expect(page.getByRole('button', { name: 'End game', exact: true })).toBeHidden();
 });
 

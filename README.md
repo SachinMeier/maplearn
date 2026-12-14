@@ -45,7 +45,7 @@ guesses show the distance and fade away. Each city gets one guess per round:
 found or missed, it cannot be guessed again. Unknown names and repeats keep the
 pin so the name can be corrected. The last 30 seconds of a timed round show in
 red. **End game** in the menu finishes early, and **Retry** starts a new round
-at any time. After a round, click **Complete** to reopen your scores, with
+after completion. After a round, click **Complete** to reopen your scores, with
 **Home** and **Retry** available. On desktop the pointer is a pushpin that
 presses into the map.
 
@@ -58,7 +58,7 @@ With nothing found the score is 0. Direct links use
 
 **World** has 15,000 cities outside the United States and Puerto Rico (shown
 muted): every sovereign capital plus the most populous other cities, from
-GeoNames (CC BY 4.0; credited on the map). **US** has every GeoNames place over
+GeoNames (CC BY 4.0). **US** has every GeoNames place over
 15,000 people in the 50 states, Washington DC and Puerto Rico (about 3,100), on
 an Albers map with Alaska, Hawaii and Puerto Rico insets. Names match regardless
 of case, accents, punctuation and spacing, and include common alternates

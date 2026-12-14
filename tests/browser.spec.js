@@ -52,7 +52,7 @@ test('home, microstate preference, guess scoring, reveal, menu, and reload', { t
   await expect(page.locator('#menu-reveals')).toHaveText('1');
   const next = await page.locator('#country-name').textContent();
   await page.getByRole('button', { name: 'Open menu' }).click();
-  await expect(page.locator('#menu-dialog').getByRole('button', { name: 'Retry', exact: true })).toBeVisible();
+  await expect(page.locator('#menu-dialog').getByRole('button', { name: 'Retry', exact: true })).toBeHidden();
   await expect(page.locator('#menu-dialog').getByRole('button', { name: 'Reset Zoom', exact: true })).toHaveCount(0);
   await page.reload();
   await expect(page.locator('#progress')).toHaveText('2 / 202');
@@ -201,13 +201,22 @@ test('completion preserves scores and can reopen after map exploration', async (
   await expect(page.locator('#complete-dialog')).not.toBeVisible();
 });
 
-test('menu Retry resets an active round and removes reveal actions', async ({ page }) => {
+test('menu offers reveals during play and Retry only after completion', async ({ page }) => {
   await start(page);
   await (await target(page)).press('Enter');
-  await page.locator('#country-pill').click();
-  // Retry also cancels a pending reveal transition.
-  await page.locator('#menu-button').click();
   const menu = page.locator('#menu-dialog');
+  await page.locator('#menu-button').click();
+  await expect(menu.getByRole('button', { name: 'Retry', exact: true })).toBeHidden();
+  await expect(menu.getByRole('button', { name: 'Reveal all', exact: true })).toBeEnabled();
+  await menu.getByRole('button', { name: 'Reveal', exact: true }).click();
+  await expect(page.locator('#country-pill')).toBeEnabled();
+  await page.locator('#menu-button').click();
+  await menu.getByRole('button', { name: 'Reveal all', exact: true }).click();
+  await expect(page.locator('#complete-dialog')).toBeVisible();
+  await expect(page.locator('#final-correct')).toHaveText('1');
+  await expect(page.locator('#final-reveals')).toHaveText('201');
+  await page.locator('#complete-close').click();
+  await page.locator('#menu-button').click();
   await expect(menu.getByRole('button', { name: /^Reveal/ })).toHaveCount(0);
   await menu.getByRole('button', { name: 'Retry', exact: true }).click();
   await expect(menu).toBeHidden();
@@ -216,6 +225,10 @@ test('menu Retry resets an active round and removes reveal actions', async ({ pa
   await expect(page.locator('#menu-incorrect')).toHaveText('0');
   await expect(page.locator('#menu-reveals')).toHaveText('0');
   await expect(page.locator('[data-country].solved')).toHaveCount(0);
+  await page.locator('#menu-button').click();
+  await expect(menu.getByRole('button', { name: 'Retry', exact: true })).toBeHidden();
+  await expect(menu.getByRole('button', { name: 'Reveal', exact: true })).toBeEnabled();
+  await expect(menu.getByRole('button', { name: 'Reveal all', exact: true })).toBeEnabled();
   await page.reload();
   await expect(page.locator('#progress')).toHaveText('0 / 202');
 });
@@ -227,6 +240,28 @@ test('load failure offers retry and home', { tag: '@smoke' }, async ({ page }) =
   await page.unroute('**/assets/maps/world.svg');
   await page.getByRole('button', { name: 'Try again' }).click();
   await expect(page.locator('#progress')).toHaveText('0 / 250');
+});
+
+test('mobile placard stays centered with long names and clears the menu', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'Mobile control layout.');
+  await start(page);
+  for (const width of [320, 390, 600]) {
+    await page.setViewportSize({ width, height: 844 });
+    for (const name of ['Chad', 'Saint Vincent and the Grenadines', 'Complete']) {
+      await page.locator('#country-name').evaluate((el, name) => { el.textContent = name; }, name);
+      await expect.poll(() => page.locator('#country-pill').evaluate(pill => {
+        const box = pill.getBoundingClientRect();
+        const menu = document.getElementById('menu-button').getBoundingClientRect();
+        const art = getComputedStyle(pill, '::before');
+        const label = document.getElementById('country-name');
+        return Math.abs(box.x + box.width / 2 - innerWidth / 2) < 1 &&
+          box.left + parseFloat(art.left) >= 0 &&
+          box.right - parseFloat(art.right) <= innerWidth &&
+          menu.bottom <= box.top + parseFloat(art.top) &&
+          label.scrollWidth <= label.clientWidth;
+      })).toBe(true);
+    }
+  }
 });
 
 test('all real country targets align with native hit testing and filtered territories retain their land and coastlines', async ({ page }) => {
