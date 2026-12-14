@@ -43,7 +43,7 @@ for (const map of maps.filter(m => m.id === 'french-departments')) {
     await expect(page.locator('#setup-dialog')).not.toBeVisible();
     await expect(page.locator('#progress')).toHaveText(`0 / ${total}`);
     await expect(page.locator('#menu-title')).toHaveText(map.name);
-    await expect(page).toHaveTitle(`${map.name} · Maps`);
+    await expect(page).toHaveTitle(`${map.name} · Terra Cognito`);
     expect(await page.locator('#map-surface > svg').getAttribute('data-wrap-width')).toBeNull();
     await page.keyboard.press('Tab');
     const failures = await page.evaluate(regions => {

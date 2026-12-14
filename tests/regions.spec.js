@@ -14,7 +14,7 @@ for (const map of continentMaps) test(`${map.name}: home option, every native hi
   await page.getByRole('button', { name: 'Yes', exact: true }).click();
   const manifest = manifests[map.id], total = Object.keys(manifest.countries).length;
   await expect(page.locator('#progress')).toHaveText(`0 / ${total}`);
-  await expect(page).toHaveTitle(`${map.name} · Maps`);
+  await expect(page).toHaveTitle(`${map.name} · Terra Cognito`);
   await expect(page.locator('[data-wrap-offset], [data-world-base]')).toHaveCount(0);
   await expect(page.locator('#load-error')).toBeHidden();
   // Native screen-space hit testing after camera focus catches projection,
@@ -155,7 +155,7 @@ test('regional completion retries the same map, and switching maps keeps separat
   await page.getByRole('button', { name: 'Retry', exact: true }).click();
   await expect(page.locator('#progress')).toHaveText('0 / 2');
   await page.evaluate(() => { location.hash = '/europe?microstates=0'; });
-  await expect(page).toHaveTitle('Europe · Maps');
+  await expect(page).toHaveTitle('Europe · Terra Cognito');
   await expect(page.locator('[data-country="PN"]')).toHaveCount(0);
   await expect(page.locator('[data-country="VA"]')).toHaveCount(1);
   await page.evaluate(() => { location.hash = '/oceania?microstates=1'; });

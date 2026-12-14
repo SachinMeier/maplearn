@@ -164,7 +164,7 @@ async function startGame({ restart = false } = {}) {
   $('map-note').hidden = true;
   const variant = citiesMode ? map.variants[cityScope] : null;
   const title = variant ? `${map.name}: ${variant.name}` : map.name;
-  document.title = `${title} · Maps`;
+  document.title = `${title} · Terra Cognito`;
   $('menu-title').textContent = title;
   $('country-pill').title = citiesMode ? 'Name the pinned city' : `Reveal ${map.unit ?? 'country'}`;
   $('reveal-hint').textContent = citiesMode ? 'Tap the map where a city is, then type its name.'
@@ -263,7 +263,7 @@ function showHome(focus) {
   cities?.destroy(); cities = null;
   $('map-surface').replaceChildren();
   $('game').hidden = true; $('home').hidden = false;
-  document.title = 'Maps';
+  document.title = 'Terra Cognito';
   if (focus) $('world-button').focus({ preventScroll: true });
 }
 function navigate() {

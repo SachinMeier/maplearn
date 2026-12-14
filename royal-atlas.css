@@ -134,3 +134,8 @@ button,.map-download-card,.map-card,.download-button,.menu-actions a{-webkit-use
 .section-count[hidden],.region-options[hidden]{display:none!important}
 /* Controls sit directly over the map without a background panel. */
 .map-download-card .download-status{padding:3px 5px;background:transparent}
+
+/* Keep the longer title clear of the flanking ornaments on small screens. */
+.home-header h1{max-width:100%;text-wrap:balance}
+@media(max-width:899px){.home-header h1{font-size:clamp(40px,7.5vw,63px)}}
+@media(min-width:900px) and (max-width:1050px){.home-header h1{font-size:65px}}
