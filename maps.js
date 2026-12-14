@@ -11,7 +11,7 @@ export const maps = [
 ].map(([id, name]) => ({ id, name, category: 'continents', svg: `./assets/maps/${id}.svg`,
   countries: id === 'world' ? './data/countries.json' : `./assets/maps/${id}.countries.json` }));
 
-maps.push({ id: 'world-waters', name: 'World Oceans & Seas', category: 'water', unit: 'water region', microstates: false,
+maps.push({ id: 'world-waters', name: 'Oceans and Seas', category: 'water', unit: 'water region', microstates: false,
   credit: 'Made with Natural Earth · approximate sea limits; dashed outlines are enlarged click targets',
   creditUrl: 'https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/',
   svg: './assets/maps/world-waters.svg', countries: './assets/maps/world-waters.countries.json' });

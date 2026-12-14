@@ -311,6 +311,17 @@ for (const map of maps) {
   const options = $(`${section}-options`);
   options.insertBefore(card, options.querySelector('.geolearn-card'));
 }
+for (const toggle of document.querySelectorAll('.section-toggle')) {
+  const options = $(toggle.getAttribute('aria-controls'));
+  const count = toggle.querySelector('.section-count');
+  count.textContent = ` (${options.querySelectorAll('.map-download-card').length})`;
+  toggle.addEventListener('click', () => {
+    const collapsed = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!collapsed));
+    options.hidden = collapsed;
+    count.hidden = !collapsed;
+  });
+}
 $('with-microstates').addEventListener('click', () => chooseMicrostates(true));
 $('without-microstates').addEventListener('click', () => chooseMicrostates(false));
 $('country-pill').addEventListener('click', () => cities ? cities.focus() : reveal());

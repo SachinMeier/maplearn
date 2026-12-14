@@ -22,7 +22,7 @@ function request(action, id, progress) {
   });
 }
 
-const savedIcon = '<svg class="saved-check" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="m7 12 3.3 3.3L17 8.5"/></svg>';
+const savedIcon = '<svg class="saved-check" viewBox="0 0 24 24" aria-hidden="true"><path class="wax-edge" d="M12 1.2 14.2 2.1 16.7 1.9 18.1 3.8 20.4 4.8 20.7 7.3 22.2 9.3 21.6 11.8 22.3 14.2 20.7 16.1 20.3 18.6 17.9 19.5 16.3 21.5 13.8 21.2 11.5 22.2 9.3 21.1 6.8 21.3 5.4 19.3 3.1 18.2 2.9 15.8 1.4 13.7 2.1 11.3 1.6 8.9 3.2 7 3.8 4.5 6.1 3.7 7.8 1.8 10.2 2.1Z"/><circle class="wax-face" cx="12" cy="12" r="8.3"/><circle class="wax-impression" cx="12" cy="12" r="6.7"/><path class="wax-check-shadow" d="m8 12 2.6 2.8 5.6-6"/><path class="wax-check" d="m8 12 2.6 2.8 5.6-6"/></svg>';
 const refreshIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10a8 8 0 0 0-14-4L3 9m0-6v6h6M4 14a8 8 0 0 0 14 4l3-3m0 6v-6h-6"/></svg>';
 
 function render(control) {

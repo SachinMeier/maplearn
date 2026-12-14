@@ -17,7 +17,7 @@ try {
  await p.emulateMedia({reducedMotion:'reduce'});await p.waitForTimeout(150);const still=await canvas.screenshot();await p.waitForTimeout(250);assert.ok(still.equals(await canvas.screenshot()),'Reduced-motion painting remains static');
  await p.locator('[data-download-map="world"]').click();
  await p.waitForFunction(()=>document.querySelector('#download-status-world').textContent==='Saved');
- assert.equal(await p.locator('#download-status-world circle').evaluate(e=>getComputedStyle(e).fill),'rgb(185, 154, 87)');
+ assert.equal(await p.locator('#download-status-world .wax-edge').evaluate(e=>getComputedStyle(e).fill),'rgb(185, 154, 87)');
  await p.locator('h1').click();
  const card=p.locator('#world-options>.map-download-card');
  for(const target of [card.locator('.map-card'),card.locator('[data-download-map]')]) {

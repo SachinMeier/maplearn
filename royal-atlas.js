@@ -23,8 +23,7 @@ function compass(x, y, scale) {
 export function decorateAtlas(svg, id, scope) {
   const world = id === 'world' || (id === 'cities' && scope === 'world');
   const us = id === 'cities' && scope === 'us';
-  const rivers = id === 'europe-rivers';
-  if (!world && !us && !rivers) return;
+  if (!world && !us) return;
   const art = node('g', { class: 'royal-map-art', 'aria-hidden': 'true', 'pointer-events': 'none' });
   if (world) {
     art.append(node('image', { href: './assets/royal/carrack.png', x: 150, y: 1560, width: 610, height: 420, class: 'royal-ship' }), compass(2250, 1810, 1.15));
@@ -32,11 +31,6 @@ export function decorateAtlas(svg, id, scope) {
     const lines = node('g', { class: 'royal-rhumb' });
     for (const [x, y] of [[150,1450],[780,1450],[200,2030],[800,2030]]) lines.append(node('path', { d: `M455 1770L${x} ${y}` }));
     art.prepend(lines);
-  } else if (rivers) {
-    // Open Atlantic only: keep ornaments clear of every river and its tap target.
-    art.append(compass(-70, 355, .62), node('image', {
-      href: './assets/royal/carrack.png', x: -150, y: 665, width: 265, height: 177, class: 'royal-ship',
-    }));
   } else {
     art.append(node('image', { href: './assets/royal/carrack.png', x: 958, y: 469, width: 208, height: 140, class: 'royal-ship' }), compass(8, 55, .59));
   }
