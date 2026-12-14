@@ -1,4 +1,3 @@
-import { decorateAtlas } from './royal-atlas.js';
 import { retainTerritories } from './territories.js';
 import { addDownloadControl, initializeDownloads } from './offline.js';
 import { Game } from './game.js';
@@ -191,7 +190,6 @@ async function startGame({ restart = false } = {}) {
     svg.removeAttribute('title');
     svg.setAttribute('tabindex', '0');
     svg.setAttribute('role', 'group');
-    decorateAtlas(svg, map.id, cityScope);
     if (citiesMode) {
       cities = new CitiesSession(svg, countries, projectionFor(manifest), { seconds: TIME_MODES[cityTime], toast: showToast,
         announce: text => { $('game-announcement').textContent = text; }, onEnd: showCityResults });
