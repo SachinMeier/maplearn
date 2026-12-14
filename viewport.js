@@ -1,16 +1,24 @@
 // The SVG itself handles hit testing; all regions and hit areas share this camera.
 import { WrappedMap, wrapX, nearestX } from './wrapped-map.js';
+import { HoverHighlight } from './hover-highlight.js';
+
+const PAN_KEYS = { w: [0, -1], a: [-1, 0], s: [0, 1], d: [1, 0] };
+const PAN_SPEED = 900; // CSS pixels per second at full speed
 
 export class MapViewport {
-  constructor(svg, onGuess, focusOptions = {}) {
+  // onTap, when given, receives the map-space point of every tap instead of
+  // the tapped region (the Cities map places pins anywhere, land or water).
+  constructor(svg, onGuess, focusOptions = {}, onTap = null) {
     this.svg = svg;
     this.onGuess = onGuess;
+    this.onTap = onTap;
     // Map-specific automatic framing; manual zoom keeps its full range.
     this.focusOptions = { duration: 320, maxZoom: 512, smooth: false, ...focusOptions };
     const box = svg.viewBox.baseVal;
     this.bounds = { x: box.x, y: box.y, width: box.width, height: box.height };
     const wrapWidth = Number(svg.dataset.wrapWidth);
     this.wrapping = wrapWidth > 0 ? new WrappedMap(svg, wrapWidth) : null;
+    this.highlight = new HoverHighlight(svg, this.wrapping);
     this.camera = { x: box.x + box.width / 2, y: box.y + box.height / 2, scale: 1 };
     this.pointers = new Map();
     this.abort = new AbortController();
@@ -24,17 +32,26 @@ export class MapViewport {
     listen('pointerup', event => this.up(event));
     listen('pointercancel', event => this.cancel(event));
     listen('lostpointercapture', event => this.cancel(event));
-    listen('pointerleave', () => this.wrapping?.hover(null));
+    listen('pointerleave', () => this.highlight.leave());
     listen('wheel', event => {
       event.preventDefault();
       this.stop();
       this.zoom(Math.exp(-event.deltaY * (event.deltaMode === 1 ? .04 : .002)), event.clientX, event.clientY);
+      this.highlight.rehit();
     }, { passive: false });
     listen('keydown', event => {
       const region = event.target.closest('[data-country]');
       if (region && (event.key === 'Enter' || event.key === ' ')) {
         event.preventDefault();
         this.onGuess(region.dataset.country);
+      } else if (this.onTap && event.target === svg && (event.key === 'Enter' || event.key === ' ')) {
+        // Keyboard players pin the center of the visible part of the map
+        // (a tall phone view also shows open space above the map).
+        event.preventDefault();
+        const h = this.rect.height / this.camera.scale;
+        const top = Math.max(this.bounds.y, this.camera.y - h / 2);
+        const bottom = Math.min(this.bounds.y + this.bounds.height, this.camera.y + h / 2);
+        this.onTap(this.camera.x, (top + bottom) / 2);
       } else if (event.key === '+' || event.key === '=') { event.preventDefault(); this.zoom(1.5); }
       else if (event.key === '-') { event.preventDefault(); this.zoom(1 / 1.5); }
       else if (event.key === '0') { event.preventDefault(); this.reset(); }
@@ -45,19 +62,24 @@ export class MapViewport {
         this.render();
       }
     });
-    // Letter shortcuts work immediately, even before the map has focus.
+    // Letter shortcuts work immediately, even before the map has focus. Holding
+    // W, A, S or D pans smoothly (and diagonally with two keys) until released,
+    // rather than stepping with the keyboard's repeat rate.
+    this.held = new Set();
     document.addEventListener('keydown', event => {
       if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey || event.isComposing) return;
       if (event.target.isContentEditable || event.target.closest('input, textarea, select, [role="textbox"]')) return;
       if (document.querySelector('dialog[open]') || !svg.getClientRects().length) return;
-      const direction = { w: [0, -1], a: [-1, 0], s: [0, 1], d: [1, 0] }[event.key.toLowerCase()];
-      if (!direction) return;
+      const key = event.key.toLowerCase();
+      if (!PAN_KEYS[key]) return;
       event.preventDefault();
-      this.stop();
-      this.camera.x += direction[0] * 70 / this.camera.scale;
-      this.camera.y += direction[1] * 70 / this.camera.scale;
-      this.render();
+      if (this.held.has(key)) return;
+      this.held.add(key);
+      this.startPan();
     }, { signal: this.abort.signal });
+    document.addEventListener('keyup', event => this.held.delete(event.key.toLowerCase()), { signal: this.abort.signal });
+    // A key released while another window has focus never sends keyup.
+    window.addEventListener('blur', () => this.held.clear(), { signal: this.abort.signal });
     listen('focusin', event => {
       const region = event.target.closest('[data-country]');
       if (region && region.matches(':focus-visible')) this.focus(region);
@@ -65,6 +87,29 @@ export class MapViewport {
     this.observer = new ResizeObserver(() => this.resize());
     this.observer.observe(svg);
     this.resize();
+  }
+  startPan() {
+    if (this.panFrame) return;
+    this.stop();
+    let last = performance.now(), since = last;
+    const tick = now => {
+      // Stop when released, or when a dialog or text field takes over.
+      if (!this.held.size || document.querySelector('dialog[open]')) { this.panFrame = 0; this.held.clear(); return; }
+      const dt = Math.min(now - last, 50) / 1000;
+      last = now;
+      let dx = 0, dy = 0;
+      for (const key of this.held) { dx += PAN_KEYS[key][0]; dy += PAN_KEYS[key][1]; }
+      const length = Math.hypot(dx, dy);
+      if (length) {
+        // Ease in over the first moments so a tap nudges and a hold glides.
+        const speed = PAN_SPEED * Math.min(1, .25 + (now - since) / 200);
+        this.camera.x += dx / length * speed * dt / this.camera.scale;
+        this.camera.y += dy / length * speed * dt / this.camera.scale;
+        this.render();
+      }
+      this.panFrame = requestAnimationFrame(tick);
+    };
+    this.panFrame = requestAnimationFrame(tick);
   }
   stop() { cancelAnimationFrame(this.frame); this.frame = 0; }
   resize() {
@@ -107,7 +152,9 @@ export class MapViewport {
       : Math.min(bottomLimit, Math.max(this.bounds.y + h / 2, camera.y));
     // Discard overshoot so reversing a drag moves immediately at the limit.
     if (this.origin) this.origin.y += camera.y - previousY;
-    this.svg.setAttribute('viewBox', `${camera.x - w / 2} ${camera.y - h / 2} ${w} ${h}`);
+    const viewBox = `${camera.x - w / 2} ${camera.y - h / 2} ${w} ${h}`;
+    this.svg.setAttribute('viewBox', viewBox);
+    this.highlight.sync(viewBox);
     // Maps may hold fine detail (such as station nodes) back until the camera
     // reaches a screen scale, in CSS pixels per map unit, where it stays legible.
     const detailScale = Number(this.svg.dataset.detailScale);
@@ -161,9 +208,21 @@ export class MapViewport {
       const fit = Math.min(this.rect.width / (box.width * 1.5), this.rect.height / (box.height * 1.5));
       scale = Math.min(this.baseScale * 512, fit, Math.max(scale, 24 / targetWidth));
     }
+    // Bottom controls must not cover a focused answer near the map boundary.
+    // Use its curated interior anchor when extra zoom is needed; a wide sea's
+    // bounding-box center can be far from its actual clickable land/water.
+    let x = box.x + box.width / 2, y = box.y + box.height / 2;
+    const anchor = region.dataset.focusAnchor?.split(' ').map(Number);
+    const [ax, ay] = anchor?.length === 2 && anchor.every(Number.isFinite) ? anchor : [x, y];
+    const hud = this.svg.closest('.game')?.querySelector('.game-topbar')?.getBoundingClientRect();
+    const bottomGap = this.bounds.y + this.bounds.height - ay;
+    if (hud && hud.top > this.rect.top + this.rect.height / 2 && bottomGap > 0) {
+      const clearScale = (this.rect.bottom - hud.top + 32) / bottomGap;
+      if (clearScale > scale) { scale = clearScale; x = ax; y = ay; }
+    }
     // Apply the cap after tiny-target padding so it cannot force a town close-up.
     scale = Math.min(scale, this.baseScale * this.focusOptions.maxZoom);
-    return this.animate({ x: box.x + box.width / 2, y: box.y + box.height / 2, scale }, this.focusOptions);
+    return this.animate({ x, y, scale }, this.focusOptions);
   }
   point(event) { return { x: event.clientX, y: event.clientY }; }
   down(event) {
@@ -180,7 +239,7 @@ export class MapViewport {
   }
   move(event) {
     if (!this.pointers.has(event.pointerId)) {
-      if (event.pointerType === 'mouse') this.wrapping?.hover(event.target);
+      this.highlight.pointer(event);
       return;
     }
     const before = [...this.pointers.values()];
@@ -198,6 +257,7 @@ export class MapViewport {
       const dx = event.clientX - this.start.x, dy = event.clientY - this.start.y;
       if (Math.hypot(dx, dy) > 8) this.moved = true;
       if (this.moved) {
+        this.highlight.clear();
         this.camera.x = this.origin.x - dx / this.camera.scale;
         this.camera.y = this.origin.y - dy / this.camera.scale;
         this.render();
@@ -209,7 +269,10 @@ export class MapViewport {
     if (!this.pointers.has(event.pointerId)) return;
     const isTap = !this.moved && !this.multitouch && Math.hypot(event.clientX - this.start.x, event.clientY - this.start.y) <= 8;
     this.cancel(event);
-    if (isTap) {
+    if (isTap && this.onTap) {
+      const point = new DOMPoint(event.clientX, event.clientY).matrixTransform(this.svg.getScreenCTM().inverse());
+      this.onTap(point.x, point.y);
+    } else if (isTap) {
       const hit = document.elementFromPoint(event.clientX, event.clientY);
       const region = this.wrapping ? this.wrapping.region(hit) : hit?.closest('[data-country]');
       if (region && this.svg.contains(region)) this.onGuess(region.dataset.country);
@@ -224,5 +287,5 @@ export class MapViewport {
     }
     if (!this.pointers.size) this.svg.parentElement.classList.remove('dragging');
   }
-  destroy() { this.stop(); this.abort.abort(); this.observer.disconnect(); this.pointers.clear(); this.wrapping?.destroy(); }
+  destroy() { this.stop(); cancelAnimationFrame(this.panFrame); this.panFrame = 0; this.held.clear(); this.abort.abort(); this.observer.disconnect(); this.pointers.clear(); this.highlight.destroy(); this.wrapping?.destroy(); }
 }

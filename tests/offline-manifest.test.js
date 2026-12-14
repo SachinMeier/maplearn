@@ -12,9 +12,9 @@ test('catalogs are deterministic; only a changed map receives a new content vers
   const directory = await mkdtemp(`${tmpdir()}/maplearn-catalog-`);
   const root = pathToFileURL(`${directory}/`);
   try {
-    const files = ['index.html', 'styles.css', 'sw.js', 'assets/icons.svg', 'assets/globe.svg', 'favicon.ico', 'site.webmanifest',
+    const files = ['royal-atlas.css', 'assets/royal/placard.svg', 'assets/royal/compass.svg', 'assets/royal/corner.svg', 'assets/royal/carrack.png', 'assets/royal/carrack-ship.png', 'assets/royal/carrack-seascape.png', 'assets/royal/carrack-rigging.png', 'assets/royal/carrack-foreground.png', 'assets/royal/carrack-distant.png', 'assets/royal/carrack-window.svg', 'assets/vendor/three/three.module.js', 'assets/vendor/three/three.core.js', 'assets/royal/muses.png', 'assets/royal/muses-animation-base.png', 'assets/royal/fresco-ground.svg', 'assets/royal/home-flourish.svg', 'assets/royal/frontispiece.svg', 'assets/royal/thumbnails/geolearn.svg', 'assets/royal/fonts/fonts.css', 'index.html', 'styles.css', 'sw.js', 'assets/icons.svg', 'assets/globe.svg', 'favicon.ico', 'site.webmanifest',
       ...[16, 32, 48, 180, 192, 512].map(size => `assets/favicons/icon-${size}.png`),
-      ...maps.flatMap(map => [map.svg, map.countries, map.svg.replace('.svg', '.manifest.json'), `assets/maps/${map.id}.thumbnail.svg`])];
+      ...maps.flatMap(map => [map.svg, map.countries, map.svg.replace('.svg', '.manifest.json'), `assets/royal/thumbnails/${map.id}.svg`, ...(map.extraFiles ?? [])])];
     for (const file of files) {
       await mkdir(dirname(new URL(file, root).pathname), { recursive: true });
       await writeFile(new URL(file, root), file);

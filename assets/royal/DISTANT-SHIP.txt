@@ -1,0 +1,4 @@
+Built-in imagegen output saved as assets/royal/carrack-distant.png. The original painting is unchanged.
+
+Exact prompt:
+Use case: background-extraction. Edit target is the original antique maritime painting. Extract ONLY the TINY DISTANT SHIP at the right-hand horizon, approximately x=1250 to1390 and y=560 to690 in the original 1536x1024 canvas. Remove EVERYTHING ELSE, including the large foreground ship, all sky, clouds, waves and background, to true transparent alpha. Preserve the tiny distant ship's exact existing size, position, sails, small hull, orientation, fine painted engraving and natural colors. Do not enlarge, reposition or center the small ship. Keep the complete 1536x1024 canvas and leave all other pixels transparent, including between sails and rigging. This small cutout is for an independently moving distant ship behind the stationary large ship.

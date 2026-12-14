@@ -3,7 +3,8 @@ import { readFileSync } from 'node:fs';
 import { maps } from '../maps.js';
 
 const read = path => JSON.parse(readFileSync(new URL('../' + path, import.meta.url)));
-const areaMaps = maps.filter(map => !map.solvedTownLabels);
+// The Cities map has no quiz regions; tests/cities.spec.js covers it.
+const areaMaps = maps.filter(map => !map.solvedTownLabels && map.mode !== 'cities');
 for (const map of areaMaps) {
   const roster = read(map.countries);
   test(`${map.name}: only completed answers get stable fitted titles, including reveal all and retry`, async ({ page }) => {

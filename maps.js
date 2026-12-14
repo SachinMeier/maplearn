@@ -11,10 +11,22 @@ export const maps = [
 ].map(([id, name]) => ({ id, name, category: 'continents', svg: `./assets/maps/${id}.svg`,
   countries: id === 'world' ? './data/countries.json' : `./assets/maps/${id}.countries.json` }));
 
-maps.push({ id: 'world-waters', name: 'World Oceans & Seas', category: 'water', unit: 'water region', microstates: false,
+maps.push({ id: 'world-waters', name: 'Oceans and Seas', category: 'water', unit: 'water region', microstates: false,
   credit: 'Made with Natural Earth · approximate sea limits; dashed outlines are enlarged click targets',
   creditUrl: 'https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/',
   svg: './assets/maps/world-waters.svg', countries: './assets/maps/world-waters.countries.json' });
+
+// Not a region quiz: pin a spot, name the city there, scored by distance.
+// Two variants share one card: World (no US) and US (50 states, DC, Puerto Rico).
+// Both download together; svg/countries name the World variant's files.
+const cityVariant = id => ({ svg: `./assets/maps/${id}.svg`, places: `./assets/maps/${id}.places.json`, manifest: `./assets/maps/${id}.manifest.json` });
+const cityVariants = { world: { name: 'World', ...cityVariant('cities') }, us: { name: 'US', ...cityVariant('cities-us') } };
+maps.push({ id: 'cities', name: 'Cities', category: 'other', mode: 'cities', unit: 'city', microstates: false,
+  note: 'City data: GeoNames, CC BY 4.0',
+  credit: 'Natural Earth · U.S. Census Bureau · cities from GeoNames, CC BY 4.0 · major rivers and lakes',
+  creditUrl: 'https://www.geonames.org/',
+  variants: cityVariants, extraFiles: Object.values(cityVariants.us).filter(path => path.startsWith('./')),
+  svg: cityVariants.world.svg, countries: cityVariants.world.places });
 
 maps.push(...usNycMaps);
 

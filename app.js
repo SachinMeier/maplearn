@@ -1,3 +1,4 @@
+import { decorateAtlas } from './royal-atlas.js';
 import { retainTerritories } from './territories.js';
 import { addDownloadControl, initializeDownloads } from './offline.js';
 import { Game } from './game.js';
@@ -5,22 +6,42 @@ import { MapViewport } from './viewport.js';
 import { maps } from './maps.js';
 import { TownLabels } from './town-labels.js';
 import { RegionTitles } from './region-titles.js';
+import { CitiesSession } from './cities-mode.js';
+import { TIME_MODES, SCOPES, projectionFor } from './cities.js';
 
 const $ = id => document.getElementById(id);
 let game, viewport, townLabels, regionTitles;
 let selectedMap = maps[0];
 const mapCache = new Map();
-window.addEventListener('offline-map-changed', ({ detail }) => mapCache.delete(detail.id));
+// Cities variants are cached as "cities:world" and "cities:us".
+window.addEventListener('offline-map-changed', ({ detail }) => {
+  for (const key of [...mapCache.keys()]) if (key === detail.id || key.startsWith(`${detail.id}:`)) mapCache.delete(key);
+});
 let includeMicrostates = true;
 let locked = false, generation = 0, toastTimer, advanceTimer;
 let completionShown = false;
 let regions = new Map();
 let progressKey;
+// The Cities map plays differently: pin a spot, name the city, beat the clock.
+let cities = null, cityTime = 'unlimited', cityScope = 'world';
+try { if (SCOPES.includes(localStorage.getItem('maplearn.cityScope'))) cityScope = localStorage.getItem('maplearn.cityScope'); } catch { /* Storage is optional. */ }
 
 try { includeMicrostates = localStorage.getItem('maplearn.includeMicrostates') !== 'false'; } catch { /* Storage is optional. */ }
 
+// A finished round is not kept: reopening the map starts a fresh one rather
+// than showing the completion dialog again.
 function saveProgress() {
-  try { localStorage.setItem(progressKey, JSON.stringify(game.snapshot())); } catch { /* Storage is optional. */ }
+  try {
+    if (game.done) localStorage.removeItem(progressKey);
+    else localStorage.setItem(progressKey, JSON.stringify(game.snapshot()));
+  } catch { /* Storage is optional. */ }
+}
+// Leaving for home abandons the round; only a reload or a direct switch to
+// another map resumes it.
+function discardProgress() {
+  if (!progressKey) return;
+  try { localStorage.removeItem(progressKey); } catch { /* Storage is optional. */ }
+  progressKey = null;
 }
 
 function closeDialogs() { document.querySelectorAll('dialog[open]').forEach(dialog => dialog.close()); }
@@ -28,9 +49,9 @@ function clearFeedback() {
   clearTimeout(toastTimer); clearTimeout(advanceTimer);
   $('toast').className = 'toast'; $('toast').textContent = '';
 }
-function showToast(result) {
+function showToast(result, text) {
   clearTimeout(toastTimer);
-  $('toast').textContent = result === 'correct' ? 'Correct' : 'Incorrect';
+  $('toast').textContent = text ?? (result === 'correct' ? 'Correct' : 'Incorrect');
   $('toast').className = `toast visible ${result}`;
   toastTimer = setTimeout(() => { $('toast').classList.remove('visible'); }, 2000);
 }
@@ -104,6 +125,16 @@ function revealAll() {
   viewport.reset();
   updatePrompt();
 }
+function showCityResults({ count, guesses, score, averageDistance, foundDistance, timed }) {
+  $('final-score').textContent = score.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  $('final-found-distance').textContent = foundDistance;
+  $('menu-finish').hidden = true; $('menu-restart').hidden = false;
+  $('final-found').textContent = count;
+  $('final-average').textContent = averageDistance;
+  $('final-guesses').textContent = guesses;
+  $('complete-title').textContent = timed ? 'Time’s up' : 'Finished';
+  closeDialogs(); $('complete-dialog').showModal();
+}
 function closeCompletion() {
   $('complete-dialog').close();
   $('menu-button').focus({ preventScroll: true });
@@ -117,27 +148,39 @@ async function startGame({ restart = false } = {}) {
   closeDialogs(); clearFeedback(); viewport?.destroy(); viewport = null;
   townLabels?.destroy(); townLabels = null;
   regionTitles?.destroy(); regionTitles = null;
-  game = null; locked = true; completionShown = false;
+  cities?.destroy(); cities = null;
+  game = null; locked = true; completionShown = false; progressKey = null;
+  const citiesMode = map.mode === 'cities';
+  $('menu-reveal').hidden = $('menu-reveal-all').hidden = $('menu-reveals-score').hidden = citiesMode;
+  $('menu-finish').hidden = !citiesMode; $('menu-restart').hidden = true;
+  $('final-country-scores').hidden = citiesMode; $('final-city-scores').hidden = !citiesMode;
+  $('complete-title').textContent = 'Congratulations';
+  $('map-note').textContent = 'Placeholder map';
   $('home').hidden = true; $('game').hidden = false;
   $('map-surface').replaceChildren(); $('load-error').hidden = true;
   $('country-name').textContent = 'Loading…'; $('progress').textContent = '0 / 0';
   $('country-pill').disabled = true; $('menu-reveal').disabled = true;
   $('menu-reveal-all').disabled = true;
   $('map-note').hidden = true;
-  document.title = `${map.name} · Maps`;
-  $('menu-title').textContent = map.name;
-  $('country-pill').title = `Reveal ${map.unit ?? 'country'}`;
-  $('reveal-hint').textContent = `Reveal and check off the current ${map.unit ?? 'country'}.`;
-  $('game').setAttribute('aria-label', `${map.name} map game`);
+  const variant = citiesMode ? map.variants[cityScope] : null;
+  const title = variant ? `${map.name}: ${variant.name}` : map.name;
+  document.title = `${title} · Terra Cognita`;
+  $('menu-title').textContent = title;
+  $('country-pill').title = citiesMode ? 'Name the pinned city' : `Reveal ${map.unit ?? 'country'}`;
+  $('reveal-hint').textContent = citiesMode ? 'Tap the map where a city is, then type its name.'
+    : `Reveal and check off the current ${map.unit ?? 'country'}.`;
+  $('game').setAttribute('aria-label', `${title} map game`);
+  const cacheKey = variant ? `${map.id}:${cityScope}` : map.id;
   try {
-    if (!mapCache.has(map.id)) {
-      const responses = await Promise.all([fetch(map.countries), fetch(map.svg), fetch(map.svg.replace('.svg', '.manifest.json'))]);
+    if (!mapCache.has(cacheKey)) {
+      const files = variant ? [variant.places, variant.svg, variant.manifest] : [map.countries, map.svg, map.svg.replace('.svg', '.manifest.json')];
+      const responses = await Promise.all(files.map(file => fetch(file)));
       if (responses.some(response => !response.ok)) throw new Error('Map files unavailable');
       const [countries, mapSource, manifest] = await Promise.all([responses[0].json(), responses[1].text(), responses[2].json()]);
-      mapCache.set(map.id, { countries, mapSource, manifest });
+      mapCache.set(cacheKey, { countries, mapSource, manifest });
     }
     if (generation !== currentGeneration) return;
-    const { countries, mapSource, manifest } = mapCache.get(map.id);
+    const { countries, mapSource, manifest } = mapCache.get(cacheKey);
     const doc = new DOMParser().parseFromString(mapSource, 'image/svg+xml');
     if (doc.querySelector('parsererror') || doc.documentElement.localName !== 'svg') throw new Error('Invalid map SVG');
     const svg = document.importNode(doc.documentElement, true);
@@ -148,6 +191,20 @@ async function startGame({ restart = false } = {}) {
     svg.removeAttribute('title');
     svg.setAttribute('tabindex', '0');
     svg.setAttribute('role', 'group');
+    decorateAtlas(svg, map.id, cityScope);
+    if (citiesMode) {
+      cities = new CitiesSession(svg, countries, projectionFor(manifest), { seconds: TIME_MODES[cityTime], toast: showToast,
+        announce: text => { $('game-announcement').textContent = text; }, onEnd: showCityResults });
+      $('map-surface').append(svg);
+      $('map-note').textContent = map.note;
+      $('map-note').hidden = false;
+      viewport = new MapViewport(svg, () => {}, map.focus, (x, y) => cities?.tap(x, y));
+      locked = false;
+      $('country-pill').disabled = false;
+      cities.start();
+      svg.focus({ preventScroll: true });
+      return;
+    }
     retainTerritories(svg, countries, microstates);
     regions = new Map();
     const lookup = new Map(countries.map(country => [country.code, country]));
@@ -156,12 +213,16 @@ async function startGame({ restart = false } = {}) {
       if (!country || (!microstates && country.microstate)) { region.remove(); continue; }
       region.setAttribute('role', 'button'); region.setAttribute('tabindex', '0');
       region.setAttribute('aria-label', country.name);
+      const anchor = (manifest.regions ?? manifest.countries)?.[country.code]?.anchor;
+      if (anchor?.length === 2) region.dataset.focusAnchor = anchor.join(' ');
       const entries = regions.get(country.code) ?? [];
       entries.push(region); regions.set(country.code, entries);
     }
     game = new Game(countries, microstates);
     if (!restart) {
       try { game.restore(JSON.parse(localStorage.getItem(key))); } catch { /* Missing or unavailable saves start fresh. */ }
+      // Older versions kept finished rounds; those start over too.
+      if (game.done) game = new Game(countries, microstates);
     }
     if (game.countries.some(country => !regions.has(country.code))) throw new Error('Missing country geometry');
     $('map-surface').append(svg);
@@ -188,29 +249,41 @@ async function startGame({ restart = false } = {}) {
   } catch (error) {
     if (generation !== currentGeneration) return;
     console.error(error);
-    mapCache.delete(map.id);
+    mapCache.delete(cacheKey);
     game = null;
     $('country-name').textContent = map.name;
     $('load-error').hidden = false;
   }
 }
+function showHome(focus) {
+  discardProgress();
+  generation++; clearFeedback(); closeDialogs(); viewport?.destroy(); viewport = null; game = null;
+  townLabels?.destroy(); townLabels = null;
+  regionTitles?.destroy(); regionTitles = null;
+  cities?.destroy(); cities = null;
+  $('map-surface').replaceChildren();
+  $('game').hidden = true; $('home').hidden = false;
+  document.title = 'Terra Cognita';
+  if (focus) $('world-button').focus({ preventScroll: true });
+}
 function navigate() {
   const [path, query = ''] = location.hash.slice(1).split('?');
   const map = maps.find(map => path === `/${map.id}`);
-  if (map) {
+  if (map?.mode === 'cities') {
+    selectedMap = map;
+    const params = new URLSearchParams(query);
+    const time = params.get('time');
+    if (SCOPES.includes(params.get('scope'))) cityScope = params.get('scope');
+    // A link without a time limit asks for one before the round starts.
+    if (!Object.hasOwn(TIME_MODES, time ?? '')) { showHome(false); openCitiesDialog(); return; }
+    cityTime = time;
+    startGame();
+  } else if (map) {
     selectedMap = map;
     const preference = new URLSearchParams(query).get('microstates');
     if (preference !== null) includeMicrostates = preference !== '0';
     startGame();
-  } else {
-    generation++; clearFeedback(); closeDialogs(); viewport?.destroy(); viewport = null; game = null;
-    townLabels?.destroy(); townLabels = null;
-    regionTitles?.destroy(); regionTitles = null;
-    $('map-surface').replaceChildren();
-    $('game').hidden = true; $('home').hidden = false;
-    document.title = 'Maps';
-    if (path) $('world-button').focus({ preventScroll: true });
-  }
+  } else showHome(Boolean(path));
 }
 function chooseMicrostates(value) {
   includeMicrostates = value;
@@ -222,9 +295,10 @@ for (const map of maps) {
   const button = document.createElement('button');
   button.id = `${map.id}-button`;
   button.className = 'map-card';
-  button.innerHTML = `<span class="thumbnail"><img src="assets/maps/${map.id}.thumbnail.svg" alt="" loading="lazy"></span><span class="card-name">${map.name}</span><svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>`;
+  button.innerHTML = `<img class="thumbnail" src="assets/royal/thumbnails/${map.id}.svg" alt="" loading="lazy"><span class="card-name">${map.name}</span>`;
   button.addEventListener('click', () => {
     selectedMap = map;
+    if (map.mode === 'cities') { openCitiesDialog(); return; }
     if (map.microstates === false) { location.hash = `/${map.id}`; return; }
     $('setup-dialog').showModal();
     $(includeMicrostates ? 'with-microstates' : 'without-microstates').focus();
@@ -237,9 +311,37 @@ for (const map of maps) {
   const options = $(`${section}-options`);
   options.insertBefore(card, options.querySelector('.geolearn-card'));
 }
+for (const toggle of document.querySelectorAll('.section-toggle')) {
+  const options = $(toggle.getAttribute('aria-controls'));
+  const count = toggle.querySelector('.section-count');
+  count.textContent = ` (${options.querySelectorAll('.map-download-card').length})`;
+  toggle.addEventListener('click', () => {
+    const collapsed = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!collapsed));
+    options.hidden = collapsed;
+    count.hidden = !collapsed;
+  });
+}
 $('with-microstates').addEventListener('click', () => chooseMicrostates(true));
 $('without-microstates').addEventListener('click', () => chooseMicrostates(false));
-$('country-pill').addEventListener('click', reveal);
+$('country-pill').addEventListener('click', () => cities ? cities.focus() : reveal());
+// The Cities setup: where (World or US), then how long, which starts the round.
+function chooseScope(scope) {
+  cityScope = scope;
+  try { localStorage.setItem('maplearn.cityScope', scope); } catch { /* Storage is optional. */ }
+  for (const button of document.querySelectorAll('[data-scope]')) button.setAttribute('aria-checked', String(button.dataset.scope === scope));
+}
+function openCitiesDialog() {
+  chooseScope(cityScope);
+  $('time-dialog').showModal();
+}
+for (const button of document.querySelectorAll('[data-scope]')) button.addEventListener('click', () => chooseScope(button.dataset.scope));
+for (const button of document.querySelectorAll('[data-time]')) button.addEventListener('click', () => {
+  $('time-dialog').close();
+  location.hash = `/${selectedMap.id}?scope=${cityScope}&time=${button.dataset.time}`;
+});
+$('menu-restart').addEventListener('click', () => { $('menu-dialog').close(); startGame({ restart: true }); });
+$('menu-finish').addEventListener('click', () => { $('menu-dialog').close(); cities?.finish(); });
 $('menu-button').addEventListener('click', () => $('menu-dialog').showModal());
 $('menu-reveal').addEventListener('click', () => { $('menu-dialog').close(); reveal(); });
 $('menu-reveal-all').addEventListener('click', () => { $('menu-dialog').close(); revealAll(); });

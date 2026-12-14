@@ -144,7 +144,7 @@ test('Massachusetts menu, all 64 native circle targets, scoring, reveal, and ret
   await expect(page.locator('#progress')).toHaveText('1 / 64');
   await expect(page.locator('[data-town-label]')).toHaveCount(1);
   await expect(page.locator(`[data-town-label="${code}"] text`)).toHaveText(manifest.regions[code].name);
-  await expect(target.locator('.hit-area')).toHaveCSS('fill', 'rgb(167, 203, 160)');
+  await expect(target.locator('.hit-area')).toHaveCSS('fill', 'rgb(178, 144, 85)');
   const revealName = await page.locator('#country-name').textContent();
   await page.locator('#country-pill').click();
   await expect(page.locator('#progress')).toHaveText('2 / 64');
@@ -154,9 +154,9 @@ test('Massachusetts menu, all 64 native circle targets, scoring, reveal, and ret
   await page.locator('#menu-button').click();
   await expect(page.locator('#map-credit')).toHaveCount(0);
   await page.reload();
-  await expect(page.locator('#progress')).toHaveText('0 / 64');
-  await expect(page.locator('#menu-incorrect')).toHaveText('0');
-  await expect(page.locator('[data-town-label]')).toHaveCount(0);
+  await expect(page.locator('#progress')).toHaveText('2 / 64');
+  await expect(page.locator('#menu-incorrect')).toHaveText('1');
+  await expect(page.locator('[data-town-label]')).toHaveCount(2);
   expect(errors).toEqual([]);
 });
 

@@ -56,7 +56,16 @@ h1 { font-size: 34px; font-weight: 620; letter-spacing: -1px; margin: 0; }
 .map-title-callout circle { fill: #173f52; stroke: #fff; stroke-width: 1; }
 .map-title-name { position: absolute; width: max-content; max-width: min(270px, calc(100% - 16px)); padding: 8px 12px; border-radius: 12px; border: 1px solid #b9d9e6; background: #173544; color: #fff; font: 600 13px/1.35 system-ui, sans-serif; text-align: center; }
 .map-surface [data-country]:focus-visible .region-fill { stroke: #00517a; stroke-width: 3; filter: brightness(1.15); }
-@media (hover: hover) { .map-surface [data-country]:hover { filter: brightness(1.1); } }
+/* Mouse hover is drawn by hover-highlight.js on its own layer: restyling a
+   region inside a large map SVG re-rasterizes the map under it, which lagged.
+   This cancels the hover filters embedded in map SVGs; it names no outer
+   ancestor, so wrapped <use> copies match it too. Keyboard focus keeps its
+   in-map highlight. Rivers keep their own recoloring hover. */
+@media (hover: hover) { [data-country]:hover:not(:focus-visible) :is(.region-fill, .water-sky) { filter: none !important; } }
+/* color-dodge with gray g scales what is beneath by 1 / (1 - g): #2a2a2a is about 1.2. */
+.hover-highlight { position: absolute; inset: 0; pointer-events: none; color: #2a2a2a; mix-blend-mode: color-dodge; will-change: transform; }
+.hover-highlight > svg { display: block; width: 100%; height: 100%; }
+.river-map ~ .hover-highlight { display: none; }
 .game-topbar { position: absolute; top: max(20px, env(safe-area-inset-top)); left: max(20px, env(safe-area-inset-left)); right: max(20px, env(safe-area-inset-right)); display: grid; grid-template-columns: 52px minmax(0, 1fr) 52px; align-items: start; gap: 12px; pointer-events: none; }
 .game-topbar > button { pointer-events: auto; }
 .country-pill { grid-column: 2; grid-row: 1; justify-self: center; min-width: 0; display: flex; align-items: center; gap: 22px; min-height: 52px; max-width: 100%; padding: 12px 20px; border: 1px solid #434b52; background: #30383f; color: white; border-radius: 32px; box-shadow: 0 3px 12px #263b4014; font-size: 16px; font-weight: 550; text-align: left; }
@@ -163,3 +172,45 @@ h1 { font-size: 34px; font-weight: 620; letter-spacing: -1px; margin: 0; }
 /* SVG focus uses shape highlighting, never a rectangular browser outline. */
 .map-surface svg, .map-surface svg * { outline: none !important; -webkit-tap-highlight-color: transparent; }
 .map-surface { -webkit-user-select: none; -webkit-touch-callout: none; }
+
+/* Cities map: pin a spot, type the city, see the real location. Mark rules
+   name no ancestor outside .city-marks: wrapped <use> copies must match too. */
+.city-form { position: absolute; top: max(84px, calc(env(safe-area-inset-top) + 64px)); left: 50%; transform: translateX(-50%); width: min(440px, calc(100% - 24px)); padding: 10px; background: #1b2430; border: 1px solid #3e4b59; border-radius: 14px; box-shadow: 0 10px 40px #0004; z-index: 2; }
+.city-entry { display: flex; gap: 8px; align-items: center; }
+.city-entry input { flex: 1; min-width: 0; min-height: 46px; padding: 10px 12px; border: 1px solid #4a5968; border-radius: 9px; background: #101720; color: #f0f2f5; font: inherit; font-size: 16px; }
+.city-entry input:focus { outline: 2px solid #98cbe8; outline-offset: 1px; }
+.city-entry .button { padding: 10px 16px; }
+.city-entry .icon-button { width: 40px; height: 40px; background: transparent; border-color: transparent; }
+.city-error { margin: 0; color: #ffb4b4; font-size: 13px; }
+.city-error:not(:empty) { margin: 8px 2px 0; }
+.toast.hint { color: #e9f3f8; background: #30383f; border-color: #515b63; }
+.city-form:not([hidden]) ~ .toast { top: max(160px, calc(env(safe-area-inset-top) + 140px)); }
+.time-actions .button { padding: 10px 8px; }
+.city-marks path { fill: none; vector-effect: non-scaling-stroke; pointer-events: none; stroke-linecap: round; }
+.city-marks .city-dot .halo { stroke: #fff; stroke-width: 13px; }
+.city-marks .city-dot .core { stroke-width: 9px; }
+.city-marks .city-dot.guess .core { stroke: #d23f3f; }
+.city-marks .city-dot.actual .core { stroke: #24944a; }
+.city-marks .city-dot.pending .core { stroke: #d23f3f; stroke-width: 11px; }
+.city-marks .city-dot.pending .halo { stroke-width: 15px; }
+.city-marks .city-line { stroke: #1d2a30; stroke-width: 1.6px; stroke-dasharray: 5 4; }
+.city-marks .city-mark.miss .city-line { stroke: #b33a3a; }
+.city-marks .city-mark { transition: opacity 700ms ease; }
+.city-marks .city-mark.fading { opacity: 0; }
+@media (max-width: 600px) {
+  .city-form { top: max(12px, env(safe-area-inset-top)); }
+  .city-form:not([hidden]) ~ .map-note { display: none; }
+}
+.dialog-label { margin: 0 0 8px 2px; color: var(--muted); font-size: 12px; font-weight: 550; letter-spacing: .08em; text-transform: uppercase; }
+#time-dialog h2 { margin-bottom: 22px; }
+.segmented { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; margin-bottom: 22px; border: 1px solid #4a5968; border-radius: 11px; background: #101720; }
+.segmented button { min-height: 40px; border: 0; border-radius: 8px; background: transparent; color: #c6cfd8; font-size: 15px; font-weight: 550; }
+.segmented button[aria-checked="true"] { background: #2c3846; color: #fff; box-shadow: inset 0 0 0 1px #5d6f80; }
+.city-clock { font-variant-numeric: tabular-nums; }
+.city-clock.low { color: #ff7b7b; font-weight: 650; }
+/* Pushpin pointer: a real cursor image (set by cities-mode.js), so the system
+   draws it without lag at the user's own pointer speed. Panning shows grabbing. */
+.cities-pinning .map-surface > svg { cursor: var(--pin-cursor, crosshair); }
+.cities-pinning .map-surface.dragging > svg { cursor: grabbing; }
+.final-scores .final-score { border-bottom: 1px solid #35424e; margin-bottom: 4px; padding-bottom: 13px; font-size: 17px; }
+.final-scores .final-score dd { color: #a7cba0; font-size: 20px; }

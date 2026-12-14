@@ -14,13 +14,18 @@
     "maps:thumbnails": "node scripts/generate-thumbnails.mjs",
     "maps:us-nyc": "node scripts/generate-us-nyc.mjs",
     "maps:water": "node scripts/generate-water.mjs",
+    "maps:cities": "node scripts/generate-cities.mjs",
     "maps:rivers": "node scripts/generate-europe-rivers.mjs",
     "maps:france": "node scripts/generate-france.mjs",
     "maps:massachusetts": "node scripts/generate-massachusetts.mjs",
     "maps:india": "node scripts/generate-india.mjs",
-    "maps:china": "node scripts/generate-china.mjs"
+    "maps:china": "node scripts/generate-china.mjs",
+    "test:browser": "playwright test",
+    "test:royal": "node scripts/test-royal.mjs",
+    "assets:royal": "node scripts/generate-royal-thumbnails.mjs && node scripts/generate-royal-orb.mjs && node scripts/generate-royal-favicons.mjs"
   },
   "devDependencies": {
+    "@playwright/test": "1.65.2",
     "polygon-clipping": "0.15.7",
     "polylabel": "2.0.1",
     "topojson-client": "3.1.0",

@@ -13,7 +13,7 @@ for (const map of usNycMaps) {
     await expect(page.locator('#setup-dialog')).not.toBeVisible();
     await expect(page.locator('#progress')).toHaveText(`0 / ${total}`);
     await expect(page.locator('#menu-title')).toHaveText(map.name);
-    await expect(page).toHaveTitle(`${map.name} · Maps`);
+    await expect(page).toHaveTitle(`${map.name} · Terra Cognita`);
     expect(await page.locator('#map-surface > svg').getAttribute('data-wrap-width')).toBeNull();
     await page.keyboard.press('Tab');
     const failures = await page.evaluate(regions => {
@@ -61,8 +61,8 @@ for (const map of usNycMaps) {
     await page.locator('#menu-button').click();
     await expect(page.locator('#map-credit')).toHaveCount(0);
     await page.reload();
-    await expect(page.locator('#progress')).toHaveText(`0 / ${total}`);
-    await expect(page.locator('#menu-incorrect')).toHaveText('0');
+    await expect(page.locator('#progress')).toHaveText(`2 / ${total}`);
+    await expect(page.locator('#menu-incorrect')).toHaveText('1');
     expect(errors).toEqual([]);
   });
 }

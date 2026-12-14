@@ -179,17 +179,12 @@ test('reveal all preserves scores and completion can close for map exploration',
   await expect(page.locator('#menu-incorrect')).toHaveText('1');
   await page.getByRole('button', { name: 'Open menu' }).click();
   await expect(page.locator('#menu-reveal-all')).toBeDisabled();
+  // A finished round is not saved: reopening the map starts fresh.
   await page.reload();
-  await expect(page.locator('#progress')).toHaveText('4 / 4');
-  await expect(page.locator('#menu-correct')).toHaveText('1');
-  await expect(page.locator('#menu-incorrect')).toHaveText('1');
-  await expect(page.locator('#menu-reveals')).toHaveText('3');
-  await expect(page.locator('[data-country].solved')).toHaveCount(4);
-  await expect(page.locator('[data-country].revealed')).toHaveCount(3);
-  await expect(page.locator('#complete-dialog')).toBeVisible();
-  await page.keyboard.press('Escape');
+  await expect(page.locator('#progress')).toHaveText('0 / 4');
+  await expect(page.locator('#menu-reveals')).toHaveText('0');
+  await expect(page.locator('[data-country].solved')).toHaveCount(0);
   await expect(page.locator('#complete-dialog')).not.toBeVisible();
-  await expect(page.locator('#progress')).toHaveText('4 / 4');
 });
 
 test('load failure offers retry and home', { tag: '@smoke' }, async ({ page }) => {

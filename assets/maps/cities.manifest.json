@@ -1,0 +1,65 @@
+{
+  "id": "cities",
+  "title": "Cities",
+  "projection": "Miller cylindrical",
+  "viewBox": [
+    0,
+    0,
+    3600,
+    2639.516
+  ],
+  "wrapWidth": 3600,
+  "sources": [
+    {
+      "file": "assets/maps/world.svg",
+      "note": "Land, coastline and border geometry from the World map (Natural Earth, public domain)."
+    },
+    {
+      "file": "assets/maps/sources/ne_10m_rivers_lake_centerlines.v5.1.2.geojson.gz",
+      "sha256": "bb854a900ecbd3b408df46d5e16e3e0f974ba55993f9d8b5c26e855273c0905a",
+      "license": "Public domain",
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_rivers_lake_centerlines.geojson"
+    },
+    {
+      "file": "assets/maps/sources/ne_10m_lakes.v5.1.2.geojson.gz",
+      "sha256": "2d036f53dedec578001c5c30c2959ee7d4eebc1306900fa4367c49929ec8f2d9",
+      "license": "Public domain",
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_lakes.geojson"
+    },
+    {
+      "files": [
+        {
+          "file": "assets/maps/sources/geonames-cities15000.txt.gz",
+          "sha256": "945028a954955bd41ef5765ae97f8658c9a1192f9031f9119b8fa605ab898cd1",
+          "url": "https://download.geonames.org/export/dump/cities15000.zip",
+          "layer": "All cities with a population over 15,000 (or seats of first-order divisions)"
+        },
+        {
+          "file": "assets/maps/sources/geonames-admin1CodesASCII.txt.gz",
+          "sha256": "2e4867f5397acb056ea26377601b57af37cb4c81399770225018e9e439e91ad3",
+          "url": "https://download.geonames.org/export/dump/admin1CodesASCII.txt",
+          "layer": "First-order administrative division names"
+        }
+      ],
+      "documentation": "https://download.geonames.org/export/dump/readme.txt",
+      "attribution": "GeoNames (geonames.org)",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "retrieved": "2026-12-11",
+      "note": "The sha256 values are of the uncompressed text files."
+    }
+  ],
+  "selection": {
+    "rivers": "Natural Earth scale rank ≤ 5",
+    "lakes": "Natural Earth scale rank ≤ 4",
+    "cities": "200 sovereign capitals plus the 14800 most populous other places outside the US and Puerto Rico in GeoNames cities15000 (smallest: Longfeng, 33,981), excluding feature codes PPLX, PPLW, PPLQ, PPLH, PPLCH"
+  },
+  "stats": {
+    "cities": 15000,
+    "alternates": 54703,
+    "riverFeatures": 264,
+    "lakeFeatures": 183,
+    "svgBytes": 20101208
+  },
+  "regions": {}
+}
