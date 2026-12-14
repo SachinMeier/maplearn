@@ -36,23 +36,55 @@ const regional = {
     ['Rio Negro', ['Negro']], ['Madeira', ['Madeira']], ['Tapajós', ['Tapajós']], ['Xingu', ['Xingu']],
   ],
   asia: [
-    ['Yangtze', ['Yangtze', 'Chang Jiang', 'Jinsha']], ['Yellow', ['Huang']], ['Pearl (Xi)', ['Xi', 'Xun', 'Hongshui', 'Nanpan']],
-    ['Ganges', ['Ganges']], ['Indus', ['Indus']], ['Mekong', ['Mekong']],
+    // Use river IDs to retain differently named upstream reaches and reservoir
+    // centerlines, and to exclude namesakes (notably the two Russian Okas).
+    ['Yangtze', [1, 18, 15, 13, 11]], ['Yellow', [66, 95]], ['Pearl (Xi)', [96, 149, 147, 128]],
+    ['Ganges', [55]], ['Indus', [56, 63]], ['Mekong', [46, 40, 35]],
+    // Russia is shown in full on this map, including its European river basins.
+    ['Volga', [68]], ['Kama', [699]], ['Oka', [464]], ['Don', [277]],
+    ['Northern Dvina', [136]], ['Sukhona', [106]], ['Vychegda', [191]],
+    ['Pechora', [122]], ['Neva', [168]], ['Ural', [111]],
+    ['Ob', [24, 114, 633]], ['Irtysh', [44, 29, 30]], ['Tobol', [180]], ['Ishim', [613]],
+    ['Yenisei', [113, 145, 144, 133, 107]], ['Angara', [32, 28]],
+    ['Lower Tunguska', [181]], ['Stony Tunguska', [625]],
+    // Include the Lena's delta branches, rather than ending inland at the split.
+    ['Lena', [12, 21, 22, 202, 203]], ['Aldan', [102]], ['Vilyuy', [269]],
+    ['Olenyok', [317]], ['Khatanga', [368]], ['Kheta', [343]], ['Kotuy', [493]],
+    ['Yana', [632]], ['Indigirka', [188]], ['Kolyma', [124]],
+    ['Anadyr', [316]], ['Kamchatka', [319]],
+    ['Amur', [72, 93]], ['Shilka', [575]], ['Argun', [84, 74]], ['Ussuri', [553, 611]],
+    ['Selenga', [27, 26]], ['Songhua', [366, 646, 967]],
+    // Central and western Asia.
+    ['Amu Darya', [199, 195, 186]], ['Syr Darya', [170, 171]],
+    ['Tarim', [349]], ['Helmand', [305]],
+    ['Euphrates', [62, 69, 65]], ['Tigris', [135, 120]], ['Shatt al-Arab', [94]],
+    // South and Southeast Asia, including the Tibetan headwaters.
+    ['Brahmaputra', [51, 47, 42, 31]], ['Yamuna', [307]],
+    ['Godavari', [179]], ['Krishna', [279]], ['Narmada', [308]], ['Mahanadi', [271]],
+    ['Salween', [153, 146, 134]], ['Irrawaddy', [138, 125]],
+    // ID 0 is shared with unrelated rivers; select this delta by name instead.
+    ['Irrawaddy Delta', ['Irrawaddy Delta']],
+    ['Chao Phraya', [636]], ['Red River (Asia)', [306]],
+    ['Kapuas', [311]], ['Barito', [216]], ['Mahakam', [544]],
+    ['Ishikari', [214]], ['Tone', [740]], ['Han (Korea)', [626, 555]], ['Nakdong', [769]],
   ],
 };
 export async function regionalReferenceWater(id, project, crop, cropLines, path) {
   if (!regional[id]) return { svg: '', rivers: [], lakes: [], sources: [] };
   const riverData = await readReferenceSource('assets/maps/sources/ne_10m_rivers_lake_centerlines.v5.1.2.geojson.gz', 'bb854a900ecbd3b408df46d5e16e3e0f974ba55993f9d8b5c26e855273c0905a');
   const sources = [riverData.source], rivers = [], lakes = [], output = [referenceStyle];
-  for (const [name, aliases, riverId] of regional[id]) {
+  for (const [name, namesOrIds, riverId] of regional[id]) {
     // Natural Earth labels the Snake's river segments 'Columbia'; rivernum 103
     // links those segments to its correctly named lake centerlines.
     const features = riverData.features.filter(f => riverId !== undefined
-      ? f.properties.rivernum === riverId : aliases.includes(f.properties.name)).filter(f => {
+      ? f.properties.rivernum === riverId : namesOrIds.includes(f.properties.rivernum) || namesOrIds.includes(f.properties.name)).filter(f => {
       const [lon, lat] = riverLines(f)[0][0];
       // Disambiguate the Red River of the South and Amazon's Rio Negro.
       return name === 'Red River' ? lat < 37 : name === 'Rio Negro' ? lat > -5 : true;
     });
+    for (const sourceId of namesOrIds.filter(Number.isInteger)) {
+      assert(features.some(f => f.properties.rivernum === sourceId), `${id}/${name}: missing source reach ${sourceId}`);
+    }
     const d = cropLines(features.flatMap(riverLines).map(line => line.map(project)));
     assert(d, `Missing reference river: ${id}/${name}`);
     rivers.push(name);
