@@ -7,6 +7,7 @@ import { topology } from 'topojson-server';
 import polylabel from 'polylabel';
 import polygonClipping from 'polygon-clipping';
 import { landLineClipper } from './reference-water.mjs';
+import { usStateRivers } from './us-state-rivers.mjs';
 import { simplifyLine, transitLineStyle } from './transit.mjs';
 
 const root = new URL('../', import.meta.url);
@@ -109,7 +110,7 @@ function renderSubway({ lines }, coastline) {
   };
 }
 
-async function emit({ id, title, features, source, viewBox, projection, note, subway }) {
+async function emit({ id, title, features, source, viewBox, projection, note, subway, riverProjectors }) {
   // Fills and the single border mesh derive from the SAME projected topology.
   // Coordinates are rounded before topology construction, never separately per edge.
   const topo = topology({ regions: { type: 'FeatureCollection', features } });
@@ -159,15 +160,21 @@ async function emit({ id, title, features, source, viewBox, projection, note, su
   // clipped to it so river tunnels and bridges end at the shore.
   const overlay = subway && renderSubway(subway, owners.flatMap((o, i) => o.size === 1 ? [topo.arcs[i]] : []));
   if (overlay) parts.push(overlay.svg);
+  const riverOverlay = riverProjectors && await usStateRivers(riverProjectors, {
+    contiguous: owners.flatMap((o, i) => o.size === 1 && !o.has('AK') && !o.has('HI') ? [topo.arcs[i]] : []),
+    alaska: owners.flatMap((o, i) => o.size === 1 && o.has('AK') ? [topo.arcs[i]] : []),
+  });
+  if (riverOverlay) parts.push(riverOverlay.svg);
   parts.push('</svg>\n');
   const svg = parts.join('\n');
   const manifest = { id, title, source, projection, viewBox, wrapping: false, coordinateDecimals: 3, simplification: false, note,
     stats: { playable: roster.length, context: entries.length - roster.length, arcs: topo.arcs.length,
       sharedArcs: owners.filter(s => s.size === 2).length, vertices: topo.arcs.reduce((s, a) => s + a.length, 0), svgBytes: Buffer.byteLength(svg) },
     ...(overlay ? { subway: overlay.manifest } : {}),
+    ...(riverOverlay ? { referenceWater: riverOverlay.manifest } : {}),
     regions: Object.fromEntries(entries.map(e => [e.code, { name: e.name, playable: e.playable, park: Boolean(e.park), anchor: e.anchor, focusBox: e.focusBox, polygons: e.polygons.length }])) };
   const thumb = [`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox.join(' ')}"><title>${escape(title)}</title><desc>${escape(source.attribution + '. ' + source.license + '. ' + (source.modifications ?? '') + ' Preview geometry simplified.')}</desc>`,
-    ...entries.map(e => `<path fill="${e.playable ? '#e1d2b1' : e.park ? '#a7cba0' : '#c8c4b6'}" fill-rule="evenodd" stroke="#364747" stroke-width=".35" vector-effect="non-scaling-stroke" d="${fillPath(e, true)}"/>`), ...(overlay ? [overlay.thumbnail] : []), '</svg>\n'].join('\n');
+    ...entries.map(e => `<path fill="${e.playable ? '#e1d2b1' : e.park ? '#a7cba0' : '#c8c4b6'}" fill-rule="evenodd" stroke="#364747" stroke-width=".35" vector-effect="non-scaling-stroke" d="${fillPath(e, true)}"/>`), ...(overlay ? [overlay.thumbnail] : []), ...(riverOverlay ? [riverOverlay.svg] : []), '</svg>\n'].join('\n');
   await writeFile(new URL(`assets/maps/${id}.svg`, root), svg);
   await writeFile(new URL(`assets/maps/${id}.manifest.json`, root), JSON.stringify(manifest, null, 2) + '\n');
   await writeFile(new URL(`assets/maps/${id}.thumbnail.svg`, root), thumb);
@@ -181,14 +188,18 @@ for (const f of states) f.properties = { code: f.properties.STUSAB, name: f.prop
 const contiguous = states.filter(f => !['AK', 'HI'].includes(f.properties.code));
 const alaska = states.filter(f => f.properties.code === 'AK');
 const hawaii = states.filter(f => f.properties.code === 'HI');
+const riverProjectors = {
+  contiguous: fit(contiguous, albers(-96, [29.5, 45.5]), [20, 20, 1160, 650]),
+  alaska: fit(alaska, albers(-154, [55, 65]), [20, 520, 300, 195]),
+};
 const stateFeatures = [
-  ...projectFeatures(contiguous, fit(contiguous, albers(-96, [29.5, 45.5]), [20, 20, 1160, 650])),
-  ...projectFeatures(alaska, fit(alaska, albers(-154, [55, 65]), [20, 520, 300, 195])),
+  ...projectFeatures(contiguous, riverProjectors.contiguous),
+  ...projectFeatures(alaska, riverProjectors.alaska),
   ...projectFeatures(hawaii, fit(hawaii, albers(-157, [8, 18]), [250, 535, 245, 165])),
 ];
 await emit({ id: 'us-states', title: 'U.S. States', features: stateFeatures, source: sources.states, viewBox: [0, 0, 1200, 760],
-  projection: 'Albers equal-area',
-  note: 'All 50 states; Washington, D.C. and territories are excluded. All source islands are retained. Borders are drawn once.' });
+  projection: 'Albers equal-area', riverProjectors,
+  note: 'Major rivers are non-interactive geographic references from Natural Earth 1:10m and U.S. Census TIGERweb hydrography (public domain). All 50 states; Washington, D.C. and territories are excluded. All source islands are retained. Borders are drawn once.' });
 
 
 const nyc = await readSource(sources.nyc);

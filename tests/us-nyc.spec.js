@@ -77,3 +77,31 @@ test('state and neighborhood switches preserve separate rosters and ignore the w
   await expect(page.locator('[data-country="CA"]')).toHaveCount(0);
   await expect(page.locator('[data-country="noho-manhattan"]')).toHaveCount(1);
 });
+
+test('US river overlay stays visible through zoom and passes pointer input to states', async ({ page }) => {
+  await page.goto('/#/us-states');
+  await expect(page.locator('#progress')).toHaveText('0 / 50');
+  const rivers = page.locator('#map-surface [data-river]');
+  await expect(rivers).toHaveCount(29);
+  const inspect = () => page.evaluate(() => {
+    const svg = document.querySelector('#map-surface > svg');
+    const path = svg.querySelector('[data-river="Mississippi"]');
+    const point = path.getPointAtLength(path.getTotalLength() * .6);
+    const screen = point.matrixTransform(svg.getScreenCTM());
+    return { stroke: getComputedStyle(path).strokeWidth, events: getComputedStyle(path).pointerEvents,
+      hit: document.elementFromPoint(screen.x, screen.y)?.closest('[data-country]')?.dataset.country,
+      x: screen.x, y: screen.y };
+  });
+  const before = await inspect();
+  expect(before.events).toBe('none');
+  expect(before.hit).toBeTruthy();
+  const svg = page.locator('#map-surface > svg');
+  const box = await svg.getAttribute('viewBox');
+  await page.mouse.move(before.x, before.y);
+  await page.mouse.wheel(0, -150);
+  await expect(svg).not.toHaveAttribute('viewBox', box);
+  const after = await inspect();
+  expect(after.stroke).toBe(before.stroke);
+  expect(after.hit).toBeTruthy();
+  await expect(page.locator('[data-country]')).toHaveCount(50);
+});

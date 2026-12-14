@@ -18,14 +18,576 @@
   "wrapping": false,
   "coordinateDecimals": 3,
   "simplification": false,
-  "note": "All 50 states; Washington, D.C. and territories are excluded. All source islands are retained. Borders are drawn once.",
+  "note": "Major rivers are non-interactive geographic references from Natural Earth 1:10m and U.S. Census TIGERweb hydrography (public domain). All 50 states; Washington, D.C. and territories are excluded. All source islands are retained. Borders are drawn once.",
   "stats": {
     "playable": 50,
     "context": 0,
     "arcs": 2150,
     "sharedArcs": 750,
     "vertices": 235413,
-    "svgBytes": 8125711
+    "svgBytes": 9184123
+  },
+  "referenceWater": {
+    "sources": [
+      {
+        "file": "assets/maps/sources/ne_10m_rivers_lake_centerlines.v5.1.2.geojson.gz",
+        "sha256": "bb854a900ecbd3b408df46d5e16e3e0f974ba55993f9d8b5c26e855273c0905a",
+        "license": "Public domain",
+        "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_rivers_lake_centerlines.geojson"
+      },
+      {
+        "file": "assets/maps/sources/ne_10m_atchafalaya.v5.1.2.geojson.gz",
+        "sha256": "96e040b31f4c1c573a192e7d69a236122cbc575d64cee93429f69a5944d71fee",
+        "license": "Public domain",
+        "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_rivers_north_america.geojson",
+        "selection": "Features named Atchafalaya River, retaining lake centerlines."
+      },
+      {
+        "file": "assets/maps/sources/tiger-us-river-outlets.geojson.gz",
+        "sha256": "685fa054408c925218b18de19292ec46eb3069411428dd27ea6b23a60adeafd3",
+        "attribution": "U.S. Census Bureau, TIGERweb areal hydrography",
+        "license": "Public domain",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Hydro/MapServer/1",
+        "retrieved": "2026-12-13",
+        "selection": {
+          "riverBoundingBoxes": {
+            "Atchafalaya Bay": [
+              -92,
+              29,
+              -90.9,
+              29.8
+            ],
+            "Atchafalaya Riv": [
+              -92,
+              29.3,
+              -90.9,
+              29.8
+            ],
+            "Lower Atchafalaya Riv": [
+              -92,
+              29.3,
+              -90.9,
+              29.8
+            ],
+            "Columbia Riv": [
+              -125,
+              45.5,
+              -122,
+              47
+            ],
+            "Hudson Riv": [
+              -75,
+              40.4,
+              -73,
+              41.5
+            ],
+            "Potomac Riv": [
+              -78,
+              37.8,
+              -76,
+              39
+            ],
+            "Delaware Riv": [
+              -76,
+              39,
+              -74,
+              40.1
+            ],
+            "Sacramento Riv": [
+              -123,
+              37.8,
+              -121.4,
+              38.7
+            ],
+            "San Joaquin Riv": [
+              -122,
+              37.6,
+              -121,
+              38.2
+            ],
+            "Susquehanna Riv": [
+              -77,
+              39.3,
+              -75.8,
+              39.7
+            ],
+            "Kuskokwim Riv": [
+              -163,
+              59,
+              -160,
+              61
+            ]
+          },
+          "bays": [
+            "Carquinez Strait",
+            "Atchafalaya Bay",
+            "Chesapeake Bay",
+            "Delaware Bay",
+            "San Francisco Bay",
+            "San Pablo Bay",
+            "San Pablo Strait",
+            "Suisun Bay",
+            "Suisun Cutoff",
+            "Upper New York Bay",
+            "Lower New York Bay",
+            "New York Bay",
+            "Raritan Bay",
+            "Columbia Riv",
+            "Kuskokwim Bay"
+          ]
+        },
+        "note": "TIGERweb water polygons for wide tidal river outlets, bays, straits, and delta connecting water. Initial subset uses H3010 rivers over 0.5 km² and H2051/H2053 coastal water. Supplemental queries retain small river reaches and all non-ocean water classes in the Atchafalaya and Sacramento–San Joaquin deltas: some connecting channels are classified as lake/reservoir water. Server generalization 0.0002 degrees; coordinates rounded to 5 decimals. Features deduplicated by geometry. Archived data and checksums make map generation fully offline.",
+        "supplementalQueries": [
+          "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Hydro/MapServer/1/query?where=NAME+IN+%28%27Atchafalaya+Riv%27%2C%27Lower+Atchafalaya+Riv%27%2C%27Atchafalaya+Bay%27%29&geometry=-92%2C29%2C-90.9%2C29.9&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=MTFCC%2CNAME%2CAREAWATER&outSR=4326&returnGeometry=true&maxAllowableOffset=0.0002&geometryPrecision=5&f=geojson",
+          "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Hydro/MapServer/1/query?where=NAME+IN+%28%27San+Joaquin+Riv%27%29&geometry=-122%2C37.8%2C-121.3%2C38.2&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=MTFCC%2CNAME%2CAREAWATER&outSR=4326&returnGeometry=true&maxAllowableOffset=0.0002&geometryPrecision=5&f=geojson",
+          "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Hydro/MapServer/1/query?where=MTFCC+IN+%28%27H3010%27%2C%27H2051%27%29&geometry=-91.35%2C29.35%2C-91.1%2C29.7&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=MTFCC%2CNAME%2CAREAWATER&outSR=4326&returnGeometry=true&maxAllowableOffset=0.0002&geometryPrecision=5&f=geojson",
+          "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Hydro/MapServer/1/query?where=MTFCC+IN+%28%27H3010%27%2C%27H2051%27%29&geometry=-121.85%2C37.9%2C-121.4%2C38.2&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=MTFCC%2CNAME%2CAREAWATER&outSR=4326&returnGeometry=true&maxAllowableOffset=0.0002&geometryPrecision=5&f=geojson",
+          "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Hydro/MapServer/1/query?where=MTFCC+NOT+IN+%28%27H3010%27%2C%27H2051%27%2C%27H2053%27%29&geometry=-91.35%2C29.35%2C-91.1%2C29.7&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=MTFCC%2CNAME%2CAREAWATER&outSR=4326&returnGeometry=true&maxAllowableOffset=0.0002&geometryPrecision=5&f=geojson",
+          "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Hydro/MapServer/1/query?where=MTFCC+NOT+IN+%28%27H3010%27%2C%27H2051%27%2C%27H2053%27%29&geometry=-121.85%2C37.9%2C-121.4%2C38.2&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=MTFCC%2CNAME%2CAREAWATER&outSR=4326&returnGeometry=true&maxAllowableOffset=0.0002&geometryPrecision=5&f=geojson"
+        ],
+        "supplementRetrieved": "2026-12-14"
+      }
+    ],
+    "note": "Continuous main stems include reservoir centerlines; Census polygons retain wide tidal outlets. Columbia and Yukon begin at the Canadian border. Colorado ends at its downstream crossing into Mexico. Rivers are geographic context, not quiz targets.",
+    "rivers": [
+      {
+        "name": "Mississippi",
+        "ids": [
+          156,
+          3
+        ],
+        "outlet": "coast",
+        "inset": "contiguous",
+        "maxSourceJoinDegrees": 0.010659261559787817,
+        "vertices": 1185,
+        "outletGap": 0.079,
+        "outletPoint": [
+          754.261,
+          579.239
+        ]
+      },
+      {
+        "name": "Missouri",
+        "ids": [
+          8
+        ],
+        "outlet": "Mississippi",
+        "inset": "contiguous",
+        "maxSourceJoinDegrees": 0.008073080267150241,
+        "vertices": 1329,
+        "outletGap": 0.019,
+        "outletPoint": [
+          723.459,
+          333.519
+        ]
+      },
+      {
+        "name": "Ohio",
+        "ids": [
+          92
+        ],
+        "outlet": "Mississippi",
+        "inset": "contiguous",
+        "maxSourceJoinDegrees": 0.00008200000000613272,
+        "vertices": 563,
+        "outletGap": 0,
+        "outletPoint": [
+          746.093,
+          378.269
+        ]
+      },
+      {
+        "name": "Arkansas",
+        "ids": [
+          131
+        ],
+        "outlet": "Mississippi",
+        "inset": "contiguous",
+        "maxSourceJoinDegrees": 0,
+        "vertices": 615,
+        "outletGap": 0.063,
+        "outletPoint": [
+          712.149,
+          460.486
+        ]
+      },
+      {
+        "name": "Tennessee",
+        "ids": [
+          169
+        ],
+        "outlet": "Ohio",
+        "inset": "contiguous",
+        "maxSourceJoinDegrees": 0,
+        "vertices": 381,
+        "outletGap": 0.003,
+        "outletPoint": [
+          756.424,
+          374.711
+        ]
+      },
+      {
+        "name": "Cumberland",
+        "ids": [
+          705
+        ],
+        "outlet": "Ohio",
+        "inset": "contiguous",
+        "maxSourceJoinDegrees": 0,
+        "vertices": 404,
+        "outletGap": 0,
+        "outletPoint": [
+          759.318,
+          373.314
+        ]
+      },
+      {
+        "name": "Yellowstone",
+        "ids": [
+          396
+        ],
+        "outlet": "Missouri",
+        "inset": "contiguous",
+        "maxSourceJoinDegrees": 0.0025865863604345573,
+        "vertices": 296,
+        "outletGap": 0.036,
+        "outletPoint": [
+          477.853,
+          102.418
+        ]
+      },
+      {
+        "name": "Platte",
+        "ids": [
+          603
+        ],
+        "outlet": "Missouri",
+        "inset": "contiguous",
+        "maxSourceJoinDegrees": 0,
+        "vertices": 76,
+        "outletGap": 0,
+        "outletPoint": [
+          613.393,
+          281.011
+        ]
+      },
+      {
+        "name": "North Platte",
+        "ids": [
+          398
+        ],
+        "outlet": "Platte",
+        "inset": "contiguous",
+        "maxSourceJoinDegrees": 0.004660355029389529,
+        "vertices": 339,
+        "outletGap": 0,
+        "outletPoint": [
+          530.824,
+          280.309
+        ]
+      },
+      {
+        "name": "South Platte",
+        "ids": [
+          708
+        ],
+        "outlet": "Platte",
+        "inset": "contiguous",
+        "maxSourceJoinDegrees": 0,
+        "vertices": 179,
+        "outletGap": 0.038,
+        "outletPoint": [
+          531.092,
+          280.546
+        ]
+      },
+      {
+        "name": "Kansas",
+        "ids": [
+          937
+        ],
+        "outlet": "Missouri",
+        "inset": "contiguous",
+        "maxSourceJoinDegrees": 0,
+        "vertices": 65,
+        "outletGap": 0,
+        "outletPoint": [
+          637.708,
+          329.289
+        ]
+      },
+      {
+        "name": "Atchafalaya",
+        "ids": [],
+        "outlet": "Atchafalaya Bay",
+        "inset": "contiguous",
+        "maxSourceJoinDegrees": 0,
+        "vertices": 1783,
+        "outletGap": 0.047,
+        "outletPoint": [
+          713.53,
+          564.791
+        ]
+      },
+      {
+        "name": "Red",
+        "ids": [
+          414,
+          440
+        ],
+        "outlet": "Atchafalaya",
+        "inset": "contiguous",
+        "maxSourceJoinDegrees": 0.0025681779533308214,
+        "vertices": 723,
+        "outletGap": 0,
+        "outletPoint": [
+          701.253,
+          530.045
+        ]
+      },
+      {
+        "name": "Colorado",
+        "ids": [
+          163
+        ],
+        "outlet": "Mexico continuation",
+        "inset": "contiguous",
+        "maxSourceJoinDegrees": 0.004760706250117615,
+        "vertices": 708,
+        "outletGap": 0.374,
+        "outletPoint": [
+          221.272,
+          456.846
+        ]
+      },
+      {
+        "name": "Green",
+        "ids": [
+          413
+        ],
+        "outlet": "Colorado",
+        "inset": "contiguous",
+        "maxSourceJoinDegrees": 0.0019064692496765915,
+        "vertices": 348,
+        "outletGap": 0.023,
+        "outletPoint": [
+          343.578,
+          333.352
+        ]
+      },
+      {
+        "name": "Columbia",
+        "ids": [
+          64,
+          103
+        ],
+        "outlet": "Pacific tidal water",
+        "inset": "contiguous",
+        "maxSourceJoinDegrees": 0.023809491069726168,
+        "vertices": 363,
+        "outletGap": 0.003,
+        "outletPoint": [
+          148.08,
+          86.598
+        ]
+      },
+      {
+        "name": "Snake",
+        "ids": [
+          103
+        ],
+        "outlet": "Columbia",
+        "inset": "contiguous",
+        "maxSourceJoinDegrees": 0.023809491069726168,
+        "vertices": 561,
+        "outletGap": 0.053,
+        "outletPoint": [
+          217.856,
+          104.293
+        ]
+      },
+      {
+        "name": "Rio Grande",
+        "ids": [
+          110
+        ],
+        "outlet": "coast",
+        "inset": "contiguous",
+        "maxSourceJoinDegrees": 0.001839095973566862,
+        "vertices": 1030,
+        "outletGap": 0.195,
+        "outletPoint": [
+          585.084,
+          657.536
+        ]
+      },
+      {
+        "name": "Brazos",
+        "ids": [
+          345
+        ],
+        "outlet": "coast",
+        "inset": "contiguous",
+        "maxSourceJoinDegrees": 0,
+        "vertices": 420,
+        "outletGap": 0.094,
+        "outletPoint": [
+          624.475,
+          585.637
+        ]
+      },
+      {
+        "name": "Sacramento",
+        "ids": [
+          167
+        ],
+        "outlet": "San Francisco Bay",
+        "inset": "contiguous",
+        "maxSourceJoinDegrees": 0.00020280039448219184,
+        "vertices": 258,
+        "outletGap": 0.033,
+        "outletPoint": [
+          119.725,
+          287.049
+        ]
+      },
+      {
+        "name": "San Joaquin",
+        "ids": [
+          249
+        ],
+        "outlet": "San Francisco Bay",
+        "inset": "contiguous",
+        "maxSourceJoinDegrees": 0.00021949259668742314,
+        "vertices": 181,
+        "outletGap": 0.016,
+        "outletPoint": [
+          123.303,
+          291.786
+        ]
+      },
+      {
+        "name": "Hudson",
+        "ids": [
+          326
+        ],
+        "outlet": "New York Harbor",
+        "inset": "contiguous",
+        "maxSourceJoinDegrees": 0,
+        "vertices": 135,
+        "outletGap": 0.355,
+        "outletPoint": [
+          1015.669,
+          227.686
+        ]
+      },
+      {
+        "name": "Delaware",
+        "ids": [
+          791
+        ],
+        "outlet": "Delaware Bay",
+        "inset": "contiguous",
+        "maxSourceJoinDegrees": 0,
+        "vertices": 202,
+        "outletGap": 0.021,
+        "outletPoint": [
+          1003.491,
+          263.431
+        ]
+      },
+      {
+        "name": "Susquehanna",
+        "ids": [
+          439
+        ],
+        "outlet": "Chesapeake Bay",
+        "inset": "contiguous",
+        "maxSourceJoinDegrees": 0,
+        "vertices": 295,
+        "outletGap": 0.077,
+        "outletPoint": [
+          986.405,
+          278.935
+        ]
+      },
+      {
+        "name": "Potomac",
+        "ids": [
+          370
+        ],
+        "outlet": "Chesapeake Bay",
+        "inset": "contiguous",
+        "maxSourceJoinDegrees": 0,
+        "vertices": 93,
+        "outletGap": 0.038,
+        "outletPoint": [
+          971.31,
+          298.861
+        ]
+      },
+      {
+        "name": "Connecticut",
+        "ids": [
+          524
+        ],
+        "outlet": "coast",
+        "inset": "contiguous",
+        "maxSourceJoinDegrees": 0,
+        "vertices": 199,
+        "outletGap": 1.463,
+        "outletPoint": [
+          1044.544,
+          220.241
+        ]
+      },
+      {
+        "name": "Savannah",
+        "ids": [
+          254
+        ],
+        "outlet": "coast",
+        "inset": "contiguous",
+        "maxSourceJoinDegrees": 0.00025835827836259175,
+        "vertices": 157,
+        "outletGap": 0.038,
+        "outletPoint": [
+          926.492,
+          482.003
+        ]
+      },
+      {
+        "name": "Yukon",
+        "ids": [
+          53
+        ],
+        "outlet": "coast",
+        "inset": "alaska",
+        "maxSourceJoinDegrees": 0.03527651244100258,
+        "vertices": 809,
+        "outletGap": 1.483,
+        "outletPoint": [
+          152.777,
+          611.379
+        ]
+      },
+      {
+        "name": "Kuskokwim",
+        "ids": [
+          234
+        ],
+        "outlet": "Kuskokwim Bay",
+        "inset": "alaska",
+        "maxSourceJoinDegrees": 0,
+        "vertices": 361,
+        "outletGap": 0.106,
+        "outletPoint": [
+          162.539,
+          632.094
+        ]
+      }
+    ],
+    "tidalWaterFeatures": 552
   },
   "regions": {
     "AK": {

@@ -54,3 +54,15 @@ npx playwright test tests/us-nyc.spec.js --workers=2
 ```
 
 The generator checks the archived sources' checksums and needs no network. It changes only these four maps and their derived assets. Use the normal `npm run dev` server for local previews.
+
+## U.S. river references
+
+The states map includes 29 major river main stems as non-interactive geographic context, in the existing Albers projection and Alaska inset. State geometry and the 50-answer roster are unchanged. The menu thumbnails include the same river network.
+
+`scripts/us-state-rivers.mjs` assembles main stems from the pinned [Natural Earth 1:10m rivers and lake centerlines](https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-rivers-lake-centerlines/) archive, plus an archived Atchafalaya subset of its North America supplement. Both are public domain. Reservoir centerlines are retained. A graph connects source endpoint mismatches of at most 0.04 degrees and selects a continuous route between explicit upstream/downstream anchors. Larger gaps fail generation. The Columbia includes its short confluence reach stored under Snake river ID 103 in Natural Earth; the full Snake remains a separate tributary.
+
+Wide tidal river sections and bays come from public-domain [Census TIGERweb areal hydrography](https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Hydro/MapServer/1), archived in `sources/tiger-us-river-outlets.geojson.gz`. Its adjacent `.source.json` records selection bounds, exact supplemental queries, retrieval dates, and checksum. This includes small connecting channels and lake-classified delta water, avoiding gaps between the Atchafalaya/San Joaquin and their coastal bays. Polygon holes are retained, and internal source seams have no stroke.
+
+Each main stem is one open SVG subpath. Tributaries meet a vertex inserted into the receiving river; coastal outlets meet the state coastline or a connected tidal-water polygon. Source-to-map outlet adjustments are limited to two SVG units. No river is clipped against individual state polygons. The Columbia and Yukon start at their Canadian-border crossings. The Colorado ends at its downstream U.S.–Mexico crossing, with a continuation arrow: its Mexican course is outside this states map. The layer depicts geographic courses, not current discharge or guaranteed perennial flow.
+
+Regenerate offline with `npm run maps:us-nyc` and `node scripts/generate-royal-thumbnails.mjs`. `tests/us-state-rivers.test.js` checks source checksums, single-path continuity, exact tributary junctions, drainage without cycles, and a connected tidal polygon reaching the visible coastline for every estuarine outlet. `tests/us-nyc.spec.js` checks that rivers remain visible on zoom without intercepting state clicks on desktop and mobile.

@@ -1,0 +1,105 @@
+{
+  "file": "assets/maps/sources/tiger-us-river-outlets.geojson.gz",
+  "sha256": "685fa054408c925218b18de19292ec46eb3069411428dd27ea6b23a60adeafd3",
+  "attribution": "U.S. Census Bureau, TIGERweb areal hydrography",
+  "license": "Public domain",
+  "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Hydro/MapServer/1",
+  "retrieved": "2026-12-13",
+  "selection": {
+    "riverBoundingBoxes": {
+      "Atchafalaya Bay": [
+        -92,
+        29,
+        -90.9,
+        29.8
+      ],
+      "Atchafalaya Riv": [
+        -92,
+        29.3,
+        -90.9,
+        29.8
+      ],
+      "Lower Atchafalaya Riv": [
+        -92,
+        29.3,
+        -90.9,
+        29.8
+      ],
+      "Columbia Riv": [
+        -125,
+        45.5,
+        -122,
+        47
+      ],
+      "Hudson Riv": [
+        -75,
+        40.4,
+        -73,
+        41.5
+      ],
+      "Potomac Riv": [
+        -78,
+        37.8,
+        -76,
+        39
+      ],
+      "Delaware Riv": [
+        -76,
+        39,
+        -74,
+        40.1
+      ],
+      "Sacramento Riv": [
+        -123,
+        37.8,
+        -121.4,
+        38.7
+      ],
+      "San Joaquin Riv": [
+        -122,
+        37.6,
+        -121,
+        38.2
+      ],
+      "Susquehanna Riv": [
+        -77,
+        39.3,
+        -75.8,
+        39.7
+      ],
+      "Kuskokwim Riv": [
+        -163,
+        59,
+        -160,
+        61
+      ]
+    },
+    "bays": [
+      "Carquinez Strait",
+      "Atchafalaya Bay",
+      "Chesapeake Bay",
+      "Delaware Bay",
+      "San Francisco Bay",
+      "San Pablo Bay",
+      "San Pablo Strait",
+      "Suisun Bay",
+      "Suisun Cutoff",
+      "Upper New York Bay",
+      "Lower New York Bay",
+      "New York Bay",
+      "Raritan Bay",
+      "Columbia Riv",
+      "Kuskokwim Bay"
+    ]
+  },
+  "note": "TIGERweb water polygons for wide tidal river outlets, bays, straits, and delta connecting water. Initial subset uses H3010 rivers over 0.5 km\u00b2 and H2051/H2053 coastal water. Supplemental queries retain small river reaches and all non-ocean water classes in the Atchafalaya and Sacramento\u2013San Joaquin deltas: some connecting channels are classified as lake/reservoir water. Server generalization 0.0002 degrees; coordinates rounded to 5 decimals. Features deduplicated by geometry. Archived data and checksums make map generation fully offline.",
+  "supplementalQueries": [
+    "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Hydro/MapServer/1/query?where=NAME+IN+%28%27Atchafalaya+Riv%27%2C%27Lower+Atchafalaya+Riv%27%2C%27Atchafalaya+Bay%27%29&geometry=-92%2C29%2C-90.9%2C29.9&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=MTFCC%2CNAME%2CAREAWATER&outSR=4326&returnGeometry=true&maxAllowableOffset=0.0002&geometryPrecision=5&f=geojson",
+    "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Hydro/MapServer/1/query?where=NAME+IN+%28%27San+Joaquin+Riv%27%29&geometry=-122%2C37.8%2C-121.3%2C38.2&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=MTFCC%2CNAME%2CAREAWATER&outSR=4326&returnGeometry=true&maxAllowableOffset=0.0002&geometryPrecision=5&f=geojson",
+    "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Hydro/MapServer/1/query?where=MTFCC+IN+%28%27H3010%27%2C%27H2051%27%29&geometry=-91.35%2C29.35%2C-91.1%2C29.7&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=MTFCC%2CNAME%2CAREAWATER&outSR=4326&returnGeometry=true&maxAllowableOffset=0.0002&geometryPrecision=5&f=geojson",
+    "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Hydro/MapServer/1/query?where=MTFCC+IN+%28%27H3010%27%2C%27H2051%27%29&geometry=-121.85%2C37.9%2C-121.4%2C38.2&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=MTFCC%2CNAME%2CAREAWATER&outSR=4326&returnGeometry=true&maxAllowableOffset=0.0002&geometryPrecision=5&f=geojson",
+    "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Hydro/MapServer/1/query?where=MTFCC+NOT+IN+%28%27H3010%27%2C%27H2051%27%2C%27H2053%27%29&geometry=-91.35%2C29.35%2C-91.1%2C29.7&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=MTFCC%2CNAME%2CAREAWATER&outSR=4326&returnGeometry=true&maxAllowableOffset=0.0002&geometryPrecision=5&f=geojson",
+    "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Hydro/MapServer/1/query?where=MTFCC+NOT+IN+%28%27H3010%27%2C%27H2051%27%2C%27H2053%27%29&geometry=-121.85%2C37.9%2C-121.4%2C38.2&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=MTFCC%2CNAME%2CAREAWATER&outSR=4326&returnGeometry=true&maxAllowableOffset=0.0002&geometryPrecision=5&f=geojson"
+  ],
+  "supplementRetrieved": "2026-12-14"
+}
