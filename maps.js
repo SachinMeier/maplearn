@@ -22,7 +22,6 @@ maps.push({ id: 'world-waters', name: 'Oceans and Seas', category: 'water', unit
 const cityVariant = id => ({ svg: `./assets/maps/${id}.svg`, places: `./assets/maps/${id}.places.json`, manifest: `./assets/maps/${id}.manifest.json` });
 const cityVariants = { world: { name: 'World', ...cityVariant('cities') }, us: { name: 'US', ...cityVariant('cities-us') } };
 maps.push({ id: 'cities', name: 'Cities', category: 'other', mode: 'cities', unit: 'city', microstates: false,
-  note: 'City data: GeoNames, CC BY 4.0',
   credit: 'Natural Earth · U.S. Census Bureau · cities from GeoNames, CC BY 4.0 · major rivers and lakes',
   creditUrl: 'https://www.geonames.org/',
   variants: cityVariants, extraFiles: Object.values(cityVariants.us).filter(path => path.startsWith('./')),

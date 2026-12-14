@@ -63,6 +63,7 @@ function updateScores() {
 }
 function updatePrompt() {
   updateScores();
+  updateMenu();
   $('country-name').textContent = game.current?.name ?? 'Complete';
   $('country-pill').disabled = locked;
   $('country-pill').setAttribute('aria-label', game.current ? `Reveal ${game.current.name}` : 'Complete');
@@ -103,6 +104,7 @@ function reveal() {
   mark(code, 'revealed');
   updateScores();
   $('country-pill').disabled = true;
+  updateMenu();
   const currentGeneration = generation;
   advanceTimer = setTimeout(() => {
     if (generation !== currentGeneration) return;
@@ -111,6 +113,26 @@ function reveal() {
   }, Math.max(700, focusDuration + 350));
 }
 
+function updateMenu() {
+  const citiesMode = selectedMap.mode === 'cities';
+  const done = Boolean(game?.done || cities?.ended);
+  for (const id of ['menu-reveal', 'menu-reveal-all']) {
+    $(id).hidden = citiesMode || done;
+    $(id).disabled = locked || !game || done;
+  }
+  $('menu-restart').hidden = !done;
+  $('menu-finish').hidden = !citiesMode || done;
+}
+function revealAll() {
+  if (!game || locked || game.done) return;
+  clearFeedback();
+  const codes = game.revealAll();
+  saveProgress();
+  for (const code of codes) mark(code, 'revealed', false);
+  regionTitles?.update();
+  viewport.reset();
+  updatePrompt();
+}
 function setCompletionPrompt() {
   $('country-pill').title = 'View scores';
   $('country-pill').setAttribute('aria-label', 'Complete');
@@ -122,7 +144,7 @@ function openCompletion() {
 function showCityResults({ count, guesses, score, averageDistance, foundDistance, timed }) {
   $('final-score').textContent = score.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   $('final-found-distance').textContent = foundDistance;
-  $('menu-finish').hidden = true;
+  updateMenu();
   $('final-found').textContent = count;
   $('final-average').textContent = averageDistance;
   $('final-guesses').textContent = guesses;
@@ -147,7 +169,7 @@ async function startGame({ restart = false } = {}) {
   game = null; locked = true; completionShown = false; progressKey = null;
   const citiesMode = map.mode === 'cities';
   $('menu-reveals-score').hidden = citiesMode;
-  $('menu-finish').hidden = !citiesMode;
+  updateMenu();
   $('final-country-scores').hidden = citiesMode; $('final-city-scores').hidden = !citiesMode;
   $('complete-title').textContent = 'Congratulations';
   $('map-note').textContent = 'Placeholder map';
@@ -189,8 +211,6 @@ async function startGame({ restart = false } = {}) {
       cities = new CitiesSession(svg, countries, projectionFor(manifest), { seconds: TIME_MODES[cityTime], toast: showToast,
         announce: text => { $('game-announcement').textContent = text; }, onEnd: showCityResults });
       $('map-surface').append(svg);
-      $('map-note').textContent = map.note;
-      $('map-note').hidden = false;
       viewport = new MapViewport(svg, () => {}, map.focus, (x, y) => cities?.tap(x, y));
       locked = false;
       $('country-pill').disabled = false;
@@ -339,7 +359,9 @@ for (const button of document.querySelectorAll('[data-time]')) button.addEventLi
 });
 $('menu-restart').addEventListener('click', () => { $('menu-dialog').close(); startGame({ restart: true }); });
 $('menu-finish').addEventListener('click', () => { $('menu-dialog').close(); cities?.finish(); });
-$('menu-button').addEventListener('click', () => $('menu-dialog').showModal());
+$('menu-button').addEventListener('click', () => { updateMenu(); $('menu-dialog').showModal(); });
+$('menu-reveal').addEventListener('click', () => { $('menu-dialog').close(); reveal(); });
+$('menu-reveal-all').addEventListener('click', () => { $('menu-dialog').close(); revealAll(); });
 $('retry-button').addEventListener('click', () => startGame({ restart: true }));
 $('reload-button').addEventListener('click', startGame);
 document.querySelectorAll('[data-close]').forEach(button => button.addEventListener('click', () => $(button.dataset.close).close()));
