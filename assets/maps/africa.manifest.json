@@ -1028,6 +1028,20 @@
         "sha256": "2d036f53dedec578001c5c30c2959ee7d4eebc1306900fa4367c49929ec8f2d9",
         "license": "Public domain",
         "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_lakes.geojson"
+      },
+      {
+        "file": "assets/maps/sources/osm-africa-delta-canals.geojson.gz",
+        "sha256": "b8e6c354e848a7cb354f4c8eaffa8bead79a3d44d49695de69cd890f4ace3ed2",
+        "url": "https://download.geofabrik.de/africa/egypt-latest.osm.pbf",
+        "snapshot": {
+          "sha256": "df715c18b16b9e8407d7379ec599e8882f59a4a2803bb93b772a29e8792f5449",
+          "lastModified": "2026-12-14T00:08:10Z"
+        },
+        "extraction": "ogr2ogr -f GeoJSON lines.geojson egypt-latest.osm.pbf lines -spat 29.6 29.85 32.65 31.7 -where \"waterway = 'canal' AND name IS NOT NULL\"; node scripts/extract-africa-delta-canals.mjs lines.geojson assets/maps/sources/osm-africa-delta-canals.geojson.gz",
+        "attribution": "© OpenStreetMap contributors",
+        "license": "ODbL 1.0",
+        "licenseUrl": "https://www.openstreetmap.org/copyright",
+        "note": "28 complete OSM ways covering seven connected Nile Delta irrigation canals. No lines are clipped to the extraction box. These are canals, not additional natural Nile mouths; four northern tips distribute water into the smaller irrigation network."
       }
     ],
     "audit": {
@@ -2286,6 +2300,86 @@
           ]
         }
       ],
+      "delta": {
+        "names": [
+          "Canal El-Quddabah",
+          "Tereet Al-Qased",
+          "Canal Bahr-Shebin",
+          "Canal El-Baguriyah",
+          "Canal Bahr-Basandilah",
+          "El Bahr el Saidi",
+          "Canal Bahr-Hafir-Shahabuddin"
+        ],
+        "ways": 28,
+        "connectedToNile": true,
+        "irrigationTerminals": 4,
+        "repairs": [
+          {
+            "osmWay": 208751031,
+            "from": [
+              2106.3203,
+              998.0385228812478
+            ],
+            "to": [
+              2106.310009223554,
+              998.0458671712238
+            ]
+          },
+          {
+            "osmWay": 700737598,
+            "from": [
+              2111.1973000000003,
+              1008.577729737944
+            ],
+            "to": [
+              2111.2219276004,
+              1008.532785616041
+            ]
+          },
+          {
+            "osmWay": 1076618746,
+            "from": [
+              2105.1618,
+              997.0511879118417
+            ],
+            "to": [
+              2105.171,
+              997.0490917507807
+            ]
+          }
+        ],
+        "terminals": [
+          {
+            "name": "Tereet Al-Qased",
+            "point": [
+              2109.3604,
+              998.7670756225524
+            ]
+          },
+          {
+            "name": "Canal Bahr-Basandilah",
+            "point": [
+              2115.2628999999997,
+              995.125487289489
+            ]
+          },
+          {
+            "name": "Canal Bahr-Hafir-Shahabuddin",
+            "point": [
+              2113.638,
+              995.1014090414544
+            ]
+          },
+          {
+            "name": "El Bahr el Saidi",
+            "point": [
+              2107.6874000000003,
+              995.5671186079126
+            ]
+          }
+        ],
+        "note": "Seven irrigation canals connected to the Nile. Four named trunk tips continue into smaller irrigation networks, not the Mediterranean."
+      },
       "selection": "31 major rivers and connected upstream stems. Natural Earth 1:10m; not a length ranking.",
       "notes": [
         "Nile includes Victoria/Albert/White Nile and both Mediterranean branches; Kagera joins through Lake Victoria.",

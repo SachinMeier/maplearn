@@ -9,14 +9,15 @@ test('Africa rivers stay visible and allow country play on desktop and mobile',a
   page.on('pageerror',e=>errors.push(e.message));
   await page.goto('/#/africa?microstates=1');
   await expect(page.locator('#progress')).toHaveText('0 / 58');
-  await expect(page.locator('.reference-river')).toHaveCount(31);
+  await expect(page.locator('[data-river]')).toHaveCount(31);
+  await expect(page.locator('[data-canal]')).toHaveCount(28);
   await expect(page.locator('.reference-lake')).toHaveCount(30);
   const checks=await page.evaluate(()=>{
     const water=document.querySelector('.reference-water');
     return {
       pointerEvents:getComputedStyle(water).pointerEvents,
       onTop:!!(document.querySelector('.borders').compareDocumentPosition(water)&Node.DOCUMENT_POSITION_FOLLOWING),
-      rivers:[...water.querySelectorAll('.reference-river')].every(p=>getComputedStyle(p).stroke!=='none'&&getComputedStyle(p).fill==='none'&&p.getTotalLength()>10),
+      rivers:[...water.querySelectorAll('[data-river]')].every(p=>getComputedStyle(p).stroke!=='none'&&getComputedStyle(p).fill==='none'&&p.getTotalLength()>10),
     };
   });
   expect(checks).toEqual({pointerEvents:'none',onTop:true,rivers:true});
@@ -44,5 +45,12 @@ test('Africa rivers stay visible and allow country play on desktop and mobile',a
   expect(riverHit).toBe(true);
   await page.locator('#country-pill').click();
   await expect(page.locator('#progress')).toHaveText('1 / 58');
+  if(!isMobile) {
+    await page.goto('/#/africa?microstates=1');
+    await expect(page.locator('[data-canal]')).toHaveCount(28);
+    // Inspect the actual rendered SVG at a delta-scale camera position.
+    await page.locator('#map-surface > svg').evaluate(svg=>svg.setAttribute('viewBox','2098 991.316397 22.5 19.810262'));
+    await page.screenshot({path:testInfo.outputPath('africa-nile-delta.png'),fullPage:true});
+  }
   expect(errors).toEqual([]);
 });

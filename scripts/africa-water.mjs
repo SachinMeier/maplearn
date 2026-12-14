@@ -1,6 +1,7 @@
 // Complete African river systems from pinned Natural Earth 1:10m data.
 // Keep upstream aliases and lake centerlines; never clip rivers at country borders.
 import assert from 'node:assert/strict';
+import { nileDelta } from './nile-delta.mjs';
 import { readFile } from 'node:fs/promises';
 import { readReferenceSource, riverLines, referenceStyle } from './reference-water.mjs';
 
@@ -132,8 +133,9 @@ export async function africaReferenceWater(project, crop, cropLines, path) {
     }
   }
   const audit=auditRivers(rivers,lakes,coast);
-  const output=[referenceStyle,...lakes.map(l=>`<path class="reference-lake" data-lake="${l.name}" d="${path(crop(l.polygons))}"/>`),...rivers.map(r=>`<path class="reference-river" data-river="${r.name}" d="${cropLines(r.lines)}"/>`)];
-  return {svg:`<g class="reference-water" aria-hidden="true" pointer-events="none">${output.join('\n')}</g>`,rivers:rivers.map(r=>r.name),lakes:lakes.map(l=>l.name),sources:[riverData.source,lakeData.source],audit:{...audit,repairs,selection:'31 major rivers and connected upstream stems. Natural Earth 1:10m; not a length ranking.',notes:['Nile includes Victoria/Albert/White Nile and both Mediterranean branches; Kagera joins through Lake Victoria.','Upstream stems include Lualaba, Uele/Kibali, Bafing, Black Volta, Marico, Genale, Lom, Bamingui, Vina and Mananantanana.','Okavango includes Natural Earth’s seasonal Boteti outflow to Lake Xau; it has no ocean outlet. Lake and river extents are cartographic snapshots, not current flow conditions.','The incomplete secondary Chari floodplain distributary is excluded; the entire Chari–Bamingui main stem is retained.','Tana has one explicitly generalized 6.5 km inter-reservoir connector. All other repairs are bounded small source/coastline alignment corrections.']}};
+  const delta=await nileDelta(project, rivers.find(r=>r.name==='Nile').lines);
+  const output=[referenceStyle,...lakes.map(l=>`<path class="reference-lake" data-lake="${l.name}" d="${path(crop(l.polygons))}"/>`),...rivers.map(r=>`<path class="reference-river" data-river="${r.name}" d="${cropLines(r.lines)}"/>`), ...delta.canals.map(c=>`<path class="reference-river" data-waterway="canal" data-canal="${c.name}" data-osm-way="${c.osmWay}" style="stroke-width:.85" d="${cropLines([c.line])}"/>`)];
+  return {svg:`<g class="reference-water" aria-hidden="true" pointer-events="none"><desc>Nile Delta canals: © OpenStreetMap contributors, ODbL 1.0; https://www.openstreetmap.org/copyright</desc>${output.join('\n')}</g>`,rivers:rivers.map(r=>r.name),lakes:lakes.map(l=>l.name),sources:[riverData.source,lakeData.source,delta.source],audit:{...audit,repairs,delta:delta.audit,selection:'31 major rivers and connected upstream stems. Natural Earth 1:10m; not a length ranking.',notes:['Nile includes Victoria/Albert/White Nile and both Mediterranean branches; Kagera joins through Lake Victoria.','Upstream stems include Lualaba, Uele/Kibali, Bafing, Black Volta, Marico, Genale, Lom, Bamingui, Vina and Mananantanana.','Okavango includes Natural Earth’s seasonal Boteti outflow to Lake Xau; it has no ocean outlet. Lake and river extents are cartographic snapshots, not current flow conditions.','The incomplete secondary Chari floodplain distributary is excluded; the entire Chari–Bamingui main stem is retained.','Tana has one explicitly generalized 6.5 km inter-reservoir connector. All other repairs are bounded small source/coastline alignment corrections.']}};
 }
 
 // Check connectivity through river segments AND rendered water bodies. A lake
