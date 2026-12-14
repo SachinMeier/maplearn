@@ -178,9 +178,10 @@ test('the US sheet: detailed land, sea coasts, lake and river shores, connected 
   assert(!usSvg.includes('NaN') && !usSvg.includes('data-country'));
   for (const kind of ['cities-us-land', 'cities-shores', 'cities-coast', 'cities-borders', 'cities-rivers'])
     assert(new RegExp(`<path class="[^"]*\\b${kind}\\b[^"]*" aria-hidden="true" d="M`).test(usSvg), kind);
-  // Every river system reaches water; none had to be left out.
-  assert.match(usManifest.selection.rivers, /left out \(never reach water\): none$/);
-  assert(usManifest.stats.riverPieces > 250);
+  assert.match(usManifest.selection.rivers, /Complete named Natural Earth courses/);
+  assert(usManifest.stats.riverCourses >= 50);
+  assert(usManifest.selection.riverNames.includes('Delaware'));
+  assert(usManifest.selection.riverIds.includes(708), 'South Platte is retained with the Platte');
   // The land is TIGER states minus TIGER water, so the narrow harbors are open.
   const tiger = JSON.parse(read('assets/maps/sources/tiger-us.source.json'));
   for (const file of tiger.files) assert.equal(createHash('sha256').update(gunzipSync(read(file.file))).digest('hex'), file.sha256);

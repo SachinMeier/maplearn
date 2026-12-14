@@ -1,0 +1,11 @@
+{
+  "file": "assets/maps/sources/tiger-nyc-harbor-water.geojson.gz",
+  "sha256": "af8bab122b44a18797fd28815bb3c2900d3d17a82d2194a1701a504424b680a3",
+  "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Hydro/MapServer/1/query?where=AREAWATER%3E20000%20AND%20MTFCC%20IN%20(%27H2051%27,%27H2053%27,%27H3010%27)&geometry=-74.35,40.45,-73.6,41.35&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=NAME,MTFCC,AREAWATER&outSR=4326&returnGeometry=true&f=geojson",
+  "documentation": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Hydro/MapServer/1",
+  "layer": "TIGERweb Areal Hydrography: bays, estuaries, ocean and rivers over 0.02 km² around New York Harbor and the lower Hudson",
+  "attribution": "U.S. Census Bureau, TIGER/Line",
+  "license": "Public domain",
+  "retrieved": "2026-12-13",
+  "note": "The 1:500,000 generalized state boundaries run the NY–NJ line down the middle of the Hudson and fill in the Hudson, East and Harlem rivers. This water is subtracted from New York, New Jersey and Connecticut. The sha256 is of the uncompressed GeoJSON."
+}
