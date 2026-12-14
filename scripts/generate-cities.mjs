@@ -15,6 +15,7 @@ import clipping from 'polygon-clipping';
 import { cityKey, albers } from '../cities.js';
 import { landLineClipper } from './reference-water.mjs';
 import { territoryOwners } from '../territories.js';
+import { selectUSCityRivers, selectRiverWater, trimRiverToBoundary } from './us-city-rivers.mjs';
 
 const root = new URL('../', import.meta.url);
 const id = 'cities';
@@ -174,6 +175,7 @@ console.log(id, { ...manifest.stats, placesBytes: Buffer.byteLength(placesJson),
 // and Puerto Rico insets. Each inset is fitted to its own land, and its
 // parameters go in the manifest so the game can turn a tap back into degrees.
 const usId = 'cities-us';
+const usRiverCourses = selectUSCityRivers(rivers.features);
 const polygonsOf = g => g.type === 'Polygon' ? [g.coordinates] : g.coordinates;
 const simplifyRing = (ring, tolerance) => {
   const keep = new Uint8Array(ring.length); keep[0] = keep[ring.length - 1] = 1;
@@ -200,7 +202,7 @@ const overlaps = (a, b) => a[0] <= b[2] && b[0] <= a[2] && a[1] <= b[3] && b[1] 
 
 // US land: detailed TIGER state boundaries minus TIGER water. Legal state
 // boundaries run out into coastal water, the Great Lakes and wide rivers, so
-// subtracting every bay, sound, ocean, large lake, reservoir and wide river
+// subtracting every bay, sound, ocean, large lake, reservoir and selected river
 // leaves the true shoreline: Manhattan is an island, the Delaware, Potomac and
 // Hudson are open water to the sea, and so is the Sacramento–San Joaquin Delta.
 const tigerInfo = JSON.parse(await readFile(new URL('assets/maps/sources/tiger-us.source.json', root), 'utf8'));
@@ -218,14 +220,13 @@ const harborWater = clipping.union(...(await readGeoJSON(harborSource)).map(f =>
   .map(p => p.map(r => simplifyRing(r, .0002)).filter(r => r.length >= 4 && ringArea(r) > 2e-7)).filter(p => p.length);
 // Carve in three stages: the sea (ocean, bays, sounds; New York Harbor's
 // finer channels count as sea), then lakes and reservoirs, then wide rivers.
-// Each stage is kept: river lines run over "land without sea and lakes", so a
-// river stays continuous through its own carved channel; sea coasts are drawn
-// dark and lake and river shores light.
+// Only wide reaches connected to a selected complete course are carved.
+// Sea coasts are drawn dark and lake and river shores light.
 const waterOf = polygons => polygons.map(p => ({ p, b: bboxOf([p]) }));
 const [seaWater, lakeWater, riverWater] = [
   waterOf([...tigerWater[0].flatMap(f => polygonsOf(f.geometry)), ...harborWater]),
   waterOf(tigerWater[1].flatMap(f => polygonsOf(f.geometry))),
-  waterOf(tigerWater[2].flatMap(f => polygonsOf(f.geometry))),
+  waterOf(selectRiverWater(tigerWater[2], usRiverCourses, clipping.union)),
 ];
 const perimeter = ring => ring.reduce((sum, p, i) => i ? sum + Math.hypot(p[0] - ring[i - 1][0], p[1] - ring[i - 1][1]) : 0, 0);
 const carve = (land, water, coarse) => {
@@ -265,10 +266,10 @@ const stages = tigerStates.map(f => {
   const withoutLakes = carve(withoutSea, lakeWater, coarse);
   const land = despike(carve(withoutLakes, riverWater, coarse));
   const feature = coordinates => ({ type: 'Feature', properties: { STUSAB: code, NAME: f.properties.NAME }, geometry: { type: 'MultiPolygon', coordinates } });
-  return { land: feature(land), riverBed: feature(withoutLakes), seaLand: feature(withoutSea) };
+  return { land: feature(land), seaLand: feature(withoutSea) };
 });
 const states = stages.map(stage => stage.land);
-const riverBeds = new Map(stages.map(stage => [stage.riverBed.properties.STUSAB, stage.riverBed]));
+const legalStates = new Map(tigerStates.map(f => [f.properties.STUSAB, f]));
 const seaLands = new Map(stages.map(stage => [stage.seaLand.properties.STUSAB, stage.seaLand]));
 assert.equal(states.length, 52, '50 states, DC and Puerto Rico');
 const statesSource = tigerInfo;
@@ -330,9 +331,11 @@ const sheetFeatures = feature(usTopology, usTopology.objects.states).features.ma
   coordinates: polygonsOf(f.geometry).map(p => p.filter(r => r.length >= 4 && ringArea(r) > sheetTolerance ** 2)).filter(p => p.length) } }));
 for (const inset of insets) {
   inset.land = sheetFeatures.filter(f => f.properties.inset === inset.id).flatMap(f => f.geometry.coordinates);
-  // Rivers run over the land before rivers were carved (see above).
-  const beds = inset.features.map(f => riverBeds.get(f.properties.STUSAB)).map(f => definitionFilter(inset, f));
-  inset.riverBed = beds.flatMap(f => polygonsOf(f.geometry)).map(p => p.map(r => r.map(q => toSheet(inset, q))));
+  // Clip only at the national outline. Lakes and reservoirs must not cut
+  // holes in river courses; retain their connecting lake centerlines.
+  inset.riverBoundary = inset.features.map(f => definitionFilter(inset, legalStates.get(f.properties.STUSAB)))
+    .flatMap(f => polygonsOf(f.geometry)).map(p => p.map(r => r.map(q => toSheet(inset, q))));
+  inset.clipRivers = landLineClipper(inset.riverBoundary);
   inset.seaLand = inset.features.map(f => definitionFilter(inset, seaLands.get(f.properties.STUSAB)))
     .flatMap(f => polygonsOf(f.geometry)).map(p => p.map(r => r.map(q => toSheet(inset, q))));
 }
@@ -375,76 +378,25 @@ for (const arc of mesh(usTopology, usTopology.objects.states, (a, b) => a === b)
 }
 const sheetSize = usViewBox.slice(2);
 
-// Rivers: Natural Earth lines (scale rank ≤ 7), clipped to the land. No river
-// may end on dry land short of the water it flows into: every river system
-// must reach the sea, a lake, a wide river (all carved above) or a border.
-// A system that does not is joined to the water through the full Natural
-// Earth network; one that cannot be (a desert river ending in a sink) is left
-// out. Mouths that stop just short of the shore are extended to it.
-// Reaching any carved water counts: the sea, a lake, or a wide river channel
-// (the Potomac's line ends at DC, where the tidal river channel takes over).
-for (const inset of insets) inset.onLand = landTester(inset.land);
-const reach = .35; // sheet units: about 1.4 km on the lower 48
-const riverPieces = rivers.features.flatMap(f => riverLines(f).map(points => ({ f, points })))
-  .map(piece => ({ ...piece, inset: insets.find(i => piece.points.some(p => inRegion(i, p))) })).filter(piece => piece.inset)
-  .map(piece => ({ ...piece, sheet: piece.points.map(p => toSheet(piece.inset, p)) }));
-// Natural Earth river pieces often stop a few hundred meters short of the
-// next piece or of the river they join, so an end within about 1.2 km of
-// another piece's line connects to it.
-const joinReach = .012, cell = .05, cellOf = ([x, y]) => `${Math.floor(x / cell)},${Math.floor(y / cell)}`;
-const grid = new Map();
-riverPieces.forEach((piece, i) => piece.points.forEach(p => {
-  const k = cellOf(p); if (!grid.has(k)) grid.set(k, []); grid.get(k).push([p, i]);
-}));
-const near = ([x, y]) => {
-  const result = new Set();
-  for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++)
-    for (const [p, i] of grid.get(cellOf([x + dx * cell, y + dy * cell])) ?? []) if (Math.hypot(p[0] - x, p[1] - y) <= joinReach) result.add(i);
-  return result;
-};
-const adjacency = riverPieces.map(() => new Set());
-riverPieces.forEach((piece, i) => {
-  for (const end of [piece.points[0], piece.points.at(-1)]) for (const j of near(end)) if (j !== i) { adjacency[i].add(j); adjacency[j].add(i); }
+// Whole named courses, snapped together at small source-data gaps. Clip at
+// international borders only, never at lake shores or wide-river channels.
+// Only these courses continue beyond the US sheet. Rivers forming a border
+// (Rio Grande, Niagara, St. Lawrence) stay whole: TIGER and Natural Earth
+// generalize their bends differently. Internal state edges must never cut
+// rivers, either; overlapping legal state polygons can leave hairline gaps.
+const internationalCourses = new Set(['Columbia', 'Yukon', 'Red River of the North', 'Colorado']);
+const usRiverPaths = usRiverCourses.map(course => {
+  const paths = insets.map(inset => {
+    const lines = course.lines.filter(points => points.some(p => inRegion(inset, p)))
+      .map(points => points.map(p => toSheet(inset, p)));
+    if (!lines.length) return '';
+    return (internationalCourses.has(course.name) ? lines.map(points => trimRiverToBoundary(points, inset.clipRivers)) : lines)
+      .filter(points => points.length > 1).map(line).join('');
+  }).join('');
+  assert(paths, `Missing US river: ${course.name}`);
+  return { name: course.name, paths };
 });
-const neighbors = i => adjacency[i];
-// An end reaches water when it is off the land, or within reach of it; the
-// nearest such point is where a short mouth is extended to.
-const waterNear = (inset, [x, y]) => {
-  if (!inset.onLand([x, y])) return [x, y];
-  for (let r = reach / 4; r <= reach; r += reach / 4) for (let k = 0; k < 16; k++) {
-    const q = [x + r * Math.cos(k * Math.PI / 8), y + r * Math.sin(k * Math.PI / 8)];
-    if (!inset.onLand(q)) return q.map(round);
-  }
-  return null;
-};
-riverPieces.forEach(piece => { piece.mouths = [piece.sheet[0], piece.sheet.at(-1)].map(end => waterNear(piece.inset, end)); });
-const terminal = i => riverPieces[i].mouths.some(Boolean);
-const kept = new Set(riverPieces.map((piece, i) => piece.f.properties.scalerank <= 7 ? i : -1).filter(i => i >= 0));
-const settled = new Set(), joined = [], dropped = [];
-for (const seed of kept) {
-  if (settled.has(seed)) continue;
-  const component = [seed]; settled.add(seed);
-  for (let k = 0; k < component.length; k++) for (const j of neighbors(component[k])) if (kept.has(j) && !settled.has(j)) { settled.add(j); component.push(j); }
-  if (component.some(terminal)) continue;
-  // Breadth-first through the whole network to the nearest piece that
-  // reaches water; add the pieces along that path.
-  const from = new Map(component.map(i => [i, -1]));
-  let goal = -1;
-  for (let queue = [...component], k = 0; k < queue.length && goal < 0; k++) for (const j of neighbors(queue[k])) {
-    if (from.has(j)) continue;
-    from.set(j, queue[k]);
-    if (terminal(j)) { goal = j; break; }
-    queue.push(j);
-  }
-  const names = [...new Set(component.map(i => riverPieces[i].f.properties.name).filter(Boolean))].join(', ') || 'unnamed';
-  if (goal < 0) { for (const i of component) kept.delete(i); dropped.push(names); continue; }
-  for (let i = goal; i >= 0 && !component.includes(i); i = from.get(i)) { kept.add(i); settled.add(i); }
-  joined.push(names);
-}
-const usRivers = insets.map(inset => landLineClipper(inset.riverBed)([...kept].map(i => riverPieces[i]).filter(piece => piece.inset === inset)
-  .map(({ sheet, mouths }) => [...(mouths[0] && mouths[0] !== sheet[0] ? [mouths[0]] : []), ...sheet,
-    ...(mouths[1] && mouths[1] !== sheet.at(-1) ? [mouths[1]] : [])]))).join('');
-const usRiverStats = { pieces: kept.size, joined, dropped };
+const usRiverStats = { pieces: usRiverCourses.reduce((n, course) => n + course.lines.length, 0) };
 const insetFrames = insets.filter(i => i.codes).map(i => `<rect class="cities-inset" x="${i.box[0]}" y="${i.box[1]}" width="${i.box[2]}" height="${i.box[3]}"/>`).join('');
 const usDescription = 'Blank map of the 50 states, Washington DC and Puerto Rico for placing cities. Albers equal-area; Alaska, Hawaii and Puerto Rico are insets at their own scales. Land: U.S. Census Bureau TIGER state boundaries minus TIGER bays, ocean, large lakes, reservoirs and wide rivers. River lines: Natural Earth, public domain. City answers: GeoNames, CC BY 4.0.';
 const usSvg = [
@@ -456,7 +408,7 @@ const usSvg = [
   tiles('cities-shores', shorelines.shore, sheetSize),
   tiles('cities-borders', subpaths(usBorders), sheetSize),
   tiles('cities-coast', shorelines.coast, sheetSize),
-  tiles('reference-river cities-rivers', subpaths(usRivers), sheetSize),
+  ...usRiverPaths.map(({ name, paths }) => `<g data-river="${escape(name)}">${tiles('reference-river cities-rivers', subpaths(paths), sheetSize)}</g>`),
   `<g aria-hidden="true">${insetFrames}</g>`,
   '</svg>\n',
 ].join('\n');
@@ -464,10 +416,12 @@ const usManifest = {
   id: usId, title: 'Cities: US', projection: 'Albers equal-area insets', viewBox: usViewBox, wrapWidth: 0,
   insets: insets.map(({ id, center, parallels, scale, origin, box, regions }) => ({ id, center, parallels, scale, origin, box, regions })),
   sources: [statesSource, harborSource, rivers.source, sourceInfo],
-  selection: { land: 'TIGER states minus TIGER bays, sounds and ocean (all), lakes and reservoirs over 20 km², rivers over 0.5 km²; Alaska simplified to about 200 m',
-    rivers: `Natural Earth scale rank ≤ 7, connected to water; joined through the full network: ${usRiverStats.joined.join('; ') || 'none'}; left out (never reach water): ${usRiverStats.dropped.join('; ') || 'none'}`,
+  selection: { land: 'TIGER states minus TIGER bays, sounds and ocean (all), lakes and reservoirs over 20 km², connected wide reaches of selected rivers over 0.5 km²; Alaska simplified to about 200 m',
+    rivers: 'Complete named Natural Earth courses, including lake centerlines; small source gaps snapped; only connected TIGER river polygons; clipped only at international borders',
+    riverNames: usRiverCourses.map(course => course.name),
+    riverIds: usRiverCourses.flatMap(course => course.ids),
     cities: `Every GeoNames cities15000 place in the 50 states, DC (Washington only) and Puerto Rico, excluding feature codes ${[...excluded].join(', ')}` },
-  stats: { cities: usCities.length, alternates: usCities.reduce((n, c) => n + c.names.length, 0), riverPieces: usRiverStats.pieces, svgBytes: Buffer.byteLength(usSvg) },
+  stats: { cities: usCities.length, alternates: usCities.reduce((n, c) => n + c.names.length, 0), riverPieces: usRiverStats.pieces, riverCourses: usRiverCourses.length, riverWaterPolygons: riverWater.length, svgBytes: Buffer.byteLength(usSvg) },
   regions: {},
 };
 const usPlacesJson = JSON.stringify(usPlaces);

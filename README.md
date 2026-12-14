@@ -65,12 +65,17 @@ of case, accents, punctuation and spacing, and include common alternates
 The World map reuses the World map's land and coastlines, with faint borders and
 Natural Earth's major rivers (scale rank ≤ 5) and lakes (≤ 4). The US map is
 built from detailed U.S. Census TIGER state boundaries minus TIGER water (every
-bay, sound and ocean polygon, lakes and reservoirs over 20 km², rivers over
-0.5 km²), simplified to about 50 m (Alaska about 200 m). So Manhattan is an
+bay, sound and ocean polygon, lakes and reservoirs over 20 km², and connected
+wide reaches of selected rivers over 0.5 km²), simplified to about 50 m
+(Alaska about 200 m). So Manhattan is an
 island and the Hudson, Delaware, Potomac and the Sacramento–San Joaquin Delta
 are open water to the sea. Sea coasts are dark; lake and river shores are light.
-River lines are Natural Earth (scale rank ≤ 7), and every river system is
-checked to reach the sea, a lake, a wide river or a border. Each layer is split
+River lines use complete named Natural Earth courses listed in
+`scripts/us-city-rivers.mjs`, including lake centerlines and named headwaters.
+Small digitization gaps are snapped closed. Wide-river polygons are retained
+only when they intersect a selected course; disconnected snippets are removed.
+Lines are clipped only at international borders, with border rivers retained
+whole to avoid gaps from differently generalized boundary bends. Each layer is split
 into tiles so the maps pan smoothly. Regenerate offline with
 `npm run maps:cities` after `npm run maps:generate`; pinned snapshots and
 checksums are in `assets/maps/sources/geonames-cities.source.json`,
