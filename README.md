@@ -44,8 +44,10 @@ a city is and type its name. A guess within 100 miles counts: the real location
 guesses show the distance and fade away. Each city gets one guess per round:
 found or missed, it cannot be guessed again. Unknown names and repeats keep the
 pin so the name can be corrected. The last 30 seconds of a timed round show in
-red. **End game** in the menu finishes early, and **Restart** appears there once
-a round is over. On desktop the pointer is a pushpin that presses into the map.
+red. **End game** in the menu finishes early, and **Retry** starts a new round
+at any time. After a round, click **Complete** to reopen your scores, with
+**Home** and **Retry** available. On desktop the pointer is a pushpin that
+presses into the map.
 
 The results show a score, cities found, guesses, and two average distances
 (found cities, and all scored guesses). The score is (found − failed guesses) ×
@@ -190,7 +192,7 @@ for source provenance, the full roster, and verification details.
 ## Completed-region titles
 
 Area maps use the fitted title strategy from the France experiment. Correct
-answers, individual reveals, and **Reveal all** add names to checked regions;
+answers and individual reveals add names to checked regions;
 unchecked regions have no visible titles or hover-name callouts. Retry and map
 switching clear the titles. Massachusetts towns keep their existing point labels.
 

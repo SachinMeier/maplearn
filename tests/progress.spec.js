@@ -1,3 +1,4 @@
+import { completeMap } from './helpers/complete-map.js';
 import { test, expect } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 
@@ -97,8 +98,7 @@ test('a finished round is discarded and a stale finished save starts fresh', asy
   await page.goto('/#/world?microstates=1');
   await expect(page.locator('#progress')).toHaveText('0 / 4');
   const snapshot = await page.evaluate(key => localStorage.getItem(key), key);
-  await page.getByRole('button', { name: 'Open menu' }).click();
-  await page.getByRole('button', { name: 'Reveal all', exact: true }).click();
+  await completeMap(page);
   await expect(page.locator('#complete-dialog')).toBeVisible();
   expect(await page.evaluate(key => localStorage.getItem(key), key)).toBeNull();
   await page.reload();

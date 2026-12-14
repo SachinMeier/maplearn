@@ -1,3 +1,4 @@
+import { completeMap } from './helpers/complete-map.js';
 import { test, expect } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { maps } from '../maps.js';
@@ -7,7 +8,7 @@ const read = path => JSON.parse(readFileSync(new URL('../' + path, import.meta.u
 const areaMaps = maps.filter(map => !map.solvedTownLabels && map.mode !== 'cities');
 for (const map of areaMaps) {
   const roster = read(map.countries);
-  test(`${map.name}: only completed answers get stable fitted titles, including reveal all and retry`, async ({ page }) => {
+  test(`${map.name}: only completed answers get stable fitted titles, including completion and retry`, async ({ page }) => {
     const errors = []; page.on('pageerror', e => errors.push(e.message));
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto(`/#/${map.id}?microstates=1`);
@@ -28,7 +29,7 @@ for (const map of areaMaps) {
     await expect(page.locator('[data-title-for]')).toHaveCount(2);
     expect(await page.locator('.region-title').evaluateAll(nodes => nodes.map(n => n.getAttribute('aria-label')))).toContain(revealName);
     await expect(page.locator('#country-pill')).toBeEnabled();
-    await page.locator('#menu-button').click(); await page.locator('#menu-reveal-all').click();
+    await completeMap(page);
     await expect(page.locator('#complete-dialog')).toBeVisible();
     await expect(page.locator('[data-title-for]')).toHaveCount(roster.length);
     expect(await page.locator('.region-title').evaluateAll(nodes => nodes.map(n => n.getAttribute('aria-label')).sort()))
@@ -105,7 +106,7 @@ test('wrapped copies reference the live solved-title layer and filtering omits e
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/#/world?microstates=0');
   await expect(page.locator('#progress')).toHaveText('0 / 202');
-  await page.locator('#menu-button').click(); await page.locator('#menu-reveal-all').click();
+  await completeMap(page);
   await expect(page.locator('#complete-dialog')).toBeVisible();
   const id = await page.locator('.region-titles').getAttribute('id');
   for (const offset of [-1, 1]) await expect(page.locator(`[data-wrap-offset="${offset}"] use[href="#${id}"]`)).toHaveCount(1);

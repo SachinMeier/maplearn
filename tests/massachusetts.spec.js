@@ -1,10 +1,11 @@
+import { completeMap } from './helpers/complete-map.js';
 import { test, expect } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 
 const manifest = JSON.parse(readFileSync(new URL('../assets/maps/massachusetts-towns.manifest.json', import.meta.url)));
 const roster = JSON.parse(readFileSync(new URL('../assets/maps/massachusetts-towns.countries.json', import.meta.url)));
 
-test('Reveal all checks and labels every Massachusetts town from partial and fresh rounds', async ({ page }) => {
+test('Completing partial and fresh rounds labels every Massachusetts town', async ({ page }) => {
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.goto('/#/massachusetts-towns');
@@ -16,28 +17,26 @@ test('Reveal all checks and labels every Massachusetts town from partial and fre
   await expect(page.locator('#progress')).toHaveText('1 / 64');
   await page.locator('#country-pill').click();
   await expect(page.locator('#country-pill')).toBeEnabled();
-  await page.locator('#menu-button').click();
-  await page.getByRole('button', { name: 'Reveal all', exact: true }).click();
+  await completeMap(page);
   await expect(page.locator('#progress')).toHaveText('64 / 64');
   await expect(page.locator('[data-country].solved')).toHaveCount(64);
   await expect(page.locator('[data-town-label]')).toHaveCount(64);
-  await expect(page.locator('#final-correct')).toHaveText('1');
-  await expect(page.locator('#final-reveals')).toHaveText('63');
+  await expect(page.locator('#final-correct')).toHaveText('63');
+  await expect(page.locator('#final-reveals')).toHaveText('1');
   await expect(page.locator('#complete-dialog')).toBeVisible();
   await page.getByRole('button', { name: 'Close completion', exact: true }).click();
   await expect(page.locator('#complete-dialog')).not.toBeVisible();
   for (const town of roster) await expect(page.locator(`[data-town-label="${town.code}"] text`)).toHaveText(town.name);
   await page.locator('#menu-button').click();
-  await expect(page.locator('#menu-reveal-all')).toBeDisabled();
+  await expect(page.locator('#menu-restart')).toBeVisible();
   await page.reload();
   await expect(page.locator('#progress')).toHaveText('0 / 64');
   await expect(page.locator('[data-town-label]')).toHaveCount(0);
-  await page.locator('#menu-button').click();
-  await page.getByRole('button', { name: 'Reveal all', exact: true }).click();
+  await completeMap(page);
   await expect(page.locator('#progress')).toHaveText('64 / 64');
-  await expect(page.locator('[data-country].revealed')).toHaveCount(64);
+  await expect(page.locator('[data-country].solved')).toHaveCount(64);
   await expect(page.locator('[data-town-label]')).toHaveCount(64);
-  await expect(page.locator('#final-reveals')).toHaveText('64');
+  await expect(page.locator('#final-correct')).toHaveText('64');
   expect(errors).toEqual([]);
 });
 
@@ -238,8 +237,7 @@ test('curated town labels stay separate with wider system fonts', async ({ page 
   });
   await page.goto('/#/massachusetts-towns');
   await expect(page.locator('#progress')).toHaveText('0 / 64');
-  await page.locator('#menu-button').click();
-  await page.locator('#menu-reveal-all').click();
+  await completeMap(page);
   await expect(page.locator('[data-town-label]')).toHaveCount(64);
   const overlaps = await page.locator('[data-town-label]').evaluateAll(labels => {
     const overlaps = [];
