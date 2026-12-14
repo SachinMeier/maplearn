@@ -124,3 +124,18 @@ snapshot, with its checksum recorded in `asia.manifest.json`. Source-era courses
 including inland drainage in Central Asia, are retained rather than redrawn as
 present-day water extents. Regenerate with `npm run maps:regions`, then
 `node scripts/generate-royal-thumbnails.mjs`.
+
+## Africa's major rivers
+
+The Africa country map includes 31 decorative river systems and 30 lakes or reservoirs in the existing Miller projection. `scripts/africa-water.mjs` selects complete river-number groups from the pinned Natural Earth river and lake snapshots. This includes upstream names (for example, Congo–Lualaba, Senegal–Bafing, and Ubangi–Uele–Kibali), reservoir centerlines, and the Nile's Rosetta and Damietta mouths. Rivers render above country borders, so shared boundaries cannot obscure them; the layer does not intercept country clicks. Both menu thumbnails are regenerated from this geometry.
+
+The generator audits connectivity through river lines and rendered lake polygons, classifies headwaters, and checks each outlet against its specified receiving river, lake, or the actual world-map coastline (including tidal estuaries). All 31 systems must have one connected component. Every small alignment repair is recorded in `africa.manifest.json` under `referenceWater.audit.repairs`; original source vertices remain intact. Ordinary repairs are limited to 0.15 map units (roughly 1.7 km at the equator), with 0.25 units allowed at the Shire–Zambezi confluence. The Tana requires one explicitly generalized, approximately 6.5 km connection between the Masinga and Kamburu reservoir centerlines. It is cartographic interpolation, not surveyed channel geometry.
+
+Two source conventions deserve attention:
+
+- Natural Earth's Okavango system includes the seasonal Boteti outflow to Lake Xau. It remains an inland drainage system, with no invented ocean connection. These are historical cartographic extents, not a representation of today's water levels. See [UNESCO's Okavango description](https://whc.unesco.org/en/list/1432/).
+- An incomplete secondary Chari floodplain distributary is omitted because its source line stops about 49 km short of Lake Chad. The entire Chari–Bamingui main stem, and the Logone–Vina tributary, are retained.
+
+Source context: [Natural Earth rivers and lake centerlines](https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-rivers-lake-centerlines/), [Nile reaches and lakes](https://sis.gov.eg/en/egypt/tourism/landmarks/the-river-nile/), and [Nile Basin Initiative basin descriptions](https://nilebasin.org/forecast-and-monitoring). Natural Earth is public domain and 1:10 million cartographic scale, not a survey of every headwater stream.
+
+Reproduce with `npm run maps:regions` and `node scripts/generate-royal-thumbnails.mjs`. `tests/africa-rivers.test.js` audits the **generated SVG** again, preserves lake island holes, verifies every retained source vertex, checks the unchanged country-fill fingerprint, and proves the audit rejects removed reaches, isolated snippets, and inland river mouths. `tests/africa-rivers.spec.js` checks desktop/mobile rendering, all 58 country hit targets, and clicking through a Nile stroke. Its desktop run captures a screenshot in the Playwright test output; the reviewed PR image is saved at `docs/screenshots/africa-major-rivers.png`.

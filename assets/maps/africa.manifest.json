@@ -949,5 +949,1351 @@
       ],
       "polygons": 2
     }
+  },
+  "referenceWater": {
+    "rivers": [
+      "Nile",
+      "Kagera",
+      "Blue Nile",
+      "Atbara",
+      "Congo",
+      "Kasai",
+      "Ubangi",
+      "Niger",
+      "Benue",
+      "Zambezi",
+      "Shire",
+      "Orange",
+      "Vaal",
+      "Limpopo",
+      "Senegal",
+      "Volta",
+      "Gambia",
+      "Okavango",
+      "Chari",
+      "Logone",
+      "Omo",
+      "Jubba",
+      "Rufiji",
+      "Ruvuma",
+      "Tana",
+      "Ogooué",
+      "Sanaga",
+      "Cuanza",
+      "Cunene",
+      "Mangoky",
+      "Betsiboka"
+    ],
+    "lakes": [
+      "Lake Albert",
+      "Lake Malawi",
+      "Lake Tanganyika",
+      "Lake Victoria",
+      "Lake Chad",
+      "Lake Tana",
+      "Lake Malombe",
+      "Lake Kivu",
+      "Lake Edward",
+      "Lake Kyoga arm",
+      "Lake Kyoga",
+      "Lake Débo",
+      "Lake Kwania",
+      "Lake Xau",
+      "Lac Onangué",
+      "Kamburu Reservoir",
+      "Masinga Res.",
+      "Lac Upemba",
+      "Khashm el Girba Dam",
+      "Kainji Reservoir",
+      "Lake Kariba",
+      "Lake Nasser",
+      "Lake Volta",
+      "Lago de Cahora Bassa",
+      "Roseires Reservoir",
+      "Bloemhof Dam",
+      "Vaal Dam",
+      "Vanderkloof Dam",
+      "Gariep Dam",
+      "Lake Turkana"
+    ],
+    "sources": [
+      {
+        "file": "assets/maps/sources/ne_10m_rivers_lake_centerlines.v5.1.2.geojson.gz",
+        "sha256": "bb854a900ecbd3b408df46d5e16e3e0f974ba55993f9d8b5c26e855273c0905a",
+        "license": "Public domain",
+        "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_rivers_lake_centerlines.geojson"
+      },
+      {
+        "file": "assets/maps/sources/ne_10m_lakes.v5.1.2.geojson.gz",
+        "sha256": "2d036f53dedec578001c5c30c2959ee7d4eebc1306900fa4367c49929ec8f2d9",
+        "license": "Public domain",
+        "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_lakes.geojson"
+      }
+    ],
+    "audit": {
+      "rivers": [
+        {
+          "name": "Nile",
+          "components": 1,
+          "headwaters": 0,
+          "outlets": 2,
+          "receiver": "coast",
+          "sourceVertices": 1994,
+          "segments": 19
+        },
+        {
+          "name": "Kagera",
+          "components": 1,
+          "headwaters": 1,
+          "outlets": 1,
+          "receiver": "Lake Victoria",
+          "sourceVertices": 297,
+          "segments": 1
+        },
+        {
+          "name": "Blue Nile",
+          "components": 1,
+          "headwaters": 1,
+          "outlets": 1,
+          "receiver": "Nile",
+          "sourceVertices": 749,
+          "segments": 6
+        },
+        {
+          "name": "Atbara",
+          "components": 1,
+          "headwaters": 1,
+          "outlets": 1,
+          "receiver": "Nile",
+          "sourceVertices": 403,
+          "segments": 5
+        },
+        {
+          "name": "Congo",
+          "components": 1,
+          "headwaters": 1,
+          "outlets": 1,
+          "receiver": "coast",
+          "sourceVertices": 1120,
+          "segments": 5
+        },
+        {
+          "name": "Kasai",
+          "components": 1,
+          "headwaters": 1,
+          "outlets": 1,
+          "receiver": "Congo",
+          "sourceVertices": 507,
+          "segments": 2
+        },
+        {
+          "name": "Ubangi",
+          "components": 1,
+          "headwaters": 1,
+          "outlets": 1,
+          "receiver": "Congo",
+          "sourceVertices": 753,
+          "segments": 3
+        },
+        {
+          "name": "Niger",
+          "components": 1,
+          "headwaters": 1,
+          "outlets": 4,
+          "receiver": "coast",
+          "sourceVertices": 1825,
+          "segments": 18
+        },
+        {
+          "name": "Benue",
+          "components": 1,
+          "headwaters": 1,
+          "outlets": 1,
+          "receiver": "Niger",
+          "sourceVertices": 339,
+          "segments": 2
+        },
+        {
+          "name": "Zambezi",
+          "components": 1,
+          "headwaters": 1,
+          "outlets": 2,
+          "receiver": "coast",
+          "sourceVertices": 884,
+          "segments": 8
+        },
+        {
+          "name": "Shire",
+          "components": 1,
+          "headwaters": 0,
+          "outlets": 1,
+          "receiver": "Zambezi",
+          "sourceVertices": 144,
+          "segments": 3
+        },
+        {
+          "name": "Orange",
+          "components": 1,
+          "headwaters": 1,
+          "outlets": 1,
+          "receiver": "coast",
+          "sourceVertices": 833,
+          "segments": 7
+        },
+        {
+          "name": "Vaal",
+          "components": 1,
+          "headwaters": 1,
+          "outlets": 1,
+          "receiver": "Orange",
+          "sourceVertices": 565,
+          "segments": 6
+        },
+        {
+          "name": "Limpopo",
+          "components": 1,
+          "headwaters": 1,
+          "outlets": 1,
+          "receiver": "coast",
+          "sourceVertices": 462,
+          "segments": 2
+        },
+        {
+          "name": "Senegal",
+          "components": 1,
+          "headwaters": 1,
+          "outlets": 1,
+          "receiver": "coast",
+          "sourceVertices": 734,
+          "segments": 3
+        },
+        {
+          "name": "Volta",
+          "components": 1,
+          "headwaters": 1,
+          "outlets": 1,
+          "receiver": "coast",
+          "sourceVertices": 770,
+          "segments": 4
+        },
+        {
+          "name": "Gambia",
+          "components": 1,
+          "headwaters": 1,
+          "outlets": 1,
+          "receiver": "coast",
+          "sourceVertices": 466,
+          "segments": 2
+        },
+        {
+          "name": "Okavango",
+          "components": 1,
+          "headwaters": 1,
+          "outlets": 1,
+          "receiver": "Lake Xau",
+          "sourceVertices": 739,
+          "segments": 6
+        },
+        {
+          "name": "Chari",
+          "components": 1,
+          "headwaters": 1,
+          "outlets": 1,
+          "receiver": "Lake Chad",
+          "sourceVertices": 403,
+          "segments": 2
+        },
+        {
+          "name": "Logone",
+          "components": 1,
+          "headwaters": 1,
+          "outlets": 1,
+          "receiver": "Chari",
+          "sourceVertices": 311,
+          "segments": 2
+        },
+        {
+          "name": "Omo",
+          "components": 1,
+          "headwaters": 1,
+          "outlets": 1,
+          "receiver": "Lake Turkana",
+          "sourceVertices": 383,
+          "segments": 1
+        },
+        {
+          "name": "Jubba",
+          "components": 1,
+          "headwaters": 1,
+          "outlets": 1,
+          "receiver": "coast",
+          "sourceVertices": 638,
+          "segments": 3
+        },
+        {
+          "name": "Rufiji",
+          "components": 1,
+          "headwaters": 1,
+          "outlets": 1,
+          "receiver": "coast",
+          "sourceVertices": 160,
+          "segments": 1
+        },
+        {
+          "name": "Ruvuma",
+          "components": 1,
+          "headwaters": 1,
+          "outlets": 1,
+          "receiver": "coast",
+          "sourceVertices": 270,
+          "segments": 1
+        },
+        {
+          "name": "Tana",
+          "components": 1,
+          "headwaters": 1,
+          "outlets": 1,
+          "receiver": "coast",
+          "sourceVertices": 313,
+          "segments": 5
+        },
+        {
+          "name": "Ogooué",
+          "components": 1,
+          "headwaters": 1,
+          "outlets": 1,
+          "receiver": "coast",
+          "sourceVertices": 392,
+          "segments": 7
+        },
+        {
+          "name": "Sanaga",
+          "components": 1,
+          "headwaters": 1,
+          "outlets": 1,
+          "receiver": "coast",
+          "sourceVertices": 383,
+          "segments": 2
+        },
+        {
+          "name": "Cuanza",
+          "components": 1,
+          "headwaters": 1,
+          "outlets": 1,
+          "receiver": "coast",
+          "sourceVertices": 402,
+          "segments": 3
+        },
+        {
+          "name": "Cunene",
+          "components": 1,
+          "headwaters": 1,
+          "outlets": 1,
+          "receiver": "coast",
+          "sourceVertices": 309,
+          "segments": 3
+        },
+        {
+          "name": "Mangoky",
+          "components": 1,
+          "headwaters": 1,
+          "outlets": 1,
+          "receiver": "coast",
+          "sourceVertices": 242,
+          "segments": 2
+        },
+        {
+          "name": "Betsiboka",
+          "components": 1,
+          "headwaters": 1,
+          "outlets": 1,
+          "receiver": "coast",
+          "sourceVertices": 197,
+          "segments": 1
+        }
+      ],
+      "repairs": [
+        {
+          "river": "Tana",
+          "kind": "generalized inter-reservoir connection",
+          "from": [
+            2176.8222100000003,
+            1327.5414932125316
+          ],
+          "to": [
+            2177.4024500000005,
+            1327.6236981183183
+          ]
+        },
+        {
+          "river": "Nile",
+          "kind": "source seam",
+          "from": [
+            2136.93289,
+            1132.771051498693
+          ],
+          "to": [
+            2136.9273234297984,
+            1132.7746516809248
+          ]
+        },
+        {
+          "river": "Nile",
+          "kind": "source seam",
+          "from": [
+            2137.90538,
+            1134.1919017676912
+          ],
+          "to": [
+            2137.910907929606,
+            1134.1900285497288
+          ]
+        },
+        {
+          "river": "Nile",
+          "kind": "source seam",
+          "from": [
+            2113.65733,
+            1297.825592791259
+          ],
+          "to": [
+            2113.657708707256,
+            1297.8261605858652
+          ]
+        },
+        {
+          "river": "Nile",
+          "kind": "source seam",
+          "from": [
+            2113.6671,
+            1297.8207105023541
+          ],
+          "to": [
+            2113.667071104435,
+            1297.8206535153133
+          ]
+        },
+        {
+          "river": "Nile",
+          "kind": "source seam",
+          "from": [
+            2114.74701,
+            1295.749334629129
+          ],
+          "to": [
+            2114.7486400000003,
+            1295.746483027441
+          ]
+        },
+        {
+          "river": "Blue Nile",
+          "kind": "source seam",
+          "from": [
+            2171.13048,
+            1200.6628285795096
+          ],
+          "to": [
+            2171.130502043653,
+            1200.662827407226
+          ]
+        },
+        {
+          "river": "Blue Nile",
+          "kind": "source seam",
+          "from": [
+            2173.87218,
+            1202.9204821908006
+          ],
+          "to": [
+            2173.8721875977335,
+            1202.920480041859
+          ]
+        },
+        {
+          "river": "Atbara",
+          "kind": "source seam",
+          "from": [
+            2155.85704,
+            1158.372005083534
+          ],
+          "to": [
+            2155.823528719409,
+            1158.3920967318593
+          ]
+        },
+        {
+          "river": "Atbara",
+          "kind": "source seam",
+          "from": [
+            2155.8342500000003,
+            1158.4099789800644
+          ],
+          "to": [
+            2155.823528719409,
+            1158.3920967318593
+          ]
+        },
+        {
+          "river": "Congo",
+          "kind": "source seam",
+          "from": [
+            2058.76231,
+            1347.28770684944
+          ],
+          "to": [
+            2058.793748610027,
+            1347.2706172622252
+          ]
+        },
+        {
+          "river": "Congo",
+          "kind": "source seam",
+          "from": [
+            2058.76231,
+            1347.21278168153
+          ],
+          "to": [
+            2058.733424543193,
+            1347.2263889603805
+          ]
+        },
+        {
+          "river": "Kasai",
+          "kind": "source seam",
+          "from": [
+            1969.6623800000002,
+            1349.8532529047588
+          ],
+          "to": [
+            1969.6546832808885,
+            1349.8930705717764
+          ]
+        },
+        {
+          "river": "Kasai",
+          "kind": "source seam",
+          "from": [
+            1969.6046000000001,
+            1349.883389518765
+          ],
+          "to": [
+            1969.6010895244408,
+            1349.8717701477522
+          ]
+        },
+        {
+          "river": "Niger",
+          "kind": "source seam",
+          "from": [
+            1760.20437,
+            1165.7723788096105
+          ],
+          "to": [
+            1760.20518,
+            1165.7732178356719
+          ]
+        },
+        {
+          "river": "Niger",
+          "kind": "source seam",
+          "from": [
+            1756.96137,
+            1163.4625557467173
+          ],
+          "to": [
+            1756.96056,
+            1163.4617263821597
+          ]
+        },
+        {
+          "river": "Niger",
+          "kind": "source seam",
+          "from": [
+            1846.56668,
+            1213.2754638502352
+          ],
+          "to": [
+            1846.574486761656,
+            1213.2831601545242
+          ]
+        },
+        {
+          "river": "Niger",
+          "kind": "source seam",
+          "from": [
+            1846.5617900000002,
+            1213.2960391401166
+          ],
+          "to": [
+            1846.553726242082,
+            1213.2869260889104
+          ]
+        },
+        {
+          "river": "Niger",
+          "kind": "source seam",
+          "from": [
+            1765.43264,
+            1156.7571619535909
+          ],
+          "to": [
+            1765.4148556344142,
+            1156.7437854723532
+          ]
+        },
+        {
+          "river": "Niger",
+          "kind": "lake shore",
+          "from": [
+            1760.16694,
+            1165.46718461211
+          ],
+          "to": [
+            1760.1085611478468,
+            1165.4985606000298
+          ]
+        },
+        {
+          "river": "Niger",
+          "kind": "source seam",
+          "from": [
+            1765.33865,
+            1157.6563038066397
+          ],
+          "to": [
+            1765.337722612537,
+            1157.6505404294023
+          ]
+        },
+        {
+          "river": "Niger",
+          "kind": "lake shore",
+          "from": [
+            1757.6661200000003,
+            1166.2627950118836
+          ],
+          "to": [
+            1757.7407277377008,
+            1166.2712177253732
+          ]
+        },
+        {
+          "river": "Niger",
+          "kind": "source seam",
+          "from": [
+            1750.7781,
+            1177.1016652123953
+          ],
+          "to": [
+            1750.7797838511378,
+            1177.1335415249368
+          ]
+        },
+        {
+          "river": "Niger",
+          "kind": "source seam",
+          "from": [
+            1865.64708,
+            1264.301195288374
+          ],
+          "to": [
+            1865.5636660129148,
+            1264.2869778093036
+          ]
+        },
+        {
+          "river": "Niger",
+          "kind": "source seam",
+          "from": [
+            1865.0269600000004,
+            1265.8882470235992
+          ],
+          "to": [
+            1864.9435791368655,
+            1265.896967966728
+          ]
+        },
+        {
+          "river": "Niger",
+          "kind": "source seam",
+          "from": [
+            1862.56847,
+            1270.2134614059225
+          ],
+          "to": [
+            1862.5702532509715,
+            1270.2207691120811
+          ]
+        },
+        {
+          "river": "Zambezi",
+          "kind": "source seam",
+          "from": [
+            2127.0842500000003,
+            1476.792490018279
+          ],
+          "to": [
+            2127.08494012968,
+            1476.7932836794284
+          ]
+        },
+        {
+          "river": "Zambezi",
+          "kind": "source seam",
+          "from": [
+            2087.60671,
+            1486.5651044830815
+          ],
+          "to": [
+            2087.606332949532,
+            1486.5649296946644
+          ]
+        },
+        {
+          "river": "Zambezi",
+          "kind": "source seam",
+          "from": [
+            2157.57498,
+            1502.523911999748
+          ],
+          "to": [
+            2157.6225554077155,
+            1502.466929242988
+          ]
+        },
+        {
+          "river": "Zambezi",
+          "kind": "source seam",
+          "from": [
+            2160.72276,
+            1505.2802156992782
+          ],
+          "to": [
+            2160.7085717169257,
+            1505.3093269909596
+          ]
+        },
+        {
+          "river": "Orange",
+          "kind": "source seam",
+          "from": [
+            2073.65733,
+            1632.3438472138196
+          ],
+          "to": [
+            2073.664253096634,
+            1632.3785688599644
+          ]
+        },
+        {
+          "river": "Orange",
+          "kind": "source seam",
+          "from": [
+            2073.76475,
+            1632.3697311030628
+          ],
+          "to": [
+            2073.768403824914,
+            1632.3564567792996
+          ]
+        },
+        {
+          "river": "Vaal",
+          "kind": "source seam",
+          "from": [
+            2085.20274,
+            1596.3627059024257
+          ],
+          "to": [
+            2085.202936648476,
+            1596.3624179772996
+          ]
+        },
+        {
+          "river": "Vaal",
+          "kind": "source seam",
+          "from": [
+            2090.62266,
+            1596.8651639323602
+          ],
+          "to": [
+            2090.5611886667107,
+            1596.860403424591
+          ]
+        },
+        {
+          "river": "Vaal",
+          "kind": "source seam",
+          "from": [
+            2090.56082,
+            1596.8651639323602
+          ],
+          "to": [
+            2090.5611886667107,
+            1596.860403424591
+          ]
+        },
+        {
+          "river": "Senegal",
+          "kind": "source seam",
+          "from": [
+            1669.09801,
+            1163.561709400582
+          ],
+          "to": [
+            1669.1468300000001,
+            1163.6033706667076
+          ]
+        },
+        {
+          "river": "Senegal",
+          "kind": "source seam",
+          "from": [
+            1669.1749100000002,
+            1163.6204486662675
+          ],
+          "to": [
+            1669.1468300000001,
+            1163.6033706667076
+          ]
+        },
+        {
+          "river": "Gambia",
+          "kind": "source seam",
+          "from": [
+            1663.7676000000001,
+            1186.5673791576914
+          ],
+          "to": [
+            1663.7676000000001,
+            1186.5044560365584
+          ]
+        },
+        {
+          "river": "Okavango",
+          "kind": "source seam",
+          "from": [
+            2035.25645,
+            1517.427685552902
+          ],
+          "to": [
+            2035.28494,
+            1517.4454202901761
+          ]
+        },
+        {
+          "river": "Okavango",
+          "kind": "source seam",
+          "from": [
+            2025.22227,
+            1511.2216042406812
+          ],
+          "to": [
+            2025.2304913833334,
+            1511.2163037067294
+          ]
+        },
+        {
+          "river": "Okavango",
+          "kind": "source seam",
+          "from": [
+            2033.44493,
+            1517.8468301531652
+          ],
+          "to": [
+            2033.453295091985,
+            1517.838165691351
+          ]
+        },
+        {
+          "river": "Okavango",
+          "kind": "source seam",
+          "from": [
+            2032.72227,
+            1516.233126041642
+          ],
+          "to": [
+            2032.7865990943462,
+            1516.1466370171802
+          ]
+        },
+        {
+          "river": "Jubba",
+          "kind": "source seam",
+          "from": [
+            2193.98855,
+            1260.0042872673653
+          ],
+          "to": [
+            2193.9740171692806,
+            1260.0139104438053
+          ]
+        },
+        {
+          "river": "Jubba",
+          "kind": "source seam",
+          "from": [
+            2193.7558000000004,
+            1259.8360517863057
+          ],
+          "to": [
+            2193.7823297469918,
+            1259.815206016486
+          ]
+        },
+        {
+          "river": "Tana",
+          "kind": "source seam",
+          "from": [
+            2178.1031300000004,
+            1327.7530960508052
+          ],
+          "to": [
+            2178.1063900000004,
+            1327.7530960508052
+          ]
+        },
+        {
+          "river": "Ogooué",
+          "kind": "source seam",
+          "from": [
+            1921.5544700000003,
+            1321.0065106323534
+          ],
+          "to": [
+            1921.5650500000002,
+            1321.0317406714694
+          ]
+        },
+        {
+          "river": "Ogooué",
+          "kind": "source seam",
+          "from": [
+            1902.72146,
+            1326.0342603300373
+          ],
+          "to": [
+            1902.7211694935918,
+            1326.0339707301443
+          ]
+        },
+        {
+          "river": "Ogooué",
+          "kind": "source seam",
+          "from": [
+            1895.94249,
+            1328.7712379078473
+          ],
+          "to": [
+            1895.9484917233522,
+            1328.772621938494
+          ]
+        },
+        {
+          "river": "Nile",
+          "kind": "outlet to coast",
+          "from": [
+            2103.9852899999996,
+            994.7072058571948
+          ],
+          "to": [
+            2103.985156230352,
+            994.7073912804684
+          ]
+        },
+        {
+          "river": "Nile",
+          "kind": "outlet to coast",
+          "from": [
+            2118.4473700000003,
+            993.8016008753439
+          ],
+          "to": [
+            2118.4414069102727,
+            993.7825085266545
+          ]
+        },
+        {
+          "river": "Blue Nile",
+          "kind": "outlet to Nile",
+          "from": [
+            2124.8886199999997,
+            1162.1757577249384
+          ],
+          "to": [
+            2124.891609390011,
+            1162.1771585498057
+          ]
+        },
+        {
+          "river": "Atbara",
+          "kind": "outlet to Nile",
+          "from": [
+            2139.84793,
+            1141.2792392747078
+          ],
+          "to": [
+            2139.8255673036088,
+            1141.2819895152957
+          ]
+        },
+        {
+          "river": "Congo",
+          "kind": "outlet to coast",
+          "from": [
+            1931.84337,
+            1378.386330118035
+          ],
+          "to": [
+            1931.843,
+            1378.386
+          ]
+        },
+        {
+          "river": "Kasai",
+          "kind": "outlet to Congo",
+          "from": [
+            1961.9971799999998,
+            1351.6721764736337
+          ],
+          "to": [
+            1961.989240785555,
+            1351.6722887964604
+          ]
+        },
+        {
+          "river": "Ubangi",
+          "kind": "outlet to Congo",
+          "from": [
+            1977.49034,
+            1324.990936560118
+          ],
+          "to": [
+            1977.4993038476985,
+            1324.9992798583949
+          ]
+        },
+        {
+          "river": "Niger",
+          "kind": "outlet to coast",
+          "from": [
+            1854.9586000000002,
+            1268.29014834567
+          ],
+          "to": [
+            1854.9585093031571,
+            1268.29020427539
+          ]
+        },
+        {
+          "river": "Niger",
+          "kind": "outlet to coast",
+          "from": [
+            1867.36095,
+            1273.6468061436367
+          ],
+          "to": [
+            1867.361,
+            1273.647
+          ]
+        },
+        {
+          "river": "Niger",
+          "kind": "outlet to coast",
+          "from": [
+            1862.36339,
+            1274.747659994547
+          ],
+          "to": [
+            1862.36339,
+            1274.748
+          ]
+        },
+        {
+          "river": "Niger",
+          "kind": "outlet to coast",
+          "from": [
+            1860.55431,
+            1275.5312482075956
+          ],
+          "to": [
+            1860.5543525659582,
+            1275.5311439644329
+          ]
+        },
+        {
+          "river": "Benue",
+          "kind": "outlet to Niger",
+          "from": [
+            1867.6726300000003,
+            1241.7470772626016
+          ],
+          "to": [
+            1867.6033546908143,
+            1241.737189589136
+          ]
+        },
+        {
+          "river": "Zambezi",
+          "kind": "outlet to coast",
+          "from": [
+            2161.34369,
+            1510.0331535746361
+          ],
+          "to": [
+            2161.331,
+            1510.0331535746361
+          ]
+        },
+        {
+          "river": "Zambezi",
+          "kind": "outlet to coast",
+          "from": [
+            2164.7014400000003,
+            1507.481812053678
+          ],
+          "to": [
+            2164.732371911185,
+            1507.4795208009975
+          ]
+        },
+        {
+          "river": "Shire",
+          "kind": "outlet to Zambezi",
+          "from": [
+            2153.26182,
+            1498.6294004378888
+          ],
+          "to": [
+            2153.1529404087696,
+            1498.8051470538069
+          ]
+        },
+        {
+          "river": "Orange",
+          "kind": "outlet to coast",
+          "from": [
+            1964.8707100000004,
+            1613.3832205245799
+          ],
+          "to": [
+            1964.870703773988,
+            1613.3832118175249
+          ]
+        },
+        {
+          "river": "Vaal",
+          "kind": "outlet to Orange",
+          "from": [
+            2036.2810300000003,
+            1618.819152454782
+          ],
+          "to": [
+            2036.2832863979875,
+            1618.8279580190688
+          ]
+        },
+        {
+          "river": "Limpopo",
+          "kind": "outlet to coast",
+          "from": [
+            2135.29226,
+            1577.032483024536
+          ],
+          "to": [
+            2135.296058541237,
+            1577.0436198668478
+          ]
+        },
+        {
+          "river": "Senegal",
+          "kind": "outlet to coast",
+          "from": [
+            1634.57652,
+            1160.4018318346984
+          ],
+          "to": [
+            1634.5885579215,
+            1160.396601565357
+          ]
+        },
+        {
+          "river": "Volta",
+          "kind": "outlet to coast",
+          "from": [
+            1806.7180400000002,
+            1262.0905381942957
+          ],
+          "to": [
+            1806.7170449681937,
+            1262.1041572174197
+          ]
+        },
+        {
+          "river": "Gambia",
+          "kind": "outlet to coast",
+          "from": [
+            1646.99596,
+            1184.0028988802653
+          ],
+          "to": [
+            1646.99596,
+            1183.99
+          ]
+        },
+        {
+          "river": "Okavango",
+          "kind": "outlet to Lake Xau",
+          "from": [
+            2047.3902400000002,
+            1535.6013401958792
+          ],
+          "to": [
+            2047.3922684212478,
+            1535.6072513560378
+          ]
+        },
+        {
+          "river": "Omo",
+          "kind": "outlet to Lake Turkana",
+          "from": [
+            2160.44932,
+            1274.3375039587652
+          ],
+          "to": [
+            2160.4691186510872,
+            1274.3519940331817
+          ]
+        },
+        {
+          "river": "Jubba",
+          "kind": "outlet to coast",
+          "from": [
+            2226.3087000000005,
+            1322.2044347575472
+          ],
+          "to": [
+            2226.316011147467,
+            1322.2116286708706
+          ]
+        },
+        {
+          "river": "Rufiji",
+          "kind": "outlet to coast",
+          "from": [
+            2192.52533,
+            1398.146602945586
+          ],
+          "to": [
+            2192.526,
+            1398.147
+          ]
+        },
+        {
+          "river": "Ruvuma",
+          "kind": "outlet to coast",
+          "from": [
+            2204.36941,
+            1424.8813078876503
+          ],
+          "to": [
+            2204.3692731597994,
+            1424.880906804304
+          ]
+        },
+        {
+          "river": "Tana",
+          "kind": "outlet to coast",
+          "from": [
+            2205.1270600000003,
+            1345.014022911115
+          ],
+          "to": [
+            2205.1282227877527,
+            1345.0252061933222
+          ]
+        },
+        {
+          "river": "Ogooué",
+          "kind": "outlet to coast",
+          "from": [
+            1889.28722,
+            1329.354777170747
+          ],
+          "to": [
+            1889.2845443107926,
+            1329.3607974714635
+          ]
+        },
+        {
+          "river": "Sanaga",
+          "kind": "outlet to coast",
+          "from": [
+            1898.1959100000001,
+            1283.463725446781
+          ],
+          "to": [
+            1898.1958434321446,
+            1283.463954497467
+          ]
+        },
+        {
+          "river": "Cuanza",
+          "kind": "outlet to coast",
+          "from": [
+            1931.4348400000001,
+            1413.3255902659346
+          ],
+          "to": [
+            1931.434,
+            1413.326
+          ]
+        },
+        {
+          "river": "Cunene",
+          "kind": "outlet to coast",
+          "from": [
+            1917.66124,
+            1493.9790662220137
+          ],
+          "to": [
+            1917.6605740968237,
+            1493.9785575459764
+          ]
+        },
+        {
+          "river": "Mangoky",
+          "kind": "outlet to coast",
+          "from": [
+            2235.42247,
+            1536.1341491558046
+          ],
+          "to": [
+            2235.3897106118457,
+            1536.0997517982423
+          ]
+        },
+        {
+          "river": "Betsiboka",
+          "kind": "outlet to coast",
+          "from": [
+            2264.74132,
+            1480.6243972726365
+          ],
+          "to": [
+            2264.739670760436,
+            1480.6222532612032
+          ]
+        }
+      ],
+      "selection": "31 major rivers and connected upstream stems. Natural Earth 1:10m; not a length ranking.",
+      "notes": [
+        "Nile includes Victoria/Albert/White Nile and both Mediterranean branches; Kagera joins through Lake Victoria.",
+        "Upstream stems include Lualaba, Uele/Kibali, Bafing, Black Volta, Marico, Genale, Lom, Bamingui, Vina and Mananantanana.",
+        "Okavango includes Natural Earth’s seasonal Boteti outflow to Lake Xau; it has no ocean outlet. Lake and river extents are cartographic snapshots, not current flow conditions.",
+        "The incomplete secondary Chari floodplain distributary is excluded; the entire Chari–Bamingui main stem is retained.",
+        "Tana has one explicitly generalized 6.5 km inter-reservoir connector. All other repairs are bounded small source/coastline alignment corrections."
+      ]
+    }
   }
 }
