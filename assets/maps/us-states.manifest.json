@@ -25,7 +25,7 @@
     "arcs": 2150,
     "sharedArcs": 750,
     "vertices": 235413,
-    "svgBytes": 9431110
+    "svgBytes": 9437033
   },
   "referenceWater": {
     "sources": [
@@ -578,6 +578,36 @@
         ]
       },
       {
+        "name": "Apalachicola",
+        "ids": [
+          250
+        ],
+        "outlet": "coast",
+        "inset": "contiguous",
+        "maxSourceJoinDegrees": 0.0022394653379824683,
+        "vertices": 51,
+        "outletGap": 0.344,
+        "outletPoint": [
+          848.513,
+          550.442
+        ]
+      },
+      {
+        "name": "Chattahoochee",
+        "ids": [
+          250
+        ],
+        "outlet": "Apalachicola",
+        "inset": "contiguous",
+        "maxSourceJoinDegrees": 0.0022394653379824683,
+        "vertices": 245,
+        "outletGap": 0.041,
+        "outletPoint": [
+          847.558,
+          526.006
+        ]
+      },
+      {
         "name": "Savannah",
         "ids": [
           254
@@ -585,11 +615,41 @@
         "outlet": "coast",
         "inset": "contiguous",
         "maxSourceJoinDegrees": 0.00025835827836259175,
-        "vertices": 157,
+        "vertices": 158,
         "outletGap": 0.038,
         "outletPoint": [
           926.492,
           482.003
+        ]
+      },
+      {
+        "name": "Tugaloo",
+        "ids": [
+          252
+        ],
+        "outlet": "Savannah",
+        "inset": "contiguous",
+        "maxSourceJoinDegrees": 0.0012920607570850544,
+        "vertices": 24,
+        "outletGap": 0,
+        "outletPoint": [
+          878.45,
+          430.132
+        ]
+      },
+      {
+        "name": "Chattooga",
+        "ids": [
+          253
+        ],
+        "outlet": "Tugaloo",
+        "inset": "contiguous",
+        "maxSourceJoinDegrees": 0,
+        "vertices": 30,
+        "outletGap": 0,
+        "outletPoint": [
+          866.482,
+          423.111
         ]
       },
       {

@@ -24,6 +24,8 @@ const insidePolygon = (p, polygon) => insideRing(p, polygon[0]) && !polygon.slic
 // delta distributaries. IDs also disambiguate the Snake (mislabeled Columbia).
 // Tributaries connect to a receiving river with a verified downstream outlet.
 // Columbia's short confluence reach is stored under Snake ID 103 in Natural Earth.
+// ID 250 includes the Apalachicola below Lake Seminole; name that outlet
+// separately rather than labeling the Chattahoochee all the way to the Gulf.
 const definitions = [
   ['Mississippi', [156, 3], [-95.18, 47.216], [-89.414, 28.935]],
   ['Missouri', [8], [-111.516, 46.362], [-90.133, 38.819], 'Mississippi'],
@@ -51,7 +53,11 @@ const definitions = [
   ['Susquehanna', [439], [-74.882, 42.818], [-76.077, 39.56], 'Chesapeake Bay'],
   ['Potomac', [370], [-78.325, 39.639], [-77.068, 38.902], 'Chesapeake Bay'],
   ['Connecticut', [524], [-71.18, 45.162], [-72.379, 41.366]],
+  ['Apalachicola', [250], [-84.875885, 30.719062], [-84.973744, 29.7508]],
+  ['Chattahoochee', [250], [-83.746246, 34.715644], [-84.873931, 30.719306], 'Apalachicola'],
   ['Savannah', [254], [-82.819, 34.366], [-80.891, 32.032]],
+  ['Tugaloo', [252], [-83.35558, 34.708319], [-82.818593, 34.366034], 'Savannah'],
+  ['Chattooga', [253], [-83.120595, 35.076239], [-83.35558, 34.708319], 'Tugaloo'],
   ['Yukon', [53], [-134.916, 61.568], [-164.482, 62.745], null, 'alaska'],
   ['Kuskokwim', [234], [-154.721, 63.079], [-161.881, 60.704], 'Kuskokwim Bay', 'alaska'],
 ];

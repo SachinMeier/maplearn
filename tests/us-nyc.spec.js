@@ -82,7 +82,7 @@ test('US river overlay stays visible through zoom and passes pointer input to st
   await page.goto('/#/us-states');
   await expect(page.locator('#progress')).toHaveText('0 / 50');
   const rivers = page.locator('#map-surface [data-river]');
-  await expect(rivers).toHaveCount(29);
+  await expect(rivers).toHaveCount(33);
   const inspect = () => page.evaluate(() => {
     const svg = document.querySelector('#map-surface > svg');
     const path = svg.querySelector('[data-river="Mississippi"]');

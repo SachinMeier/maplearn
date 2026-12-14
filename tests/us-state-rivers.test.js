@@ -23,7 +23,7 @@ const inside = (p, ring) => {
 const inPolygon = (p, poly) => inside(p, poly[0]) && !poly.slice(1).some(r => inside(p, r));
 
 test('US rivers use pinned sources and one continuous main stem per river', () => {
-  assert.equal(rivers.size, 29);
+  assert.equal(rivers.size, 33);
   assert.equal(manifest.rivers.length, rivers.size);
   for (const source of manifest.sources) {
     const raw = gunzipSync(readFileSync(new URL('../' + source.file, import.meta.url)));
@@ -90,4 +90,20 @@ test('both California rivers share one water polygon through the Golden Gate to 
   const ocean = manifest.sanFranciscoBay.passages.find(p => p.name === 'Pacific Ocean').point;
   const california = rings(svg.match(/data-country="CA"[^>]*>[\s\S]*?<path class="region-fill" d="([^"]+)"/)[1]);
   assert(!california.reduce((inLand, ring) => inLand !== inside(ocean, ring), false), 'Pacific endpoint must reach open water, not an inland shoreline');
+});
+
+
+test('Georgia border rivers retain their upstream and downstream connections', () => {
+  const drainage = Object.fromEntries(manifest.rivers.map(r => [r.name, r.outlet]));
+  assert.equal(drainage.Chattahoochee, 'Apalachicola');
+  assert.equal(drainage.Apalachicola, 'coast');
+  assert.equal(drainage.Chattooga, 'Tugaloo');
+  assert.equal(drainage.Tugaloo, 'Savannah');
+  assert.equal(drainage.Savannah, 'coast');
+  for (const [tributary, parent] of [['Chattahoochee', 'Apalachicola'], ['Chattooga', 'Tugaloo'], ['Tugaloo', 'Savannah']]) {
+    // The border system must meet the beginning of its downstream main stem,
+    // not stop at a reservoir or jump to an unrelated point along the coast.
+    const mouth = rivers.get(tributary)[0].at(-1), head = rivers.get(parent)[0][0];
+    assert(Math.hypot(mouth[0] - head[0], mouth[1] - head[1]) < .1, `${tributary}: missing border-river junction`);
+  }
 });
