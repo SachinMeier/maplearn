@@ -10,7 +10,7 @@ test('Africa rivers stay visible and allow country play on desktop and mobile',a
   await page.goto('/#/africa?microstates=1');
   await expect(page.locator('#progress')).toHaveText('0 / 58');
   await expect(page.locator('[data-river]')).toHaveCount(31);
-  await expect(page.locator('[data-canal]')).toHaveCount(28);
+  await expect(page.locator('[data-canal]')).toHaveCount(11);
   await expect(page.locator('.reference-lake')).toHaveCount(30);
   const checks=await page.evaluate(()=>{
     const water=document.querySelector('.reference-water');
@@ -47,7 +47,7 @@ test('Africa rivers stay visible and allow country play on desktop and mobile',a
   await expect(page.locator('#progress')).toHaveText('1 / 58');
   if(!isMobile) {
     await page.goto('/#/africa?microstates=1');
-    await expect(page.locator('[data-canal]')).toHaveCount(28);
+    await expect(page.locator('[data-canal]')).toHaveCount(11);
     // Inspect the actual rendered SVG at a delta-scale camera position.
     await page.locator('#map-surface > svg').evaluate(svg=>svg.setAttribute('viewBox','2098 991.316397 22.5 19.810262'));
     await page.screenshot({path:testInfo.outputPath('africa-nile-delta.png'),fullPage:true});

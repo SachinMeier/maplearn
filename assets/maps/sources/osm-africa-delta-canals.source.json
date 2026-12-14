@@ -2,10 +2,13 @@
   "file": "assets/maps/sources/osm-africa-delta-canals.geojson.gz",
   "sha256": "b8e6c354e848a7cb354f4c8eaffa8bead79a3d44d49695de69cd890f4ace3ed2",
   "url": "https://download.geofabrik.de/africa/egypt-latest.osm.pbf",
-  "snapshot": { "sha256": "df715c18b16b9e8407d7379ec599e8882f59a4a2803bb93b772a29e8792f5449", "lastModified": "2026-12-14T00:08:10Z" },
+  "snapshot": {
+    "sha256": "df715c18b16b9e8407d7379ec599e8882f59a4a2803bb93b772a29e8792f5449",
+    "lastModified": "2026-12-14T00:08:10Z"
+  },
   "extraction": "ogr2ogr -f GeoJSON lines.geojson egypt-latest.osm.pbf lines -spat 29.6 29.85 32.65 31.7 -where \"waterway = 'canal' AND name IS NOT NULL\"; node scripts/extract-africa-delta-canals.mjs lines.geojson assets/maps/sources/osm-africa-delta-canals.geojson.gz",
   "attribution": "© OpenStreetMap contributors",
   "license": "ODbL 1.0",
   "licenseUrl": "https://www.openstreetmap.org/copyright",
-  "note": "28 complete OSM ways covering seven connected Nile Delta irrigation canals. No lines are clipped to the extraction box. These are canals, not additional natural Nile mouths; four northern tips distribute water into the smaller irrigation network."
+  "note": "Archived candidate source: 28 complete OSM ways covering seven Nile Delta irrigation canals, without clipping at the extraction box. The Africa renderer selects the continuous Bahr Shebin–El Baguriyah–El Quddabah route between two Rosetta connections and omits all irrigation-only dead ends."
 }

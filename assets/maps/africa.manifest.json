@@ -1041,7 +1041,7 @@
         "attribution": "© OpenStreetMap contributors",
         "license": "ODbL 1.0",
         "licenseUrl": "https://www.openstreetmap.org/copyright",
-        "note": "28 complete OSM ways covering seven connected Nile Delta irrigation canals. No lines are clipped to the extraction box. These are canals, not additional natural Nile mouths; four northern tips distribute water into the smaller irrigation network."
+        "note": "Archived candidate source: 28 complete OSM ways covering seven Nile Delta irrigation canals, without clipping at the extraction box. The Africa renderer selects the continuous Bahr Shebin–El Baguriyah–El Quddabah route between two Rosetta connections and omits all irrigation-only dead ends."
       }
     ],
     "audit": {
@@ -2303,28 +2303,14 @@
       "delta": {
         "names": [
           "Canal El-Quddabah",
-          "Tereet Al-Qased",
-          "Canal Bahr-Shebin",
           "Canal El-Baguriyah",
-          "Canal Bahr-Basandilah",
-          "El Bahr el Saidi",
-          "Canal Bahr-Hafir-Shahabuddin"
+          "Canal Bahr-Shebin"
         ],
-        "ways": 28,
+        "ways": 11,
         "connectedToNile": true,
-        "irrigationTerminals": 4,
+        "nileConnections": 2,
+        "danglingEndpoints": 0,
         "repairs": [
-          {
-            "osmWay": 208751031,
-            "from": [
-              2106.3203,
-              998.0385228812478
-            ],
-            "to": [
-              2106.310009223554,
-              998.0458671712238
-            ]
-          },
           {
             "osmWay": 700737598,
             "from": [
@@ -2343,42 +2329,12 @@
               997.0511879118417
             ],
             "to": [
-              2105.171,
-              997.0490917507807
+              2105.178890356514,
+              997.0429662177297
             ]
           }
         ],
-        "terminals": [
-          {
-            "name": "Tereet Al-Qased",
-            "point": [
-              2109.3604,
-              998.7670756225524
-            ]
-          },
-          {
-            "name": "Canal Bahr-Basandilah",
-            "point": [
-              2115.2628999999997,
-              995.125487289489
-            ]
-          },
-          {
-            "name": "Canal Bahr-Hafir-Shahabuddin",
-            "point": [
-              2113.638,
-              995.1014090414544
-            ]
-          },
-          {
-            "name": "El Bahr el Saidi",
-            "point": [
-              2107.6874000000003,
-              995.5671186079126
-            ]
-          }
-        ],
-        "note": "Seven irrigation canals connected to the Nile. Four named trunk tips continue into smaller irrigation networks, not the Mediterranean."
+        "note": "Three connected canal reaches form a continuous route between two Rosetta connections. Irrigation-only branches ending inland are omitted; no dangling endpoints are allowed."
       },
       "selection": "31 major rivers and connected upstream stems. Natural Earth 1:10m; not a length ranking.",
       "notes": [

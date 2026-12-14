@@ -81,28 +81,33 @@ test('rivers overlay borders, preserve country geometry and remain noninteractiv
   assert.equal(createHash('sha256').update(land).digest('hex'),'900250aeaa07923c890b2b0109e19b08fa5340982fa4774a0731565312464a9e');
 });
 
-test('Nile Delta canals retain every OSM way and form one network attached to the Nile', async()=>{
-  const { auditNileDelta, deltaIrrigationTerminals } = await import('../scripts/nile-delta.mjs');
+test('Nile Delta canal route reconnects to the river at both ends without inland dead ends', async()=>{
+  const { auditNileDelta, deltaLoopSources, deltaLoopJunction } = await import('../scripts/nile-delta.mjs');
   const canals=[...svg.matchAll(/data-canal="([^"]+)" data-osm-way="(\d+)"[^>]* d="([^"]+)"/g)]
     .map(m=>({name:m[1],osmWay:+m[2],line:lines(m[3])[0]}));
   const nile=rivers.find(r=>r.name==='Nile').lines;
-  const terminals=deltaIrrigationTerminals.map(([name,p])=>({name,point:project(p)}));
-  assert.equal(canals.length,28);
-  assert.equal(new Set(canals.map(c=>c.name)).size,7);
-  assert.equal(auditNileDelta(canals,nile,terminals).connectedToNile,true);
+  assert.equal(canals.length,11);
+  assert.equal(new Set(canals.map(c=>c.name)).size,3);
+  assert.equal(auditNileDelta(canals,nile).danglingEndpoints,0);
   const source=JSON.parse(gunzipSync(readFileSync(new URL('../assets/maps/sources/osm-africa-delta-canals.geojson.gz',import.meta.url))));
-  for(const f of source.features) {
+  for(const f of source.features.filter(f=>deltaLoopSources.includes(f.properties.osm_way_id))) {
     const c=canals.find(c=>c.osmWay===f.properties.osm_way_id);
     const vertices=new Set(c.line.map(p=>p.map(n=>+n.toFixed(6)).join(',')));
-    for(const p of f.geometry.coordinates) assert(vertices.has(project(p).map(n=>+n.toFixed(6)).join(',')));
+    const coordinates=f.properties.osm_way_id===700737598
+      ? f.geometry.coordinates.slice(0,f.geometry.coordinates.findIndex(p=>distance(p,deltaLoopJunction)<1e-8)+1)
+      : f.geometry.coordinates;
+    for(const p of coordinates) assert(vertices.has(project(p).map(n=>+n.toFixed(6)).join(',')));
   }
   assert(manifest.referenceWater.sources.some(s=>s.attribution==='© OpenStreetMap contributors'&&s.license==='ODbL 1.0'));
   assert(svg.includes('Nile Delta canals: © OpenStreetMap contributors'));
   assert(manifest.referenceWater.audit.delta.repairs.every(r=>distance(r.from,r.to)<.08));
   const detached=structuredClone(canals);
   detached.push({name:'fragment',line:[[2110,980],[2111,981]]});
-  assert.throws(()=>auditNileDelta(detached,nile,terminals),/Detached/);
+  assert.throws(()=>auditNileDelta(detached,nile),/Detached/);
   const broken=structuredClone(canals);
-  broken.find(c=>c.osmWay===99036636).line.splice(-10);
-  assert.throws(()=>auditNileDelta(broken,nile,terminals),/dangling endpoint/);
+  broken.find(c=>c.osmWay===98214389).line.splice(-10);
+  assert.throws(()=>auditNileDelta(broken,nile),/dangling endpoint/);
+  const deadEnd=structuredClone(canals);
+  deadEnd.push({name:'inland branch',line:[nile[0][0],project([31,31.2])]});
+  assert.throws(()=>auditNileDelta(deadEnd,nile),/dangling endpoint/);
 });
