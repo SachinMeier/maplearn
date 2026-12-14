@@ -28,7 +28,7 @@ const refreshIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10
 function render(control) {
   const { button, refreshButton, status, map, bytes, saved, updateAvailable, message } = control;
   button.disabled = refreshButton.disabled = control.busy;
-  button.textContent = saved ? 'Remove' : '↓ Download';
+  button.textContent = saved ? 'Remove' : 'Download';
   button.classList.toggle('remove-download', saved);
   button.setAttribute('aria-label', `${saved ? 'Remove offline download for' : 'Download'} ${map.name}${saved ? '' : ' for offline play'}`);
   refreshButton.hidden = !(saved && updateAvailable);
@@ -59,7 +59,7 @@ export function addDownloadControl(card, map) {
   const button = document.createElement('button');
   button.className = 'download-button';
   button.dataset.downloadMap = map.id;
-  button.textContent = '↓ Download';
+  button.textContent = 'Download';
   button.setAttribute('aria-label', `Download ${map.name} for offline play`);
   button.setAttribute('aria-describedby', status.id);
   button.disabled = true;

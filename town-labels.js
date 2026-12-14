@@ -26,7 +26,8 @@ export class TownLabels {
     svg.append(this.layer);
     const size = 12;
     const context = document.createElement('canvas').getContext('2d');
-    context.font = `600 ${size}px system-ui`;
+    this.fontFamily = getComputedStyle(svg).getPropertyValue('--map-label-font').trim() || 'system-ui,sans-serif';
+    context.font = `600 ${size}px ${this.fontFamily}`;
     const towns = [...svg.querySelectorAll('[data-country]')].map(region => {
       const circle = region.querySelector('circle.hit-area');
       return { code: region.dataset.country, name: region.getAttribute('aria-label'), region,
@@ -109,7 +110,7 @@ export class TownLabels {
       'data-label-box': [box.x, box.y, box.width, box.height].join(' ') });
     const ink = node('g');
     const text = node('text', { class: 'town-name', 'text-anchor': 'middle',
-      'font-family': 'system-ui', 'font-weight': 600, 'font-size': size, fill: '#18251c',
+      'font-family': this.fontFamily, 'font-weight': 600, 'font-size': size, fill: '#392f21',
       stroke: '#f8efd9', 'stroke-width': 3, 'stroke-linejoin': 'round', 'paint-order': 'stroke fill' });
     lines.forEach((line, index) => {
       const span = node('tspan', { x: box.x + box.width / 2, y: box.y + 2 + size * .85 + index * size * 1.15 });

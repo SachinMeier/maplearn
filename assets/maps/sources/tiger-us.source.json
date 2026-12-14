@@ -1,0 +1,41 @@
+{
+  "files": [
+    {
+      "file": "assets/maps/sources/tiger-us-states.geojson.gz",
+      "sha256": "310b1980e0c9e59037dbfedf670894b06c94f3d1ef727da9504c859d48bc1425",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/0/query?where=STATE%3C%3D%2756%27+OR+STATE%3D%2772%27&outFields=STATE%2CSTUSAB%2CNAME&outSR=4326&returnGeometry=true&maxAllowableOffset=0.0002&geometryPrecision=5&orderByFields=OBJECTID&f=geojson",
+      "paged": "resultOffset/resultRecordCount 1000",
+      "features": 52,
+      "layer": "Legal state boundaries (50 states, DC, Puerto Rico); these extend into coastal water, the Great Lakes and rivers"
+    },
+    {
+      "file": "assets/maps/sources/tiger-us-coast.geojson.gz",
+      "sha256": "3799a11953c08668f6986df1b0028c9367e3935ce2542683825b2acb6c80ee45",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Hydro/MapServer/1/query?where=MTFCC+IN+%28%27H2051%27%2C%27H2053%27%29&outFields=MTFCC%2CNAME%2CAREAWATER&outSR=4326&returnGeometry=true&maxAllowableOffset=0.0002&geometryPrecision=5&orderByFields=OBJECTID&f=geojson",
+      "paged": "resultOffset/resultRecordCount 1000",
+      "features": 9131,
+      "layer": "Areal hydrography: bays, estuaries, sounds (H2051) and ocean/sea (H2053)"
+    },
+    {
+      "file": "assets/maps/sources/tiger-us-lakes.geojson.gz",
+      "sha256": "e71de13b7aa96ebefa29b0a82f915bf185942bc778c14e9ea5454141db77fc0a",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Hydro/MapServer/1/query?where=%28MTFCC%3D%27H2030%27+AND+AREAWATER%3E20000000%29+OR+%28MTFCC%3D%27H2040%27+AND+AREAWATER%3E20000000%29&outFields=MTFCC%2CNAME%2CAREAWATER&outSR=4326&returnGeometry=true&maxAllowableOffset=0.0002&geometryPrecision=5&orderByFields=OBJECTID&f=geojson",
+      "paged": "resultOffset/resultRecordCount 1000",
+      "features": 957,
+      "layer": "Areal hydrography: lakes and reservoirs over 20 km\u00b2 (H2030, H2040), including the Great Lakes"
+    },
+    {
+      "file": "assets/maps/sources/tiger-us-rivers.geojson.gz",
+      "sha256": "f740dd881b50f6cbed7fb6d303e5113b75e29f46dccc12996014bdf25cf7753a",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Hydro/MapServer/1/query?where=MTFCC%3D%27H3010%27+AND+AREAWATER%3E500000&outFields=MTFCC%2CNAME%2CAREAWATER&outSR=4326&returnGeometry=true&maxAllowableOffset=0.0002&geometryPrecision=5&orderByFields=OBJECTID&f=geojson",
+      "paged": "resultOffset/resultRecordCount 1000",
+      "features": 7260,
+      "layer": "Areal hydrography: river polygons over 0.5 km\u00b2 (H3010)"
+    }
+  ],
+  "documentation": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb",
+  "attribution": "U.S. Census Bureau, TIGER/Line (TIGERweb, current vintage)",
+  "license": "Public domain",
+  "retrieved": "2026-12-13",
+  "note": "Server-side generalization maxAllowableOffset 0.0002\u00b0 (about 20 m). US land for the Cities map is the states minus all of this water. The sha256 values are of the uncompressed GeoJSON."
+}

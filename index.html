@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#101720">
+  <meta name="theme-color" content="#1a2420">
   <meta name="description" content="Learn the world, one place at a time.">
   <title>Maps</title>
   <link rel="canonical" href="https://maps.pirategames.org/">
@@ -23,16 +23,31 @@
   <meta name="twitter:image" content="https://maps.pirategames.org/assets/social/world.png">
   <meta name="twitter:image:alt" content="A stylized world map with tan land, bold country borders, and a dark blue ocean.">
   <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
-  <link rel="icon" href="assets/globe.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/royal/compass.svg" type="image/svg+xml">
   <link rel="icon" href="assets/favicons/icon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="assets/favicons/icon-180.png" sizes="180x180">
   <link rel="manifest" href="site.webmanifest">
+  <link rel="stylesheet" href="assets/royal/fonts/fonts.css">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="royal-atlas.css">
 </head>
 <body>
   <svg class="icon-symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
   <symbol id="icon-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M5 6.5c4 2 10 2 14 0M5 17.5c4-2 10-2 14 0"/></symbol>
   <symbol id="icon-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m16 8-2.5 5.5L8 16l2.5-5.5Z"/></symbol>
+  <symbol id="icon-atlas-compass" viewBox="0 0 32 32">
+    <g fill="none" stroke="currentColor" stroke-width=".8">
+      <circle cx="16" cy="16" r="13.3"/><circle cx="16" cy="16" r="11.6" stroke-width=".5"/>
+      <path d="M16 2.7V5M29.3 16H27M16 29.3V27M2.7 16H5M6.6 6.6L8 8M25.4 6.6L24 8M25.4 25.4L24 24M6.6 25.4L8 24"/>
+      <g transform="rotate(-8 16 16)">
+        <path d="M6.5 16L16 13.8L25.5 16L16 18.2Z" fill="#b69a61" stroke-width=".5"/>
+        <path d="M16 5L12.8 16L16 27L19.2 16Z" fill="#a98647"/>
+        <path d="M16 5L12.8 16H19.2Z" fill="#e5c98b"/>
+        <path d="M16 5V27" stroke="#f1dba6" stroke-width=".5"/>
+      </g>
+      <circle cx="16" cy="16" r="1.4" fill="#e5c98b" stroke="#806434" stroke-width=".6"/>
+    </g>
+  </symbol>
   <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
   <symbol id="icon-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4 10 14M10 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-5"/></symbol>
   <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14"/></symbol>
@@ -42,9 +57,22 @@
   <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
 </svg>
   <main id="home" class="home">
-    <header class="home-header"><svg class="brand-icon" aria-hidden="true"><use href="#icon-globe"/></svg><h1>Maps</h1></header>
+    <header class="home-header"><svg class="brand-icon" aria-hidden="true"><use href="#icon-atlas-compass"/></svg><h1>Maps</h1></header>
     <p id="offline-help" class="offline-help"></p>
-    <div id="world-options" class="region-options"></div>
+    <div id="world-options" class="region-options">
+      <div class="world-fresco" aria-hidden="true">
+        <div class="fresco-muses">
+          <svg class="held-astrolabe" viewBox="0 0 280 280" aria-hidden="true" focusable="false">
+            <defs><linearGradient id="armillary-brass" x2=".8" y2="1"><stop stop-color="#f2d296"/><stop offset=".35" stop-color="#bb8a43"/><stop offset=".65" stop-color="#e0b76b"/><stop offset="1" stop-color="#775127"/></linearGradient><radialGradient id="armillary-core" cx=".3" cy=".25"><stop stop-color="#edcf8b"/><stop offset=".6" stop-color="#b6863c"/><stop offset="1" stop-color="#6a481e"/></radialGradient><filter id="armillary-opaque-figure" filterUnits="userSpaceOnUse" x="0" y="0" width="280" height="280"><feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 255 -2"/><feMorphology operator="dilate" radius="2.5"/></filter><mask id="armillary-hand-clearance" maskUnits="userSpaceOnUse" x="0" y="0" width="280" height="280" style="mask-type:luminance"><rect width="280" height="280" fill="white"/><image href="assets/royal/muses-animation-base.png" x="-1115.1" y="-12" width="1752.2" height="896.1" filter="url(#armillary-opaque-figure)"/></mask></defs><g mask="url(#armillary-hand-clearance)">
+            <path d="M140 11V32M140 253V277" stroke="#ae803c" stroke-width="7"/><circle cx="140" cy="15" r="7" fill="url(#armillary-core)" stroke="#74502b" stroke-width="2"/>
+            <g class="astrolabe-back"></g><circle cx="140" cy="144" r="19" fill="url(#armillary-core)" stroke="#785627" stroke-width="1.5"/><g class="astrolabe-front"></g>
+            <ellipse cx="140" cy="144" rx="113" ry="116" fill="none" stroke="#6d4c25" stroke-width="7" transform="rotate(-16 140 144)"/><ellipse cx="140" cy="144" rx="113" ry="116" fill="none" stroke="url(#armillary-brass)" stroke-width="4" transform="rotate(-16 140 144)"/>
+          </g></svg>
+          <img src="assets/royal/muses-animation-base.png" alt="" decoding="async">
+        </div>
+        <div class="fresco-ship"></div>
+      </div>
+    </div>
     <section aria-labelledby="continents-title">
       <h2 id="continents-title" class="section-label">Continents</h2>
       <div id="continents-options" class="region-options"></div>
@@ -58,7 +86,7 @@
       <div id="other-options" class="region-options">
         <a class="map-download-card geolearn-card" href="https://gquiz.pirategames.org" target="_blank" rel="noopener noreferrer">
           <span class="map-card">
-            <span class="thumbnail"><svg aria-hidden="true"><use href="#icon-compass"/></svg></span>
+            <img class="thumbnail" src="assets/royal/thumbnails/geolearn.svg" alt="" loading="lazy">
             <span class="card-name">GeoLearn</span>
             <svg class="arrow" aria-hidden="true"><use href="#icon-external"/></svg>
           </span>
@@ -70,6 +98,7 @@
 
   <section id="game" class="game" aria-label="World map game" hidden>
     <div id="map-surface" class="map-surface" aria-label="Interactive map"></div>
+    <div class="atlas-frame" aria-hidden="true"><i class="atlas-corner nw"></i><i class="atlas-corner ne"></i><i class="atlas-corner se"></i><i class="atlas-corner sw"></i></div>
     <div class="game-topbar">
       <button id="country-pill" class="country-pill" title="Reveal country" aria-describedby="reveal-hint" disabled>
         <span id="country-name">Loading…</span><span id="progress" class="progress">0 / 0</span>
@@ -78,6 +107,15 @@
       <button id="menu-button" class="icon-button menu-button" aria-label="Open menu" aria-haspopup="dialog" aria-controls="menu-dialog"><svg aria-hidden="true"><use href="#icon-menu"/></svg></button>
     </div>
     <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+    <form id="city-form" class="city-form" autocomplete="off" hidden>
+      <label for="city-input" class="sr-only">City name</label>
+      <div class="city-entry">
+        <input id="city-input" type="text" placeholder="Which city is here?" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="go">
+        <button type="submit" class="button success">Guess</button>
+        <button type="button" id="city-cancel" class="icon-button" aria-label="Remove pin"><svg aria-hidden="true"><use href="#icon-close"/></svg></button>
+      </div>
+      <p id="city-error" class="city-error" role="alert"></p>
+    </form>
     <p id="map-note" class="map-note">Placeholder map</p>
     <div id="load-error" class="load-error" hidden><p>Couldn’t load the map.</p><button id="reload-button" class="button">Try again</button><a href="#/" class="button subtle">Home</a></div>
     <span id="game-announcement" class="sr-only" aria-live="polite" aria-atomic="true"></span>
@@ -89,18 +127,30 @@
     <div class="dialog-actions"><button id="without-microstates" class="button danger">No</button><button id="with-microstates" class="button success" autofocus>Yes</button></div>
   </dialog>
 
+  <dialog id="time-dialog" class="modal" aria-labelledby="time-title">
+    <button class="close-button icon-button" data-close="time-dialog" aria-label="Close"><svg aria-hidden="true"><use href="#icon-close"/></svg></button>
+    <h2 id="time-title">Cities</h2>
+    <p class="dialog-label" id="scope-label">Where</p>
+    <div class="segmented" role="radiogroup" aria-labelledby="scope-label"><button role="radio" aria-checked="true" data-scope="world">World</button><button role="radio" aria-checked="false" data-scope="us">US</button></div>
+    <p class="dialog-label">How long?</p>
+    <div class="dialog-actions time-actions"><button class="button" data-time="2">2 min</button><button class="button" data-time="5">5 min</button><button class="button success" data-time="unlimited" autofocus>Unlimited</button></div>
+  </dialog>
+
   <dialog id="menu-dialog" class="modal menu-dialog" aria-labelledby="menu-title">
     <div class="dialog-heading"><h2 id="menu-title">World</h2><button class="icon-button" data-close="menu-dialog" aria-label="Close menu"><svg aria-hidden="true"><use href="#icon-close"/></svg></button></div>
-    <div class="menu-scores"><span>✅ <span id="menu-correct">0</span></span><span>❌ <span id="menu-incorrect">0</span></span><span>🏳️ <span id="menu-reveals">0</span></span></div>
-    <nav class="menu-actions" aria-label="Game"><button id="menu-reveal">Reveal</button><button id="menu-reveal-all">Reveal all</button><a href="#/">Home</a></nav>
+    <div class="menu-scores"><span>✅ <span id="menu-correct">0</span></span><span>❌ <span id="menu-incorrect">0</span></span><span id="menu-reveals-score">🏳️ <span id="menu-reveals">0</span></span></div>
+    <nav class="menu-actions" aria-label="Game"><button id="menu-reveal">Reveal</button><button id="menu-reveal-all">Reveal all</button><button id="menu-finish" hidden>End game</button><button id="menu-restart" hidden>Restart</button><a href="#/">Home</a></nav>
   </dialog>
 
   <dialog id="complete-dialog" class="modal complete-dialog" aria-labelledby="complete-title">
     <button id="complete-close" class="close-button icon-button" aria-label="Close completion"><svg aria-hidden="true"><use href="#icon-close"/></svg></button>
     <div class="completion-icon" aria-hidden="true">✓</div><h2 id="complete-title">Congratulations</h2>
-    <dl class="final-scores"><div><dt>✅ Correct</dt><dd id="final-correct">0</dd></div><div><dt>❌ Incorrect</dt><dd id="final-incorrect">0</dd></div><div><dt>🏳️ Reveals</dt><dd id="final-reveals">0</dd></div></dl>
+    <dl id="final-country-scores" class="final-scores"><div><dt>✅ Correct</dt><dd id="final-correct">0</dd></div><div><dt>❌ Incorrect</dt><dd id="final-incorrect">0</dd></div><div><dt>🏳️ Reveals</dt><dd id="final-reveals">0</dd></div></dl>
+    <dl id="final-city-scores" class="final-scores" hidden><div class="final-score"><dt>🏆 Score</dt><dd id="final-score">0</dd></div><div><dt>📍 Cities found</dt><dd id="final-found">0</dd></div><div><dt>✏️ Guesses</dt><dd id="final-guesses">0</dd></div><div><dt>🎯 Average distance, found</dt><dd id="final-found-distance">—</dd></div><div><dt>📏 Average distance, all guesses</dt><dd id="final-average">—</dd></div></dl>
     <div class="dialog-actions"><a href="#/" class="button subtle">Home</a><button id="retry-button" class="button success" autofocus>Retry</button></div>
   </dialog>
   <script type="module" src="app.js"></script>
+  <script type="module" src="royal-motion.js"></script>
+  <script type="module" src="royal-controls.js"></script>
 </body>
 </html>

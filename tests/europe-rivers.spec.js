@@ -18,7 +18,7 @@ test('European Rivers appears under Other and countries are noninteractive conte
     };
   });
   expect(styles.context).toBe(true);
-  expect(styles.visible).toBe('rgb(20, 123, 182)');
+  expect(styles.visible).toBe('rgb(66, 104, 91)');
   expect(styles.hitWidth).toBeGreaterThan(styles.lineWidth);
   await page.screenshot({ path: testInfo.outputPath('europe-rivers.png') });
 });

@@ -25,6 +25,16 @@ test('each map downloads separately and survives a new offline tab with playable
   await offline.goto('/');
   for (const map of maps) {
     await expect(status(offline, map.id)).toHaveText('Saved');
+    if (map.mode === 'cities') {
+      // Pin the middle of the view (keyboard) and name any city: the roster loads offline.
+      await offline.goto(`/#/${map.id}?time=unlimited`);
+      await expect(offline.locator('#progress')).toHaveText('0 found', { timeout: 20000 });
+      await offline.locator('#map-surface > svg').press('Enter');
+      await offline.locator('#city-input').fill('Tokyo');
+      await offline.locator('#city-input').press('Enter');
+      await expect(offline.locator('#city-form')).toBeHidden();
+      continue;
+    }
     await offline.goto(`/#/${map.id}?microstates=1`);
     await expect(offline.locator('#country-name')).not.toHaveText('Loading…', { timeout: 20000 });
     await expect(offline.locator('#load-error')).toBeHidden();
@@ -44,7 +54,7 @@ test('each map downloads separately and survives a new offline tab with playable
   await download(offline, 'nyc-manhattan').click();
   await expect(status(offline, 'nyc-manhattan')).not.toContainText('Saved');
   await offline.reload();
-  await expect(download(offline, 'nyc-manhattan')).toHaveText('↓ Download');
+  await expect(download(offline, 'nyc-manhattan')).toHaveText('Download');
   await expect(status(offline, 'nyc-brooklyn')).toHaveText('Saved');
   await offline.goto('/#/nyc-manhattan');
   await expect(offline.locator('#load-error')).toBeVisible();
@@ -166,7 +176,14 @@ test('version checks offer explicit refresh, validate all files, and preserve sa
     const card = page.locator(`#${id}-button`).locator('..');
     await card.hover();
     await card.screenshot({ path: testInfo.outputPath('refresh-card.png') });
-    expect(await card.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+    // The decorative frame extends into the border; controls must stay within the card.
+    expect(await card.evaluate(el => {
+      const frame = el.getBoundingClientRect();
+      return [...el.querySelectorAll('.download-actions button:not([hidden]), .download-status')].every(control => {
+        const box = control.getBoundingClientRect();
+        return box.left >= frame.left && box.right <= frame.right && box.bottom <= frame.bottom;
+      });
+    })).toBe(true);
     expect(requests.filter(path => original.files.includes(path))).toEqual([]);
     await expect(status(page, id)).toHaveText('Saved');
     // Both a network failure and a successful response with wrong bytes retain v1.
@@ -207,7 +224,7 @@ test('version checks offer explicit refresh, validate all files, and preserve sa
     // Changes while the interface update waits survive its eventual activation.
     await page.locator('#nyc-brooklyn-button').hover();
     await download(page, 'nyc-brooklyn').click();
-    await expect(download(page, 'nyc-brooklyn')).toHaveText('↓ Download');
+    await expect(download(page, 'nyc-brooklyn')).toHaveText('Download');
     await download(page, 'nyc-queens').click();
     await expect(status(page, 'nyc-queens')).toHaveText('Saved');
     await page.close();
@@ -215,7 +232,7 @@ test('version checks offer explicit refresh, validate all files, and preserve sa
     const reopened = await context.newPage();
     await reopened.goto(base);
     await expect(status(reopened, id)).toHaveText('Saved');
-    await expect(download(reopened, 'nyc-brooklyn')).toHaveText('↓ Download');
+    await expect(download(reopened, 'nyc-brooklyn')).toHaveText('Download');
     await expect(status(reopened, 'nyc-queens')).toHaveText('Saved');
     await expect(reopened.locator(`[data-refresh-map="${id}"]`)).toBeHidden();
     await reopened.goto(`${base}#/${id}`);
@@ -242,6 +259,6 @@ test('Saved is prominent; Remove appears on hover, keyboard focus, and touch', a
     await download(page, id).focus();
   }
   await expect(download(page, id)).toHaveCSS('opacity', '1');
-  await expect(download(page, id)).toHaveCSS('color', 'rgb(255, 157, 165)');
-  await expect(download(page, id)).toHaveCSS('border-top-color', 'rgb(175, 89, 99)');
+  await expect(download(page, id)).toHaveCSS('color', 'rgb(132, 77, 57)');
+  await expect(download(page, id)).toHaveCSS('border-top-color', 'rgb(162, 118, 85)');
 });

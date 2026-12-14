@@ -36,8 +36,10 @@ test('Alaska in the repeated world is clickable and shares solved state', async 
   }, project([-160, 65]));
   expect(point.code).toBe('US');
   if (!isMobile) {
+    // The hover highlight copies the source region's shapes one world east.
     await page.mouse.move(point.x, point.y);
-    await expect(page.locator('[data-country="US"]')).toHaveClass(/wrap-hover/);
+    await expect(page.locator('.hover-highlight g')).toHaveAttribute('transform', 'translate(3600 0)');
+    await expect(page.locator('.hover-highlight path').first()).toBeAttached();
   }
   if (isMobile) await page.touchscreen.tap(point.x, point.y);
   else await page.mouse.click(point.x, point.y);
@@ -116,15 +118,16 @@ test('southern pan limit keeps Antarctica against the screen bottom through zoom
   await start(page, null);
   const svg = page.locator('#map-surface > svg');
   const bottom = () => svg.evaluate(el => el.viewBox.baseVal.y + el.viewBox.baseVal.height);
-  const panSouth = () => svg.evaluate(el => {
-    for (let i = 0; i < 200; i++) el.dispatchEvent(new KeyboardEvent('keydown', { key: 's', bubbles: true }));
-  });
+  // Hold S (smooth panning) until the view stops at the southern limit.
+  const panSouth = async () => {
+    await svg.evaluate(el => el.dispatchEvent(new KeyboardEvent('keydown', { key: 's', bubbles: true })));
+    await expect.poll(bottom, { timeout: 10000 }).toBeCloseTo(worldHeight, 2);
+    await svg.evaluate(() => document.dispatchEvent(new KeyboardEvent('keyup', { key: 's', bubbles: true })));
+  };
   await panSouth();
-  expect(await bottom()).toBeCloseTo(worldHeight, 2);
   await svg.dispatchEvent('keydown', { key: '+' });
   await svg.dispatchEvent('keydown', { key: '+' });
   await panSouth();
-  expect(await bottom()).toBeCloseTo(worldHeight, 2);
   if (!isMobile) {
     const rect = await svg.boundingBox();
     const x = rect.x + rect.width / 2, y = rect.y + rect.height / 2;

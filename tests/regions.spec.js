@@ -60,7 +60,7 @@ for (const map of continentMaps) test(`${map.name}: home option, every native hi
   await page.getByRole('button', { name: 'Open menu' }).click();
   await expect(page.locator('#menu-title')).toHaveText(map.name);
   await page.reload();
-  await expect(page.locator('#progress')).toHaveText(`0 / ${total}`);
+  await expect(page.locator('#progress')).toHaveText(`2 / ${total}`);
   await page.goto(`/#/${map.id}?microstates=0`);
   const filtered = Object.values(manifest.countries).filter(c => !c.microstate);
   await expect(page.locator('#progress')).toHaveText(`0 / ${filtered.length}`);
@@ -114,12 +114,12 @@ test('finite maps stop at every edge, reverse drags immediately, and center when
   await svg.focus();
   for (let i = 0; i < 5; i++) await page.keyboard.press('+');
   const [x, y, width, height] = manifests.oceania.viewBox;
+  // Holding a pan key glides until the map edge, then stops there.
   for (const [key, axis, edge] of [['a', 'x', x], ['d', 'x', x + width], ['w', 'y', y], ['s', 'y', y + height]]) {
-    await svg.evaluate((el, key) => {
-      for (let i = 0; i < 150; i++) el.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }));
-    }, key);
-    const b = await view();
-    expect(key === 'd' ? b.x + b.width : key === 's' ? b.y + b.height : b[axis]).toBeCloseTo(edge, 2);
+    await page.keyboard.down(key);
+    await expect.poll(async () => { const b = await view(); return key === 'd' ? b.x + b.width : key === 's' ? b.y + b.height : b[axis]; },
+      { timeout: 10000 }).toBeCloseTo(edge, 2);
+    await page.keyboard.up(key);
   }
   const size = page.viewportSize();
   await page.mouse.move(size.width / 2, size.height / 2); await page.mouse.down();
@@ -160,4 +160,32 @@ test('regional completion retries the same map, and switching maps keeps separat
   await expect(page.locator('[data-country="VA"]')).toHaveCount(1);
   await page.evaluate(() => { location.hash = '/oceania?microstates=1'; });
   await expect(page.locator('#progress')).toHaveText('0 / 2');
+});
+
+test('holding W, A, S or D pans smoothly and stops on release', async ({ page }) => {
+  await page.goto('/#/world?microstates=1');
+  await expect(page.locator('#country-name')).not.toHaveText('Loading…');
+  const svg = page.locator('#map-surface > svg');
+  await svg.focus();
+  for (let i = 0; i < 3; i++) await page.keyboard.press('+');
+  const x = () => svg.evaluate(el => el.viewBox.baseVal.x);
+  const y = () => svg.evaluate(el => el.viewBox.baseVal.y);
+  const start = await x();
+  await page.keyboard.down('d');
+  // Many small per-frame moves, not one repeat-rate step.
+  const samples = [];
+  for (let i = 0; i < 6; i++) { await page.waitForTimeout(60); samples.push(await x()); }
+  await page.keyboard.up('d');
+  const steps = samples.map((v, i) => v - (i ? samples[i - 1] : start));
+  expect(steps.every(step => step > 0)).toBe(true);
+  const stopped = await x();
+  await page.waitForTimeout(150);
+  expect(await x()).toBe(stopped);
+  // Two keys together move diagonally.
+  const [x0, y0] = [await x(), await y()];
+  await page.keyboard.down('a'); await page.keyboard.down('w');
+  await page.waitForTimeout(250);
+  await page.keyboard.up('a'); await page.keyboard.up('w');
+  expect(await x()).toBeLessThan(x0);
+  expect(await y()).toBeLessThan(y0);
 });

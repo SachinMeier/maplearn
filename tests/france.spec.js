@@ -82,8 +82,8 @@ for (const map of maps.filter(m => m.id === 'french-departments')) {
     await page.locator('#menu-button').click();
     await expect(page.locator('#map-credit')).toHaveCount(0);
     await page.reload();
-    await expect(page.locator('#progress')).toHaveText(`0 / ${total}`);
-    await expect(page.locator('#menu-incorrect')).toHaveText('0');
+    await expect(page.locator('#progress')).toHaveText(`2 / ${total}`);
+    await expect(page.locator('#menu-incorrect')).toHaveText('1');
     expect(errors).toEqual([]);
   });
 }

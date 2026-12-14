@@ -36,7 +36,8 @@ export class RegionTitles {
     this.link = this.overlay.querySelector('path');
     this.dot = this.overlay.querySelector('circle');
     this.context = document.createElement('canvas').getContext('2d');
-    this.context.font = `600 ${18 * unit}px system-ui`;
+    this.fontFamily = getComputedStyle(svg).getPropertyValue('--map-label-font').trim() || 'system-ui,sans-serif';
+    this.context.font = `600 ${18 * unit}px ${this.fontFamily}`;
     this.abort = new AbortController();
     const listen = (type, fn) => svg.addEventListener(type, fn, { signal: this.abort.signal });
     const codeAt = element => element?.closest('[data-country], [data-wrap-country]')?.dataset;
@@ -77,7 +78,7 @@ export class RegionTitles {
     // Inline paint/font properties also survive SVG <use> shadow trees in the
     // neighboring world copies (ancestor-based CSS does not always cross them).
     const solvedColor = region.element.classList.contains('solved') && region.element.dataset.solvedTitleColor;
-    text.style.cssText = `font-family:system-ui,sans-serif;font-weight:600;text-anchor:middle;stroke:none;fill:${solvedColor || (this.svg.classList.contains('water-map') ? '#fff' : '#172a2f')}`;
+    text.style.cssText = `font-family:${this.fontFamily};font-weight:600;text-anchor:middle;stroke:none;fill:${solvedColor || (this.svg.classList.contains('water-map') ? '#fff' : '#392f21')}`;
     lines.forEach((line, i) => {
       const span = node('tspan', { x: 0, y: (i - (lines.length - 1) / 2) * 18 * 1.15 + 18 * .34 });
       span.textContent = line;

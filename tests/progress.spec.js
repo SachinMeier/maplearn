@@ -61,8 +61,10 @@ test('maps and microstate options retain separate rounds when revisited', async 
   await expect(page.locator('#progress')).toHaveText('0 / 50');
   await (await target(page)).press('Enter');
   const stateNext = await page.locator('#country-name').textContent();
+  // Going home discards only the round being left.
   await page.goto('/#/');
   await expect(page.locator('#home')).toBeVisible();
+  expect(await page.evaluate(() => localStorage.getItem('maplearn.progress.us-states.microstates-0'))).toBeNull();
   await page.goto('/#/world?microstates=1');
   await expect(page.locator('#progress')).toHaveText('1 / 4');
   await expect(page.locator('#country-name')).toHaveText(next);
@@ -72,10 +74,44 @@ test('maps and microstate options retain separate rounds when revisited', async 
   await expect(page.locator('#progress')).toHaveText('1 / 3');
   await expect(page.locator('#country-name')).toHaveText(filteredNext);
   await expect(page.locator('#menu-reveals')).toHaveText('1');
-  // Maps without microstates share their round regardless of that preference.
   await page.goto('/#/us-states?microstates=1');
-  await expect(page.locator('#progress')).toHaveText('1 / 50');
-  await expect(page.locator('#country-name')).toHaveText(stateNext);
+  await expect(page.locator('#progress')).toHaveText('0 / 50');
+  await expect(page.locator('#country-name')).not.toHaveText(stateNext);
+});
+
+test('the Home link discards the round being played', async ({ page }) => {
+  await page.goto('/#/world?microstates=1');
+  await expect(page.locator('#progress')).toHaveText('0 / 4');
+  await (await target(page)).press('Enter');
+  await expect(page.locator('#progress')).toHaveText('1 / 4');
+  expect(await page.evaluate(key => localStorage.getItem(key), key)).not.toBeNull();
+  await page.getByRole('button', { name: 'Open menu' }).click();
+  await page.getByRole('link', { name: 'Home', exact: true }).click();
+  await expect(page.locator('#home')).toBeVisible();
+  expect(await page.evaluate(key => localStorage.getItem(key), key)).toBeNull();
+  await page.goto('/#/world?microstates=1');
+  await expect(page.locator('#progress')).toHaveText('0 / 4');
+});
+
+test('a finished round is discarded and a stale finished save starts fresh', async ({ page }) => {
+  await page.goto('/#/world?microstates=1');
+  await expect(page.locator('#progress')).toHaveText('0 / 4');
+  const snapshot = await page.evaluate(key => localStorage.getItem(key), key);
+  await page.getByRole('button', { name: 'Open menu' }).click();
+  await page.getByRole('button', { name: 'Reveal all', exact: true }).click();
+  await expect(page.locator('#complete-dialog')).toBeVisible();
+  expect(await page.evaluate(key => localStorage.getItem(key), key)).toBeNull();
+  await page.reload();
+  await expect(page.locator('#progress')).toHaveText('0 / 4');
+  await expect(page.locator('#complete-dialog')).not.toBeVisible();
+  // A completed save written by an older version.
+  const state = JSON.parse(snapshot);
+  state.completed = state.queue.map(code => [code, 'revealed']);
+  state.reveals = state.queue.length;
+  await page.evaluate(([key, state]) => localStorage.setItem(key, JSON.stringify(state)), [key, state]);
+  await page.reload();
+  await expect(page.locator('#progress')).toHaveText('0 / 4');
+  await expect(page.locator('#complete-dialog')).not.toBeVisible();
 });
 
 test('damaged saves start fresh and unavailable storage does not prevent play', async ({ page }) => {

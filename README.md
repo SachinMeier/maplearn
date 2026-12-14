@@ -1,5 +1,7 @@
 # Maps
 
+The Royal Atlas styling, animation, asset-generation and local preview instructions are in [ROYAL-PREVIEW.md](ROYAL-PREVIEW.md).
+
 A static geography game. No runtime dependencies or backend. The optional build
 checks JavaScript syntax and copies the static site into `dist/` for deployment.
 
@@ -32,6 +34,49 @@ icons. Browser-based artwork/icon regeneration is disabled after removing
 Playwright; the generator source and checked-in artwork are retained.
 The ordinary build copies the generated assets without launching a browser.
 Icons and the web manifest are included in the offline interface cache.
+
+## Cities
+
+**Cities** (under Other) is played differently from the region maps. Choose
+**World** or **US**, then **2 min**, **5 min** or **Unlimited**. Tap the map where
+a city is and type its name. A guess within 100 miles counts: the real location
+(green) and your pin (red) stay on the map, joined by a dashed line. Farther
+guesses show the distance and fade away. Each city gets one guess per round:
+found or missed, it cannot be guessed again. Unknown names and repeats keep the
+pin so the name can be corrected. The last 30 seconds of a timed round show in
+red. **End game** in the menu finishes early, and **Restart** appears there once
+a round is over. On desktop the pointer is a pushpin that presses into the map.
+
+The results show a score, cities found, guesses, and two average distances
+(found cities, and all scored guesses). The score is (found − failed guesses) ×
+((100 − average found distance) ÷ 25): failed guesses cancel finds, and
+precision scales the result slightly (×4 for pinpoint finds, ×0 at 100 miles).
+With nothing found the score is 0. Direct links use
+`#/cities?scope=world|us&time=2|5|unlimited`. Rounds are not saved between visits.
+
+**World** has 15,000 cities outside the United States and Puerto Rico (shown
+muted): every sovereign capital plus the most populous other cities, from
+GeoNames (CC BY 4.0; credited on the map). **US** has every GeoNames place over
+15,000 people in the 50 states, Washington DC and Puerto Rico (about 3,100), on
+an Albers map with Alaska, Hawaii and Puerto Rico insets. Names match regardless
+of case, accents, punctuation and spacing, and include common alternates
+(Bombay, Peking, Kiev); when a name repeats, the namesake nearest the pin counts.
+
+The World map reuses the World map's land and coastlines, with faint borders and
+Natural Earth's major rivers (scale rank ≤ 5) and lakes (≤ 4). The US map is
+built from detailed U.S. Census TIGER state boundaries minus TIGER water (every
+bay, sound and ocean polygon, lakes and reservoirs over 20 km², rivers over
+0.5 km²), simplified to about 50 m (Alaska about 200 m). So Manhattan is an
+island and the Hudson, Delaware, Potomac and the Sacramento–San Joaquin Delta
+are open water to the sea. Sea coasts are dark; lake and river shores are light.
+River lines are Natural Earth (scale rank ≤ 7), and every river system is
+checked to reach the sea, a lake, a wide river or a border. Each layer is split
+into tiles so the maps pan smoothly. Regenerate offline with
+`npm run maps:cities` after `npm run maps:generate`; pinned snapshots and
+checksums are in `assets/maps/sources/geonames-cities.source.json`,
+`tiger-us.source.json` and `tiger-nyc-harbor-water.source.json`.
+
+On every map, holding **W A S D** pans smoothly until released.
 
 ## Offline map downloads
 
@@ -266,7 +311,7 @@ The original tile fixture remains available through `npm run placeholder`; the g
 - Click the country pill or choose **Reveal** in the menu to fill and center the current country. Reveals count separately from correct guesses.
 - Drag to pan; pinch or wheel to zoom. World wraps continuously east/west; continent maps stop at their frame. **Reset Zoom** in the menu restores the starting view. Drags, pinches, and canceled touches do not submit guesses. World reveals and keyboard focus move to the nearest repeated position.
 - Keyboard: WASD to pan (works without focusing the map), or arrow keys while the map has focus. Tab to regions, Enter/Space to guess, +/− to zoom, 0 to fit. Focusing a region brings it into view. Dialogs contain focus; Escape closes setup and menu. WASD shortcuts pause while typing or using a dialog.
-- Retry on the completion screen starts a fresh shuffled game with the same filter. Progress saves automatically in browser local storage after every guess or reveal. Reloading or returning to a map restores its country order, next target, solved/revealed regions and labels, and all three score counts. Each map and microstate option keeps a separate round; completed rounds are saved too. Saves stay in this browser and are lost if site data is cleared. If storage is unavailable or a save no longer matches the playable roster, the game starts a fresh round. The filter preference also persists when browser storage is available.
+- Retry on the completion screen starts a fresh shuffled game with the same filter. Progress saves automatically in browser local storage after every guess or reveal. Reloading, or switching directly to another map and back, restores its country order, next target, solved/revealed regions and labels, and all three score counts. Each map and microstate option keeps a separate round. Going Home discards the current map's round, and a completed round is not kept: reopening that map starts fresh. Saves stay in this browser and are lost if site data is cleared. If storage is unavailable or a save no longer matches the playable roster, the game starts a fresh round. The filter preference also persists when browser storage is available.
 
 ## Verify
 

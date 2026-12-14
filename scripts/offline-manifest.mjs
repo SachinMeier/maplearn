@@ -5,10 +5,11 @@ import { maps } from '../maps.js';
 export async function writeOfflineManifest(root) {
   const scripts = (await readdir(root)).filter(name => name.endsWith('.js') &&
     !['sw.js', 'offline-manifest.js'].includes(name) && !name.endsWith('.config.js')).sort();
-  const shell = ['index.html', 'styles.css', ...scripts, 'assets/icons.svg', 'assets/globe.svg',
+  const royal = ['royal-atlas.css', 'assets/royal/placard.svg', 'assets/royal/compass.svg', 'assets/royal/corner.svg', 'assets/royal/carrack.png', 'assets/royal/carrack-ship.png', 'assets/royal/carrack-seascape.png', 'assets/royal/carrack-rigging.png', 'assets/royal/carrack-foreground.png', 'assets/royal/carrack-distant.png', 'assets/royal/carrack-window.svg', 'assets/vendor/three/three.module.js', 'assets/vendor/three/three.core.js', 'assets/royal/muses.png', 'assets/royal/muses-animation-base.png', 'assets/royal/fresco-ground.svg', 'assets/royal/home-flourish.svg', 'assets/royal/frontispiece.svg', 'assets/royal/thumbnails/geolearn.svg', ...((await readdir(new URL('assets/royal/fonts/', root))).map(name => `assets/royal/fonts/${name}`))];
+  const shell = ['index.html', 'styles.css', ...royal, ...scripts, 'assets/icons.svg', 'assets/globe.svg',
     'favicon.ico', 'site.webmanifest',
     ...[16, 32, 48, 180, 192, 512].map(size => `assets/favicons/icon-${size}.png`),
-    ...maps.map(map => `assets/maps/${map.id}.thumbnail.svg`)];
+    ...maps.map(map => `assets/royal/thumbnails/${map.id}.svg`)];
   const hash = async files => {
     const digest = createHash('sha256');
     for (const path of files) digest.update(path).update(await readFile(new URL(path, root)));
@@ -16,7 +17,7 @@ export async function writeOfflineManifest(root) {
   };
   const catalog = [];
   for (const map of maps) {
-    const files = [map.svg, map.countries, map.svg.replace('.svg', '.manifest.json')]
+    const files = [map.svg, map.countries, map.svg.replace('.svg', '.manifest.json'), ...(map.extraFiles ?? [])]
       .map(path => path.replace(/^\.\//, ''));
     let bytes = 0;
     const fileHashes = {};

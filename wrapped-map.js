@@ -49,15 +49,7 @@ export class WrappedMap {
     return node && this.svg.contains(node)
       ? this.regions.get(node.dataset.wrapCountry ?? node.dataset.country) : null;
   }
-  hover(element) {
-    const region = this.region(element);
-    if (region === this.hovered) return;
-    this.hovered?.classList.remove('wrap-hover');
-    this.hovered = region;
-    region?.classList.add('wrap-hover');
-  }
   destroy() {
-    this.hover(null);
     this.copies.forEach(group => group.remove());
     this.base.replaceWith(...this.base.childNodes);
   }
