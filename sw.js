@@ -119,7 +119,7 @@ self.addEventListener('install', event => {
     const shell = await caches.open(shellName);
     await shell.addAll(catalog.shell.map(path => new Request(absolute(path), { cache: 'reload' })));
   })());
-  // Interface updates take over after existing tabs close. Maps refresh on request.
+  // Interface updates take over after existing tabs close, or when the user asks. Maps refresh on request.
 });
 
 self.addEventListener('activate', event => {
@@ -171,6 +171,7 @@ self.addEventListener('fetch', event => {
 });
 
 self.addEventListener('message', event => {
+  if (event.data?.action === 'activate') { event.waitUntil(self.skipWaiting()); return; }
   const port = event.ports[0];
   if (!port) return;
   const reply = data => port.postMessage(data);
