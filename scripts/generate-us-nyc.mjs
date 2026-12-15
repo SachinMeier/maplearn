@@ -119,7 +119,7 @@ async function emit({ id, title, features, source, viewBox, projection, note, su
     let ps = topo.arcs[ref < 0 ? ~ref : ref];
     if (preview && ps.length > 8) {
       const step = Math.ceil(ps.length / 24);
-      ps = ps.filter((_, j) => j % step === 0 || j === ps.length - 1);
+      ps = ps.filter((_, j) => j % step === 0 || j === ps.length - 1 || riverOverlay?.vertices.has(ps[j]));
     }
     if (ref < 0) ps = [...ps].reverse();
     return i ? ps.slice(1) : ps;
@@ -163,7 +163,7 @@ async function emit({ id, title, features, source, viewBox, projection, note, su
   const riverOverlay = riverProjectors && await usStateRivers(riverProjectors, {
     contiguous: owners.flatMap((o, i) => o.size === 1 && !o.has('AK') && !o.has('HI') ? [topo.arcs[i]] : []),
     alaska: owners.flatMap((o, i) => o.size === 1 && o.has('AK') ? [topo.arcs[i]] : []),
-  });
+  }, new Map([...borders].map(([key, ids]) => [key, ids.map(i => topo.arcs[i])])));
   if (riverOverlay) parts.push(riverOverlay.svg);
   parts.push('</svg>\n');
   const svg = parts.join('\n');

@@ -107,3 +107,46 @@ test('Georgia border rivers retain their upstream and downstream connections', (
     assert(Math.hypot(mouth[0] - head[0], mouth[1] - head[1]) < .1, `${tributary}: missing border-river junction`);
   }
 });
+
+test('border rivers share detailed Census edges across the states they follow', () => {
+  // Count exact segments in either direction, allowing for confluence insertions.
+  const edge = (a, b) => [a, b].sort().join(' ');
+  const borders = new Map();
+  for (const [, owners, d] of svg.matchAll(/data-border-owners="([^"]+)" d="([^"]+)"/g)) {
+    if (!owners.includes(' ') && !['AZ', 'TX'].includes(owners)) continue;
+    for (const line of rings(d)) for (let i = 1; i < line.length; i++) {
+      borders.set(edge(line[i - 1], line[i]), owners);
+    }
+  }
+  const minimum = {
+    Mississippi: { 'MN WI': 390, 'IA WI': 260, 'IA IL': 550, 'IL MO': 840, 'KY MO': 160,
+      'MO TN': 150, 'AR TN': 380, 'AR MS': 720, 'LA MS': 700 },
+    Missouri: { 'NE SD': 360, 'IA NE': 620, 'MO NE': 200, 'KS MO': 360 },
+    Ohio: { 'OH WV': 860, 'KY OH': 460, 'IN KY': 870, 'IL KY': 300 },
+    Tennessee: { 'AL MS': 14 }, Red: { 'OK TX': 1780, 'AR TX': 250 },
+    Colorado: { 'AZ NV': 280, 'AZ CA': 620, AZ: 95 }, Columbia: { 'OR WA': 280 },
+    Snake: { 'ID OR': 560, 'ID WA': 115 }, 'Rio Grande': { 'NM TX': 120, TX: 5300 },
+    Delaware: { 'NY PA': 350, 'NJ PA': 510 }, Potomac: { 'MD WV': 275, 'MD VA': 175 },
+    Connecticut: { 'NH VT': 1030 }, Chattahoochee: { 'AL GA': 570, 'FL GA': 75 },
+    Chattooga: { 'GA SC': 175 }, Tugaloo: { 'GA SC': 175 }, Savannah: { 'GA SC': 1180 },
+  };
+  for (const [name, expected] of Object.entries(minimum)) {
+    const [line] = rivers.get(name);
+    const counts = {};
+    for (let i = 1; i < line.length; i++) {
+      const owner = borders.get(edge(line[i - 1], line[i]));
+      if (owner) counts[owner] = (counts[owner] ?? 0) + 1;
+    }
+    for (const [owner, count] of Object.entries(expected)) {
+      assert(counts[owner] >= count, `${name} lost detail on ${owner}`);
+    }
+  }
+});
+
+test('Mississippi outflow and Red meet at the head of the Atchafalaya', () => {
+  const [channel] = rings(svg.match(/data-channel="Old River Outflow Channel" d="([^"]+)"/)[1]);
+  assert.deepEqual(channel, manifest.channel.points);
+  assert(rivers.get('Mississippi')[0].some(p => String(p) === String(channel[0])));
+  assert.deepEqual(channel.at(-1), rivers.get('Red')[0].at(-1));
+  assert.deepEqual(channel.at(-1), rivers.get('Atchafalaya')[0][0]);
+});
