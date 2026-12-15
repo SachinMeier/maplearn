@@ -126,7 +126,7 @@ h1 { font-size: 34px; font-weight: 620; letter-spacing: -1px; margin: 0; }
 
 .offline-help { color: var(--muted); font-size: 13px; line-height: 1.5; margin: -24px 0 24px; }
 .offline-help:empty { display: none; }
-.app-update-button { margin-left: 6px; border-color: currentColor; }
+.offline-help .app-update-button { min-height: 32px; margin-left: 6px; padding: 5px 10px; border-color: currentColor; }
 .map-download-card { border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
 .map-download-card > .map-card { border: 0; border-radius: 14px 14px 0 0; }
 .map-download { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; justify-content: space-between; border-top: 1px solid var(--line); padding: 4px 10px 4px 14px; }

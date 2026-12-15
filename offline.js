@@ -171,13 +171,13 @@ export async function initializeDownloads() {
       // Another tab applied the update. This tab still runs the old scripts.
       else if (controlled) offer('The app was updated in another tab. ', 'Reload', () => location.reload());
     });
-    if (registration.waiting) offerUpdate();
-    registration.addEventListener('updatefound', () => {
-      const installing = registration.installing;
-      installing?.addEventListener('statechange', () => {
-        if (installing.state === 'installed' && registration.active) offerUpdate();
-      });
+    // An update can already be installing when this code starts to listen.
+    const watch = installing => installing?.addEventListener('statechange', () => {
+      if (installing.state === 'installed' && registration.active) offerUpdate();
     });
+    if (registration.waiting) offerUpdate();
+    else if (registration.active) watch(registration.installing);
+    registration.addEventListener('updatefound', () => watch(registration.installing));
   } catch (error) {
     help.textContent = error.message;
     for (const { status, button } of controls.values()) {
