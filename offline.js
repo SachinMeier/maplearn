@@ -115,6 +115,7 @@ export async function initializeDownloads() {
     if (!window.isSecureContext || !('serviceWorker' in navigator) || !('caches' in window)) {
       throw new Error('Offline downloads need a supported browser on HTTPS or localhost.');
     }
+    const controlled = !!navigator.serviceWorker.controller;
     const registration = await navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' });
     const ready = await Promise.race([
       navigator.serviceWorker.ready,
@@ -129,7 +130,12 @@ export async function initializeDownloads() {
       }
     };
     await refresh();
-    const check = () => refresh(true).catch(() => {});
+    let lastUpdateCheck = Date.now();
+    const check = () => {
+      // Long-lived tabs and installed apps must also find interface updates.
+      if (Date.now() - lastUpdateCheck > 60000) { lastUpdateCheck = Date.now(); registration.update().catch(() => {}); }
+      return refresh(true).catch(() => {});
+    };
     check();
     window.addEventListener('focus', check);
     window.addEventListener('online', check);
@@ -146,15 +152,32 @@ export async function initializeDownloads() {
     document.addEventListener('visibilitychange', () => {
       if (!document.hidden) check();
     });
-    if (registration.waiting) help.textContent = 'App update ready. Close all Maps tabs and reopen to use it. Saved maps are kept.';
-    registration.addEventListener('updatefound', () => {
-      const installing = registration.installing;
-      installing?.addEventListener('statechange', () => {
-        if (installing.state === 'installed' && navigator.serviceWorker.controller) {
-          help.textContent = 'App update ready. Close all Maps tabs and reopen to use it. Saved maps are kept.';
-        }
-      });
+    // A waiting worker keeps serving the old interface on normal reloads. Let the user apply it.
+    let applying = false;
+    const offer = (text, label, act) => {
+      const button = document.createElement('button');
+      button.className = 'download-button app-update-button';
+      button.textContent = label;
+      button.addEventListener('click', () => { button.disabled = true; act(); });
+      help.replaceChildren(text, button);
+    };
+    const offerUpdate = () => offer('A new version of the app is ready. Saved maps are kept. ', 'Update now', () => {
+      applying = true;
+      if (registration.waiting) registration.waiting.postMessage({ action: 'activate' });
+      else location.reload();
     });
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (applying) location.reload();
+      // Another tab applied the update. This tab still runs the old scripts.
+      else if (controlled) offer('The app was updated in another tab. ', 'Reload', () => location.reload());
+    });
+    // An update can already be installing when this code starts to listen.
+    const watch = installing => installing?.addEventListener('statechange', () => {
+      if (installing.state === 'installed' && registration.active) offerUpdate();
+    });
+    if (registration.waiting) offerUpdate();
+    else if (registration.active) watch(registration.installing);
+    registration.addEventListener('updatefound', () => watch(registration.installing));
   } catch (error) {
     help.textContent = error.message;
     for (const { status, button } of controls.values()) {

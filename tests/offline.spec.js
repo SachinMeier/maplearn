@@ -137,13 +137,14 @@ test('version checks offer explicit refresh, validate all files, and preserve sa
       let body;
       if (path === 'offline-catalog.json') body = JSON.stringify({ maps: catalog.maps.map(map => release > 1 && map.id === id ? updated : map) });
       else if (path === 'offline-manifest.js') body = release > 1
-        ? `${manifest}\nself.OFFLINE_MANIFEST.version += '-2';\nself.OFFLINE_MANIFEST.maps = ${JSON.stringify(catalog.maps.map(map => map.id === id ? updated : map))};`
+        ? `${manifest}\nself.OFFLINE_MANIFEST.version += '-${release}';\nself.OFFLINE_MANIFEST.maps = ${JSON.stringify(catalog.maps.map(map => map.id === id ? updated : map))};`
         : manifest;
       else if (release > 1 && updatedFiles.has(path)) {
         body = updatedFiles.get(path);
         if (corrupt && path.endsWith('.countries.json')) body = Buffer.from('[]');
       } else body = await readFile(new URL(`../dist/${path}`, import.meta.url));
       if (path === 'sw.js') body = `${body}\n// test release ${release}\n`;
+      if (path === 'index.html') body = String(body).replace('<head>', `<head><meta name="test-release" content="${release}">`);
       const type = path.endsWith('.js') ? 'text/javascript' : path.endsWith('.css') ? 'text/css' :
         path.endsWith('.svg') ? 'image/svg+xml' : path.endsWith('.json') ? 'application/json' : 'text/html';
       res.writeHead(200, { 'Content-Type': type, 'Cache-Control': 'no-store' }); res.end(body);
@@ -238,6 +239,26 @@ test('version checks offer explicit refresh, validate all files, and preserve sa
     await reopened.goto(`${base}#/${id}`);
     await expect(reopened.locator('#country-name')).toHaveText(/^Updated /);
     expect(await reopened.locator('#menu-button use').evaluate(el => el.getBBox().width)).toBeGreaterThan(0);
+    // A normal reload keeps the old interface until the user applies the waiting update.
+    const served = () => reopened.locator('meta[name="test-release"]').getAttribute('content');
+    const updateButton = reopened.locator('.app-update-button');
+    await context.setOffline(false);
+    await reopened.goto(base);
+    expect(await served()).toBe('2');
+    release = 3;
+    await reopened.reload();
+    await expect(updateButton).toHaveText('Update now');
+    expect(await served()).toBe('2');
+    await reopened.reload();
+    await expect(updateButton).toHaveText('Update now');
+    expect(await served()).toBe('2');
+    await updateButton.click();
+    await expect.poll(served).toBe('3');
+    await expect(status(reopened, id)).toHaveText('Saved');
+    await expect(updateButton).toHaveCount(0);
+    await reopened.reload();
+    expect(await served()).toBe('3');
+    expect(await reopened.evaluate(async () => (await caches.keys()).filter(key => key.includes(':shell:')).length)).toBe(1);
   } finally {
     server.closeAllConnections();
     await new Promise(resolve => server.close(resolve));
