@@ -360,3 +360,11 @@ One-time setup after pushing this project to a GitHub repository:
 The repository's `CNAME` is copied into the build to record the intended domain.
 GitHub Actions deployments require the domain setting above even with that file;
 see [GitHub's custom-domain documentation](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site).
+
+### Before and after screenshots for map pull requests
+
+The Map screenshots workflow compares the base and head SVGs for each changed map in `assets/maps`. It skips thumbnails. The U.S. States comparison includes close-ups of the Mississippi, Old River junction and Chattahoochee. Open the workflow run summary to download the ZIP. The `before` and `after` folders use matching filenames. Added and removed maps appear on one side only.
+
+To request screenshots for an existing map PR, push a trusted revision containing the workflow to a branch named `screenshots/pr-NUMBER`. For example, run `git push origin HEAD:refs/heads/screenshots/pr-15` for PR #15. The workflow reads the PR's current revisions. The workflow needs no App key and has read-only repository access.
+
+Signed-in users with repository read access can download the artifact for 14 days. To share it in a PR, copy the download link from the run summary into the PR description. Check the head commit before sharing. GitHub App installation tokens cannot upload native PR attachments.
