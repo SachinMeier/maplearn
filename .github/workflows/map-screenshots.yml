@@ -1,0 +1,67 @@
+name: Map screenshots
+run-name: Map screenshots for PR ${{ github.event.pull_request.number || github.ref_name }}
+
+on:
+  pull_request:
+    paths:
+      - 'assets/maps/*.svg'
+      - '!assets/maps/*.thumbnail.svg'
+  # A bot with contents write can request a comparison for an existing PR
+  # without Actions write or a stored App secret.
+  push:
+    branches: ['screenshots/pr-*']
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Identify the two revisions
+        id: revisions
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          number=${PR:-${GITHUB_REF_NAME#screenshots/pr-}}
+          [[ "$number" =~ ^[0-9]+$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/pulls/$number" > "$RUNNER_TEMP/pr.json"
+          jq -e '.state == "open"' "$RUNNER_TEMP/pr.json" >/dev/null
+          jq -r '"base=\(.base.sha)\nhead=\(.head.sha)"' "$RUNNER_TEMP/pr.json" >> "$GITHUB_OUTPUT"
+          echo "number=$number" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ steps.revisions.outputs.base }}
+          path: before
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ steps.revisions.outputs.head }}
+          path: after
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts
+      - run: npx playwright install --with-deps chromium --only-shell
+      - run: node scripts/map-screenshots.mjs before after preview-screenshots
+      - uses: actions/upload-artifact@v7
+        id: upload
+        with:
+          name: map-screenshots-pr-${{ steps.revisions.outputs.number }}-${{ steps.revisions.outputs.head }}
+          path: preview-screenshots/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Link comparison in the run summary
+        env:
+          URL: ${{ steps.upload.outputs.artifact-url }}
+          BASE: ${{ steps.revisions.outputs.base }}
+          HEAD_SHA: ${{ steps.revisions.outputs.head }}
+        run: echo "[Download map screenshots]($URL) for $BASE → $HEAD_SHA" >> "$GITHUB_STEP_SUMMARY"
