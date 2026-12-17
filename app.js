@@ -322,8 +322,12 @@ for (const map of maps) {
   card.append(button);
   addDownloadControl(card, map);
   const options = $(`${section}-options`);
-  options.insertBefore(card, options.querySelector('.geolearn-card'));
+  options.append(card);
 }
+const flashcards = $('flashcards-card');
+$('other-options').append(flashcards);
+addDownloadControl(flashcards, { id: 'flashcards', name: 'Flashcards' });
+
 for (const toggle of document.querySelectorAll('.section-toggle')) {
   const options = $(toggle.getAttribute('aria-controls'));
   const count = toggle.querySelector('.section-count');

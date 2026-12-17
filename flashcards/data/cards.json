@@ -1,0 +1,1703 @@
+[
+  {
+    "code": "AD",
+    "name": "Andorra",
+    "capital": "Andorra la Vella",
+    "shapePath": "shapes/ad.svg",
+    "flagPath": "flags/ad.png"
+  },
+  {
+    "code": "AE",
+    "name": "United Arab Emirates",
+    "capital": "Abu Dhabi",
+    "shapePath": "shapes/ae.svg",
+    "flagPath": "flags/ae.png"
+  },
+  {
+    "code": "AF",
+    "name": "Afghanistan",
+    "capital": "Kabul",
+    "shapePath": "shapes/af.svg",
+    "flagPath": "flags/af.png"
+  },
+  {
+    "code": "AG",
+    "name": "Antigua and Barbuda",
+    "capital": "Saint John's",
+    "shapePath": "shapes/ag.svg",
+    "flagPath": "flags/ag.png"
+  },
+  {
+    "code": "AI",
+    "name": "Anguilla",
+    "capital": "The Valley",
+    "shapePath": "shapes/ai.svg",
+    "flagPath": "flags/ai.png"
+  },
+  {
+    "code": "AL",
+    "name": "Albania",
+    "capital": "Tirana",
+    "shapePath": "shapes/al.svg",
+    "flagPath": "flags/al.png"
+  },
+  {
+    "code": "AM",
+    "name": "Armenia",
+    "capital": "Yerevan",
+    "shapePath": "shapes/am.svg",
+    "flagPath": "flags/am.png"
+  },
+  {
+    "code": "AO",
+    "name": "Angola",
+    "capital": "Luanda",
+    "shapePath": "shapes/ao.svg",
+    "flagPath": "flags/ao.png"
+  },
+  {
+    "code": "AQ",
+    "name": "Antarctica",
+    "capital": "",
+    "shapePath": "shapes/aq.svg",
+    "flagPath": "flags/aq.png"
+  },
+  {
+    "code": "AR",
+    "name": "Argentina",
+    "capital": "Buenos Aires",
+    "shapePath": "shapes/ar.svg",
+    "flagPath": "flags/ar.png"
+  },
+  {
+    "code": "AS",
+    "name": "American Samoa",
+    "capital": "Pago Pago",
+    "shapePath": "shapes/as.svg",
+    "flagPath": "flags/as.png"
+  },
+  {
+    "code": "AT",
+    "name": "Austria",
+    "capital": "Vienna",
+    "shapePath": "shapes/at.svg",
+    "flagPath": "flags/at.png"
+  },
+  {
+    "code": "AU",
+    "name": "Australia",
+    "capital": "Canberra",
+    "shapePath": "shapes/au.svg",
+    "flagPath": "flags/au.png"
+  },
+  {
+    "code": "AW",
+    "name": "Aruba",
+    "capital": "Oranjestad",
+    "shapePath": "shapes/aw.svg",
+    "flagPath": "flags/aw.png"
+  },
+  {
+    "code": "AX",
+    "name": "Åland Islands",
+    "capital": "Mariehamn",
+    "shapePath": "shapes/ax.svg",
+    "flagPath": "flags/ax.png"
+  },
+  {
+    "code": "AZ",
+    "name": "Azerbaijan",
+    "capital": "Baku",
+    "shapePath": "shapes/az.svg",
+    "flagPath": "flags/az.png"
+  },
+  {
+    "code": "BA",
+    "name": "Bosnia and Herzegovina",
+    "capital": "Sarajevo",
+    "shapePath": "shapes/ba.svg",
+    "flagPath": "flags/ba.png"
+  },
+  {
+    "code": "BB",
+    "name": "Barbados",
+    "capital": "Bridgetown",
+    "shapePath": "shapes/bb.svg",
+    "flagPath": "flags/bb.png"
+  },
+  {
+    "code": "BD",
+    "name": "Bangladesh",
+    "capital": "Dhaka",
+    "shapePath": "shapes/bd.svg",
+    "flagPath": "flags/bd.png"
+  },
+  {
+    "code": "BE",
+    "name": "Belgium",
+    "capital": "Brussels",
+    "shapePath": "shapes/be.svg",
+    "flagPath": "flags/be.png"
+  },
+  {
+    "code": "BF",
+    "name": "Burkina Faso",
+    "capital": "Ouagadougou",
+    "shapePath": "shapes/bf.svg",
+    "flagPath": "flags/bf.png"
+  },
+  {
+    "code": "BG",
+    "name": "Bulgaria",
+    "capital": "Sofia",
+    "shapePath": "shapes/bg.svg",
+    "flagPath": "flags/bg.png"
+  },
+  {
+    "code": "BH",
+    "name": "Bahrain",
+    "capital": "Manama",
+    "shapePath": "shapes/bh.svg",
+    "flagPath": "flags/bh.png"
+  },
+  {
+    "code": "BI",
+    "name": "Burundi",
+    "capital": "Gitega",
+    "shapePath": "shapes/bi.svg",
+    "flagPath": "flags/bi.png"
+  },
+  {
+    "code": "BJ",
+    "name": "Benin",
+    "capital": "Porto-Novo",
+    "shapePath": "shapes/bj.svg",
+    "flagPath": "flags/bj.png"
+  },
+  {
+    "code": "BL",
+    "name": "Saint Barthélemy",
+    "capital": "Gustavia",
+    "shapePath": "shapes/bl.svg",
+    "flagPath": "flags/bl.png"
+  },
+  {
+    "code": "BM",
+    "name": "Bermuda",
+    "capital": "Hamilton",
+    "shapePath": "shapes/bm.svg",
+    "flagPath": "flags/bm.png"
+  },
+  {
+    "code": "BN",
+    "name": "Brunei",
+    "capital": "Bandar Seri Begawan",
+    "shapePath": "shapes/bn.svg",
+    "flagPath": "flags/bn.png"
+  },
+  {
+    "code": "BO",
+    "name": "Bolivia",
+    "capital": "Sucre",
+    "shapePath": "shapes/bo.svg",
+    "flagPath": "flags/bo.png"
+  },
+  {
+    "code": "BQ",
+    "name": "Caribbean Netherlands",
+    "capital": "Kralendijk",
+    "shapePath": "shapes/bq.svg",
+    "flagPath": "flags/bq.png"
+  },
+  {
+    "code": "BR",
+    "name": "Brazil",
+    "capital": "Brasília",
+    "shapePath": "shapes/br.svg",
+    "flagPath": "flags/br.png"
+  },
+  {
+    "code": "BS",
+    "name": "Bahamas",
+    "capital": "Nassau",
+    "shapePath": "shapes/bs.svg",
+    "flagPath": "flags/bs.png"
+  },
+  {
+    "code": "BT",
+    "name": "Bhutan",
+    "capital": "Thimphu",
+    "shapePath": "shapes/bt.svg",
+    "flagPath": "flags/bt.png"
+  },
+  {
+    "code": "BV",
+    "name": "Bouvet Island",
+    "capital": "",
+    "shapePath": "shapes/bv.svg",
+    "flagPath": "flags/bv.png"
+  },
+  {
+    "code": "BW",
+    "name": "Botswana",
+    "capital": "Gaborone",
+    "shapePath": "shapes/bw.svg",
+    "flagPath": "flags/bw.png"
+  },
+  {
+    "code": "BY",
+    "name": "Belarus",
+    "capital": "Minsk",
+    "shapePath": "shapes/by.svg",
+    "flagPath": "flags/by.png"
+  },
+  {
+    "code": "BZ",
+    "name": "Belize",
+    "capital": "Belmopan",
+    "shapePath": "shapes/bz.svg",
+    "flagPath": "flags/bz.png"
+  },
+  {
+    "code": "CA",
+    "name": "Canada",
+    "capital": "Ottawa",
+    "shapePath": "shapes/ca.svg",
+    "flagPath": "flags/ca.png"
+  },
+  {
+    "code": "CC",
+    "name": "Cocos (Keeling) Islands",
+    "capital": "West Island",
+    "shapePath": "shapes/cc.svg",
+    "flagPath": "flags/cc.png"
+  },
+  {
+    "code": "CD",
+    "name": "DR Congo",
+    "capital": "Kinshasa",
+    "shapePath": "shapes/cd.svg",
+    "flagPath": "flags/cd.png"
+  },
+  {
+    "code": "CF",
+    "name": "Central African Republic",
+    "capital": "Bangui",
+    "shapePath": "shapes/cf.svg",
+    "flagPath": "flags/cf.png"
+  },
+  {
+    "code": "CG",
+    "name": "Republic of the Congo",
+    "capital": "Brazzaville",
+    "shapePath": "shapes/cg.svg",
+    "flagPath": "flags/cg.png"
+  },
+  {
+    "code": "CH",
+    "name": "Switzerland",
+    "capital": "Bern",
+    "shapePath": "shapes/ch.svg",
+    "flagPath": "flags/ch.png"
+  },
+  {
+    "code": "CI",
+    "name": "Ivory Coast",
+    "capital": "Yamoussoukro",
+    "shapePath": "shapes/ci.svg",
+    "flagPath": "flags/ci.png"
+  },
+  {
+    "code": "CK",
+    "name": "Cook Islands",
+    "capital": "Avarua",
+    "shapePath": "shapes/ck.svg",
+    "flagPath": "flags/ck.png"
+  },
+  {
+    "code": "CL",
+    "name": "Chile",
+    "capital": "Santiago",
+    "shapePath": "shapes/cl.svg",
+    "flagPath": "flags/cl.png"
+  },
+  {
+    "code": "CM",
+    "name": "Cameroon",
+    "capital": "Yaoundé",
+    "shapePath": "shapes/cm.svg",
+    "flagPath": "flags/cm.png"
+  },
+  {
+    "code": "CN",
+    "name": "China",
+    "capital": "Beijing",
+    "shapePath": "shapes/cn.svg",
+    "flagPath": "flags/cn.png"
+  },
+  {
+    "code": "CO",
+    "name": "Colombia",
+    "capital": "Bogotá",
+    "shapePath": "shapes/co.svg",
+    "flagPath": "flags/co.png"
+  },
+  {
+    "code": "CR",
+    "name": "Costa Rica",
+    "capital": "San José",
+    "shapePath": "shapes/cr.svg",
+    "flagPath": "flags/cr.png"
+  },
+  {
+    "code": "CU",
+    "name": "Cuba",
+    "capital": "Havana",
+    "shapePath": "shapes/cu.svg",
+    "flagPath": "flags/cu.png"
+  },
+  {
+    "code": "CV",
+    "name": "Cape Verde",
+    "capital": "Praia",
+    "shapePath": "shapes/cv.svg",
+    "flagPath": "flags/cv.png"
+  },
+  {
+    "code": "CW",
+    "name": "Curaçao",
+    "capital": "Willemstad",
+    "shapePath": "shapes/cw.svg",
+    "flagPath": "flags/cw.png"
+  },
+  {
+    "code": "CX",
+    "name": "Christmas Island",
+    "capital": "Flying Fish Cove",
+    "shapePath": "shapes/cx.svg",
+    "flagPath": "flags/cx.png"
+  },
+  {
+    "code": "CY",
+    "name": "Cyprus",
+    "capital": "Nicosia",
+    "shapePath": "shapes/cy.svg",
+    "flagPath": "flags/cy.png"
+  },
+  {
+    "code": "CZ",
+    "name": "Czechia",
+    "capital": "Prague",
+    "shapePath": "shapes/cz.svg",
+    "flagPath": "flags/cz.png"
+  },
+  {
+    "code": "DE",
+    "name": "Germany",
+    "capital": "Berlin",
+    "shapePath": "shapes/de.svg",
+    "flagPath": "flags/de.png"
+  },
+  {
+    "code": "DJ",
+    "name": "Djibouti",
+    "capital": "Djibouti",
+    "shapePath": "shapes/dj.svg",
+    "flagPath": "flags/dj.png"
+  },
+  {
+    "code": "DK",
+    "name": "Denmark",
+    "capital": "Copenhagen",
+    "shapePath": "shapes/dk.svg",
+    "flagPath": "flags/dk.png"
+  },
+  {
+    "code": "DM",
+    "name": "Dominica",
+    "capital": "Roseau",
+    "shapePath": "shapes/dm.svg",
+    "flagPath": "flags/dm.png"
+  },
+  {
+    "code": "DO",
+    "name": "Dominican Republic",
+    "capital": "Santo Domingo",
+    "shapePath": "shapes/do.svg",
+    "flagPath": "flags/do.png"
+  },
+  {
+    "code": "DZ",
+    "name": "Algeria",
+    "capital": "Algiers",
+    "shapePath": "shapes/dz.svg",
+    "flagPath": "flags/dz.png"
+  },
+  {
+    "code": "EC",
+    "name": "Ecuador",
+    "capital": "Quito",
+    "shapePath": "shapes/ec.svg",
+    "flagPath": "flags/ec.png"
+  },
+  {
+    "code": "EE",
+    "name": "Estonia",
+    "capital": "Tallinn",
+    "shapePath": "shapes/ee.svg",
+    "flagPath": "flags/ee.png"
+  },
+  {
+    "code": "EG",
+    "name": "Egypt",
+    "capital": "Cairo",
+    "shapePath": "shapes/eg.svg",
+    "flagPath": "flags/eg.png"
+  },
+  {
+    "code": "EH",
+    "name": "Western Sahara",
+    "capital": "El Aaiún",
+    "shapePath": "shapes/eh.svg",
+    "flagPath": "flags/eh.png"
+  },
+  {
+    "code": "ER",
+    "name": "Eritrea",
+    "capital": "Asmara",
+    "shapePath": "shapes/er.svg",
+    "flagPath": "flags/er.png"
+  },
+  {
+    "code": "ES",
+    "name": "Spain",
+    "capital": "Madrid",
+    "shapePath": "shapes/es.svg",
+    "flagPath": "flags/es.png"
+  },
+  {
+    "code": "ET",
+    "name": "Ethiopia",
+    "capital": "Addis Ababa",
+    "shapePath": "shapes/et.svg",
+    "flagPath": "flags/et.png"
+  },
+  {
+    "code": "FI",
+    "name": "Finland",
+    "capital": "Helsinki",
+    "shapePath": "shapes/fi.svg",
+    "flagPath": "flags/fi.png"
+  },
+  {
+    "code": "FJ",
+    "name": "Fiji",
+    "capital": "Suva",
+    "shapePath": "shapes/fj.svg",
+    "flagPath": "flags/fj.png"
+  },
+  {
+    "code": "FK",
+    "name": "Falkland Islands",
+    "capital": "Stanley",
+    "shapePath": "shapes/fk.svg",
+    "flagPath": "flags/fk.png"
+  },
+  {
+    "code": "FO",
+    "name": "Faroe Islands",
+    "capital": "Tórshavn",
+    "shapePath": "shapes/fo.svg",
+    "flagPath": "flags/fo.png"
+  },
+  {
+    "code": "FR",
+    "name": "France",
+    "capital": "Paris",
+    "shapePath": "shapes/fr.svg",
+    "flagPath": "flags/fr.png"
+  },
+  {
+    "code": "GA",
+    "name": "Gabon",
+    "capital": "Libreville",
+    "shapePath": "shapes/ga.svg",
+    "flagPath": "flags/ga.png"
+  },
+  {
+    "code": "GB",
+    "name": "United Kingdom",
+    "capital": "London",
+    "shapePath": "shapes/gb.svg",
+    "flagPath": "flags/gb.png"
+  },
+  {
+    "code": "GD",
+    "name": "Grenada",
+    "capital": "St. George's",
+    "shapePath": "shapes/gd.svg",
+    "flagPath": "flags/gd.png"
+  },
+  {
+    "code": "GE",
+    "name": "Georgia",
+    "capital": "Tbilisi",
+    "shapePath": "shapes/ge.svg",
+    "flagPath": "flags/ge.png"
+  },
+  {
+    "code": "GF",
+    "name": "French Guiana",
+    "capital": "Cayenne",
+    "shapePath": "shapes/gf.svg",
+    "flagPath": "flags/gf.png"
+  },
+  {
+    "code": "GG",
+    "name": "Guernsey",
+    "capital": "St. Peter Port",
+    "shapePath": "shapes/gg.svg",
+    "flagPath": "flags/gg.png"
+  },
+  {
+    "code": "GH",
+    "name": "Ghana",
+    "capital": "Accra",
+    "shapePath": "shapes/gh.svg",
+    "flagPath": "flags/gh.png"
+  },
+  {
+    "code": "GI",
+    "name": "Gibraltar",
+    "capital": "Gibraltar",
+    "shapePath": "shapes/gi.svg",
+    "flagPath": "flags/gi.png"
+  },
+  {
+    "code": "GL",
+    "name": "Greenland",
+    "capital": "Nuuk",
+    "shapePath": "shapes/gl.svg",
+    "flagPath": "flags/gl.png"
+  },
+  {
+    "code": "GM",
+    "name": "Gambia",
+    "capital": "Banjul",
+    "shapePath": "shapes/gm.svg",
+    "flagPath": "flags/gm.png"
+  },
+  {
+    "code": "GN",
+    "name": "Guinea",
+    "capital": "Conakry",
+    "shapePath": "shapes/gn.svg",
+    "flagPath": "flags/gn.png"
+  },
+  {
+    "code": "GP",
+    "name": "Guadeloupe",
+    "capital": "Basse-Terre",
+    "shapePath": "shapes/gp.svg",
+    "flagPath": "flags/gp.png"
+  },
+  {
+    "code": "GQ",
+    "name": "Equatorial Guinea",
+    "capital": "Malabo",
+    "shapePath": "shapes/gq.svg",
+    "flagPath": "flags/gq.png"
+  },
+  {
+    "code": "GR",
+    "name": "Greece",
+    "capital": "Athens",
+    "shapePath": "shapes/gr.svg",
+    "flagPath": "flags/gr.png"
+  },
+  {
+    "code": "GS",
+    "name": "South Georgia",
+    "capital": "King Edward Point",
+    "shapePath": "shapes/gs.svg",
+    "flagPath": "flags/gs.png"
+  },
+  {
+    "code": "GT",
+    "name": "Guatemala",
+    "capital": "Guatemala City",
+    "shapePath": "shapes/gt.svg",
+    "flagPath": "flags/gt.png"
+  },
+  {
+    "code": "GU",
+    "name": "Guam",
+    "capital": "Hagåtña",
+    "shapePath": "shapes/gu.svg",
+    "flagPath": "flags/gu.png"
+  },
+  {
+    "code": "GW",
+    "name": "Guinea-Bissau",
+    "capital": "Bissau",
+    "shapePath": "shapes/gw.svg",
+    "flagPath": "flags/gw.png"
+  },
+  {
+    "code": "GY",
+    "name": "Guyana",
+    "capital": "Georgetown",
+    "shapePath": "shapes/gy.svg",
+    "flagPath": "flags/gy.png"
+  },
+  {
+    "code": "HK",
+    "name": "Hong Kong",
+    "capital": "City of Victoria",
+    "shapePath": "shapes/hk.svg",
+    "flagPath": "flags/hk.png"
+  },
+  {
+    "code": "HM",
+    "name": "Heard Island and McDonald Islands",
+    "capital": "",
+    "shapePath": "shapes/hm.svg",
+    "flagPath": "flags/hm.png"
+  },
+  {
+    "code": "HN",
+    "name": "Honduras",
+    "capital": "Tegucigalpa",
+    "shapePath": "shapes/hn.svg",
+    "flagPath": "flags/hn.png"
+  },
+  {
+    "code": "HR",
+    "name": "Croatia",
+    "capital": "Zagreb",
+    "shapePath": "shapes/hr.svg",
+    "flagPath": "flags/hr.png"
+  },
+  {
+    "code": "HT",
+    "name": "Haiti",
+    "capital": "Port-au-Prince",
+    "shapePath": "shapes/ht.svg",
+    "flagPath": "flags/ht.png"
+  },
+  {
+    "code": "HU",
+    "name": "Hungary",
+    "capital": "Budapest",
+    "shapePath": "shapes/hu.svg",
+    "flagPath": "flags/hu.png"
+  },
+  {
+    "code": "ID",
+    "name": "Indonesia",
+    "capital": "Jakarta",
+    "shapePath": "shapes/id.svg",
+    "flagPath": "flags/id.png"
+  },
+  {
+    "code": "IE",
+    "name": "Ireland",
+    "capital": "Dublin",
+    "shapePath": "shapes/ie.svg",
+    "flagPath": "flags/ie.png"
+  },
+  {
+    "code": "IL",
+    "name": "Israel",
+    "capital": "Jerusalem",
+    "shapePath": "shapes/il.svg",
+    "flagPath": "flags/il.png"
+  },
+  {
+    "code": "IM",
+    "name": "Isle of Man",
+    "capital": "Douglas",
+    "shapePath": "shapes/im.svg",
+    "flagPath": "flags/im.png"
+  },
+  {
+    "code": "IN",
+    "name": "India",
+    "capital": "New Delhi",
+    "shapePath": "shapes/in.svg",
+    "flagPath": "flags/in.png"
+  },
+  {
+    "code": "IO",
+    "name": "British Indian Ocean Territory",
+    "capital": "Diego Garcia",
+    "shapePath": "shapes/io.svg",
+    "flagPath": "flags/io.png"
+  },
+  {
+    "code": "IQ",
+    "name": "Iraq",
+    "capital": "Baghdad",
+    "shapePath": "shapes/iq.svg",
+    "flagPath": "flags/iq.png"
+  },
+  {
+    "code": "IR",
+    "name": "Iran",
+    "capital": "Tehran",
+    "shapePath": "shapes/ir.svg",
+    "flagPath": "flags/ir.png"
+  },
+  {
+    "code": "IS",
+    "name": "Iceland",
+    "capital": "Reykjavik",
+    "shapePath": "shapes/is.svg",
+    "flagPath": "flags/is.png"
+  },
+  {
+    "code": "IT",
+    "name": "Italy",
+    "capital": "Rome",
+    "shapePath": "shapes/it.svg",
+    "flagPath": "flags/it.png"
+  },
+  {
+    "code": "JM",
+    "name": "Jamaica",
+    "capital": "Kingston",
+    "shapePath": "shapes/jm.svg",
+    "flagPath": "flags/jm.png"
+  },
+  {
+    "code": "JO",
+    "name": "Jordan",
+    "capital": "Amman",
+    "shapePath": "shapes/jo.svg",
+    "flagPath": "flags/jo.png"
+  },
+  {
+    "code": "JP",
+    "name": "Japan",
+    "capital": "Tokyo",
+    "shapePath": "shapes/jp.svg",
+    "flagPath": "flags/jp.png"
+  },
+  {
+    "code": "KE",
+    "name": "Kenya",
+    "capital": "Nairobi",
+    "shapePath": "shapes/ke.svg",
+    "flagPath": "flags/ke.png"
+  },
+  {
+    "code": "KG",
+    "name": "Kyrgyzstan",
+    "capital": "Bishkek",
+    "shapePath": "shapes/kg.svg",
+    "flagPath": "flags/kg.png"
+  },
+  {
+    "code": "KH",
+    "name": "Cambodia",
+    "capital": "Phnom Penh",
+    "shapePath": "shapes/kh.svg",
+    "flagPath": "flags/kh.png"
+  },
+  {
+    "code": "KI",
+    "name": "Kiribati",
+    "capital": "South Tarawa",
+    "shapePath": "shapes/ki.svg",
+    "flagPath": "flags/ki.png"
+  },
+  {
+    "code": "KM",
+    "name": "Comoros",
+    "capital": "Moroni",
+    "shapePath": "shapes/km.svg",
+    "flagPath": "flags/km.png"
+  },
+  {
+    "code": "KN",
+    "name": "Saint Kitts and Nevis",
+    "capital": "Basseterre",
+    "shapePath": "shapes/kn.svg",
+    "flagPath": "flags/kn.png"
+  },
+  {
+    "code": "KP",
+    "name": "North Korea",
+    "capital": "Pyongyang",
+    "shapePath": "shapes/kp.svg",
+    "flagPath": "flags/kp.png"
+  },
+  {
+    "code": "KR",
+    "name": "South Korea",
+    "capital": "Seoul",
+    "shapePath": "shapes/kr.svg",
+    "flagPath": "flags/kr.png"
+  },
+  {
+    "code": "KW",
+    "name": "Kuwait",
+    "capital": "Kuwait City",
+    "shapePath": "shapes/kw.svg",
+    "flagPath": "flags/kw.png"
+  },
+  {
+    "code": "KY",
+    "name": "Cayman Islands",
+    "capital": "George Town",
+    "shapePath": "shapes/ky.svg",
+    "flagPath": "flags/ky.png"
+  },
+  {
+    "code": "KZ",
+    "name": "Kazakhstan",
+    "capital": "Astana",
+    "shapePath": "shapes/kz.svg",
+    "flagPath": "flags/kz.png"
+  },
+  {
+    "code": "LA",
+    "name": "Laos",
+    "capital": "Vientiane",
+    "shapePath": "shapes/la.svg",
+    "flagPath": "flags/la.png"
+  },
+  {
+    "code": "LB",
+    "name": "Lebanon",
+    "capital": "Beirut",
+    "shapePath": "shapes/lb.svg",
+    "flagPath": "flags/lb.png"
+  },
+  {
+    "code": "LC",
+    "name": "Saint Lucia",
+    "capital": "Castries",
+    "shapePath": "shapes/lc.svg",
+    "flagPath": "flags/lc.png"
+  },
+  {
+    "code": "LI",
+    "name": "Liechtenstein",
+    "capital": "Vaduz",
+    "shapePath": "shapes/li.svg",
+    "flagPath": "flags/li.png"
+  },
+  {
+    "code": "LK",
+    "name": "Sri Lanka",
+    "capital": "Sri Jayawardenepura Kotte",
+    "shapePath": "shapes/lk.svg",
+    "flagPath": "flags/lk.png"
+  },
+  {
+    "code": "LR",
+    "name": "Liberia",
+    "capital": "Monrovia",
+    "shapePath": "shapes/lr.svg",
+    "flagPath": "flags/lr.png"
+  },
+  {
+    "code": "LS",
+    "name": "Lesotho",
+    "capital": "Maseru",
+    "shapePath": "shapes/ls.svg",
+    "flagPath": "flags/ls.png"
+  },
+  {
+    "code": "LT",
+    "name": "Lithuania",
+    "capital": "Vilnius",
+    "shapePath": "shapes/lt.svg",
+    "flagPath": "flags/lt.png"
+  },
+  {
+    "code": "LU",
+    "name": "Luxembourg",
+    "capital": "Luxembourg",
+    "shapePath": "shapes/lu.svg",
+    "flagPath": "flags/lu.png"
+  },
+  {
+    "code": "LV",
+    "name": "Latvia",
+    "capital": "Riga",
+    "shapePath": "shapes/lv.svg",
+    "flagPath": "flags/lv.png"
+  },
+  {
+    "code": "LY",
+    "name": "Libya",
+    "capital": "Tripoli",
+    "shapePath": "shapes/ly.svg",
+    "flagPath": "flags/ly.png"
+  },
+  {
+    "code": "MA",
+    "name": "Morocco",
+    "capital": "Rabat",
+    "shapePath": "shapes/ma.svg",
+    "flagPath": "flags/ma.png"
+  },
+  {
+    "code": "MC",
+    "name": "Monaco",
+    "capital": "Monaco",
+    "shapePath": "shapes/mc.svg",
+    "flagPath": "flags/mc.png"
+  },
+  {
+    "code": "MD",
+    "name": "Moldova",
+    "capital": "Chișinău",
+    "shapePath": "shapes/md.svg",
+    "flagPath": "flags/md.png"
+  },
+  {
+    "code": "ME",
+    "name": "Montenegro",
+    "capital": "Podgorica",
+    "shapePath": "shapes/me.svg",
+    "flagPath": "flags/me.png"
+  },
+  {
+    "code": "MF",
+    "name": "Saint Martin",
+    "capital": "Marigot",
+    "shapePath": "shapes/mf.svg",
+    "flagPath": "flags/mf.png"
+  },
+  {
+    "code": "MG",
+    "name": "Madagascar",
+    "capital": "Antananarivo",
+    "shapePath": "shapes/mg.svg",
+    "flagPath": "flags/mg.png"
+  },
+  {
+    "code": "MK",
+    "name": "North Macedonia",
+    "capital": "Skopje",
+    "shapePath": "shapes/mk.svg",
+    "flagPath": "flags/mk.png"
+  },
+  {
+    "code": "ML",
+    "name": "Mali",
+    "capital": "Bamako",
+    "shapePath": "shapes/ml.svg",
+    "flagPath": "flags/ml.png"
+  },
+  {
+    "code": "MM",
+    "name": "Myanmar",
+    "capital": "Naypyidaw",
+    "shapePath": "shapes/mm.svg",
+    "flagPath": "flags/mm.png"
+  },
+  {
+    "code": "MN",
+    "name": "Mongolia",
+    "capital": "Ulan Bator",
+    "shapePath": "shapes/mn.svg",
+    "flagPath": "flags/mn.png"
+  },
+  {
+    "code": "MO",
+    "name": "Macau",
+    "capital": "",
+    "shapePath": "shapes/mo.svg",
+    "flagPath": "flags/mo.png"
+  },
+  {
+    "code": "MQ",
+    "name": "Martinique",
+    "capital": "Fort-de-France",
+    "shapePath": "shapes/mq.svg",
+    "flagPath": "flags/mq.png"
+  },
+  {
+    "code": "MR",
+    "name": "Mauritania",
+    "capital": "Nouakchott",
+    "shapePath": "shapes/mr.svg",
+    "flagPath": "flags/mr.png"
+  },
+  {
+    "code": "MS",
+    "name": "Montserrat",
+    "capital": "Plymouth",
+    "shapePath": "shapes/ms.svg",
+    "flagPath": "flags/ms.png"
+  },
+  {
+    "code": "MT",
+    "name": "Malta",
+    "capital": "Valletta",
+    "shapePath": "shapes/mt.svg",
+    "flagPath": "flags/mt.png"
+  },
+  {
+    "code": "MU",
+    "name": "Mauritius",
+    "capital": "Port Louis",
+    "shapePath": "shapes/mu.svg",
+    "flagPath": "flags/mu.png"
+  },
+  {
+    "code": "MV",
+    "name": "Maldives",
+    "capital": "Malé",
+    "shapePath": "shapes/mv.svg",
+    "flagPath": "flags/mv.png"
+  },
+  {
+    "code": "MW",
+    "name": "Malawi",
+    "capital": "Lilongwe",
+    "shapePath": "shapes/mw.svg",
+    "flagPath": "flags/mw.png"
+  },
+  {
+    "code": "MX",
+    "name": "Mexico",
+    "capital": "Mexico City",
+    "shapePath": "shapes/mx.svg",
+    "flagPath": "flags/mx.png"
+  },
+  {
+    "code": "MY",
+    "name": "Malaysia",
+    "capital": "Kuala Lumpur",
+    "shapePath": "shapes/my.svg",
+    "flagPath": "flags/my.png"
+  },
+  {
+    "code": "MZ",
+    "name": "Mozambique",
+    "capital": "Maputo",
+    "shapePath": "shapes/mz.svg",
+    "flagPath": "flags/mz.png"
+  },
+  {
+    "code": "NA",
+    "name": "Namibia",
+    "capital": "Windhoek",
+    "shapePath": "shapes/na.svg",
+    "flagPath": "flags/na.png"
+  },
+  {
+    "code": "NC",
+    "name": "New Caledonia",
+    "capital": "Nouméa",
+    "shapePath": "shapes/nc.svg",
+    "flagPath": "flags/nc.png"
+  },
+  {
+    "code": "NE",
+    "name": "Niger",
+    "capital": "Niamey",
+    "shapePath": "shapes/ne.svg",
+    "flagPath": "flags/ne.png"
+  },
+  {
+    "code": "NF",
+    "name": "Norfolk Island",
+    "capital": "Kingston",
+    "shapePath": "shapes/nf.svg",
+    "flagPath": "flags/nf.png"
+  },
+  {
+    "code": "NG",
+    "name": "Nigeria",
+    "capital": "Abuja",
+    "shapePath": "shapes/ng.svg",
+    "flagPath": "flags/ng.png"
+  },
+  {
+    "code": "NI",
+    "name": "Nicaragua",
+    "capital": "Managua",
+    "shapePath": "shapes/ni.svg",
+    "flagPath": "flags/ni.png"
+  },
+  {
+    "code": "NL",
+    "name": "Netherlands",
+    "capital": "Amsterdam",
+    "shapePath": "shapes/nl.svg",
+    "flagPath": "flags/nl.png"
+  },
+  {
+    "code": "NO",
+    "name": "Norway",
+    "capital": "Oslo",
+    "shapePath": "shapes/no.svg",
+    "flagPath": "flags/no.png"
+  },
+  {
+    "code": "NP",
+    "name": "Nepal",
+    "capital": "Kathmandu",
+    "shapePath": "shapes/np.svg",
+    "flagPath": "flags/np.png"
+  },
+  {
+    "code": "NR",
+    "name": "Nauru",
+    "capital": "Yaren",
+    "shapePath": "shapes/nr.svg",
+    "flagPath": "flags/nr.png"
+  },
+  {
+    "code": "NU",
+    "name": "Niue",
+    "capital": "Alofi",
+    "shapePath": "shapes/nu.svg",
+    "flagPath": "flags/nu.png"
+  },
+  {
+    "code": "NZ",
+    "name": "New Zealand",
+    "capital": "Wellington",
+    "shapePath": "shapes/nz.svg",
+    "flagPath": "flags/nz.png"
+  },
+  {
+    "code": "OM",
+    "name": "Oman",
+    "capital": "Muscat",
+    "shapePath": "shapes/om.svg",
+    "flagPath": "flags/om.png"
+  },
+  {
+    "code": "PA",
+    "name": "Panama",
+    "capital": "Panama City",
+    "shapePath": "shapes/pa.svg",
+    "flagPath": "flags/pa.png"
+  },
+  {
+    "code": "PE",
+    "name": "Peru",
+    "capital": "Lima",
+    "shapePath": "shapes/pe.svg",
+    "flagPath": "flags/pe.png"
+  },
+  {
+    "code": "PF",
+    "name": "French Polynesia",
+    "capital": "Papeetē",
+    "shapePath": "shapes/pf.svg",
+    "flagPath": "flags/pf.png"
+  },
+  {
+    "code": "PG",
+    "name": "Papua New Guinea",
+    "capital": "Port Moresby",
+    "shapePath": "shapes/pg.svg",
+    "flagPath": "flags/pg.png"
+  },
+  {
+    "code": "PH",
+    "name": "Philippines",
+    "capital": "Manila",
+    "shapePath": "shapes/ph.svg",
+    "flagPath": "flags/ph.png"
+  },
+  {
+    "code": "PK",
+    "name": "Pakistan",
+    "capital": "Islamabad",
+    "shapePath": "shapes/pk.svg",
+    "flagPath": "flags/pk.png"
+  },
+  {
+    "code": "PL",
+    "name": "Poland",
+    "capital": "Warsaw",
+    "shapePath": "shapes/pl.svg",
+    "flagPath": "flags/pl.png"
+  },
+  {
+    "code": "PM",
+    "name": "Saint Pierre and Miquelon",
+    "capital": "Saint-Pierre",
+    "shapePath": "shapes/pm.svg",
+    "flagPath": "flags/pm.png"
+  },
+  {
+    "code": "PN",
+    "name": "Pitcairn Islands",
+    "capital": "Adamstown",
+    "shapePath": "shapes/pn.svg",
+    "flagPath": "flags/pn.png"
+  },
+  {
+    "code": "PR",
+    "name": "Puerto Rico",
+    "capital": "San Juan",
+    "shapePath": "shapes/pr.svg",
+    "flagPath": "flags/pr.png"
+  },
+  {
+    "code": "PS",
+    "name": "Palestine",
+    "capital": "Ramallah",
+    "shapePath": "shapes/ps.svg",
+    "flagPath": "flags/ps.png"
+  },
+  {
+    "code": "PT",
+    "name": "Portugal",
+    "capital": "Lisbon",
+    "shapePath": "shapes/pt.svg",
+    "flagPath": "flags/pt.png"
+  },
+  {
+    "code": "PW",
+    "name": "Palau",
+    "capital": "Ngerulmud",
+    "shapePath": "shapes/pw.svg",
+    "flagPath": "flags/pw.png"
+  },
+  {
+    "code": "PY",
+    "name": "Paraguay",
+    "capital": "Asunción",
+    "shapePath": "shapes/py.svg",
+    "flagPath": "flags/py.png"
+  },
+  {
+    "code": "QA",
+    "name": "Qatar",
+    "capital": "Doha",
+    "shapePath": "shapes/qa.svg",
+    "flagPath": "flags/qa.png"
+  },
+  {
+    "code": "RE",
+    "name": "Réunion",
+    "capital": "Saint-Denis",
+    "shapePath": "shapes/re.svg",
+    "flagPath": "flags/re.png"
+  },
+  {
+    "code": "RO",
+    "name": "Romania",
+    "capital": "Bucharest",
+    "shapePath": "shapes/ro.svg",
+    "flagPath": "flags/ro.png"
+  },
+  {
+    "code": "RS",
+    "name": "Serbia",
+    "capital": "Belgrade",
+    "shapePath": "shapes/rs.svg",
+    "flagPath": "flags/rs.png"
+  },
+  {
+    "code": "RU",
+    "name": "Russia",
+    "capital": "Moscow",
+    "shapePath": "shapes/ru.svg",
+    "flagPath": "flags/ru.png"
+  },
+  {
+    "code": "RW",
+    "name": "Rwanda",
+    "capital": "Kigali",
+    "shapePath": "shapes/rw.svg",
+    "flagPath": "flags/rw.png"
+  },
+  {
+    "code": "SA",
+    "name": "Saudi Arabia",
+    "capital": "Riyadh",
+    "shapePath": "shapes/sa.svg",
+    "flagPath": "flags/sa.png"
+  },
+  {
+    "code": "SB",
+    "name": "Solomon Islands",
+    "capital": "Honiara",
+    "shapePath": "shapes/sb.svg",
+    "flagPath": "flags/sb.png"
+  },
+  {
+    "code": "SC",
+    "name": "Seychelles",
+    "capital": "Victoria",
+    "shapePath": "shapes/sc.svg",
+    "flagPath": "flags/sc.png"
+  },
+  {
+    "code": "SD",
+    "name": "Sudan",
+    "capital": "Khartoum",
+    "shapePath": "shapes/sd.svg",
+    "flagPath": "flags/sd.png"
+  },
+  {
+    "code": "SE",
+    "name": "Sweden",
+    "capital": "Stockholm",
+    "shapePath": "shapes/se.svg",
+    "flagPath": "flags/se.png"
+  },
+  {
+    "code": "SG",
+    "name": "Singapore",
+    "capital": "Singapore",
+    "shapePath": "shapes/sg.svg",
+    "flagPath": "flags/sg.png"
+  },
+  {
+    "code": "SH",
+    "name": "Saint Helena, Ascension and Tristan da Cunha",
+    "capital": "Jamestown",
+    "shapePath": "shapes/sh.svg",
+    "flagPath": "flags/sh.png"
+  },
+  {
+    "code": "SI",
+    "name": "Slovenia",
+    "capital": "Ljubljana",
+    "shapePath": "shapes/si.svg",
+    "flagPath": "flags/si.png"
+  },
+  {
+    "code": "SJ",
+    "name": "Svalbard and Jan Mayen",
+    "capital": "Longyearbyen",
+    "shapePath": "shapes/sj.svg",
+    "flagPath": "flags/sj.png"
+  },
+  {
+    "code": "SK",
+    "name": "Slovakia",
+    "capital": "Bratislava",
+    "shapePath": "shapes/sk.svg",
+    "flagPath": "flags/sk.png"
+  },
+  {
+    "code": "SL",
+    "name": "Sierra Leone",
+    "capital": "Freetown",
+    "shapePath": "shapes/sl.svg",
+    "flagPath": "flags/sl.png"
+  },
+  {
+    "code": "SM",
+    "name": "San Marino",
+    "capital": "City of San Marino",
+    "shapePath": "shapes/sm.svg",
+    "flagPath": "flags/sm.png"
+  },
+  {
+    "code": "SN",
+    "name": "Senegal",
+    "capital": "Dakar",
+    "shapePath": "shapes/sn.svg",
+    "flagPath": "flags/sn.png"
+  },
+  {
+    "code": "SO",
+    "name": "Somalia",
+    "capital": "Mogadishu",
+    "shapePath": "shapes/so.svg",
+    "flagPath": "flags/so.png"
+  },
+  {
+    "code": "SR",
+    "name": "Suriname",
+    "capital": "Paramaribo",
+    "shapePath": "shapes/sr.svg",
+    "flagPath": "flags/sr.png"
+  },
+  {
+    "code": "SS",
+    "name": "South Sudan",
+    "capital": "Juba",
+    "shapePath": "shapes/ss.svg",
+    "flagPath": "flags/ss.png"
+  },
+  {
+    "code": "ST",
+    "name": "São Tomé and Príncipe",
+    "capital": "São Tomé",
+    "shapePath": "shapes/st.svg",
+    "flagPath": "flags/st.png"
+  },
+  {
+    "code": "SV",
+    "name": "El Salvador",
+    "capital": "San Salvador",
+    "shapePath": "shapes/sv.svg",
+    "flagPath": "flags/sv.png"
+  },
+  {
+    "code": "SX",
+    "name": "Sint Maarten",
+    "capital": "Philipsburg",
+    "shapePath": "shapes/sx.svg",
+    "flagPath": "flags/sx.png"
+  },
+  {
+    "code": "SY",
+    "name": "Syria",
+    "capital": "Damascus",
+    "shapePath": "shapes/sy.svg",
+    "flagPath": "flags/sy.png"
+  },
+  {
+    "code": "SZ",
+    "name": "Eswatini",
+    "capital": "Mbabane",
+    "shapePath": "shapes/sz.svg",
+    "flagPath": "flags/sz.png"
+  },
+  {
+    "code": "TC",
+    "name": "Turks and Caicos Islands",
+    "capital": "Cockburn Town",
+    "shapePath": "shapes/tc.svg",
+    "flagPath": "flags/tc.png"
+  },
+  {
+    "code": "TD",
+    "name": "Chad",
+    "capital": "N'Djamena",
+    "shapePath": "shapes/td.svg",
+    "flagPath": "flags/td.png"
+  },
+  {
+    "code": "TF",
+    "name": "French Southern and Antarctic Lands",
+    "capital": "Port-aux-Français",
+    "shapePath": "shapes/tf.svg",
+    "flagPath": "flags/tf.png"
+  },
+  {
+    "code": "TG",
+    "name": "Togo",
+    "capital": "Lomé",
+    "shapePath": "shapes/tg.svg",
+    "flagPath": "flags/tg.png"
+  },
+  {
+    "code": "TH",
+    "name": "Thailand",
+    "capital": "Bangkok",
+    "shapePath": "shapes/th.svg",
+    "flagPath": "flags/th.png"
+  },
+  {
+    "code": "TJ",
+    "name": "Tajikistan",
+    "capital": "Dushanbe",
+    "shapePath": "shapes/tj.svg",
+    "flagPath": "flags/tj.png"
+  },
+  {
+    "code": "TK",
+    "name": "Tokelau",
+    "capital": "Fakaofo",
+    "shapePath": "shapes/tk.svg",
+    "flagPath": "flags/tk.png"
+  },
+  {
+    "code": "TL",
+    "name": "Timor-Leste",
+    "capital": "Dili",
+    "shapePath": "shapes/tl.svg",
+    "flagPath": "flags/tl.png"
+  },
+  {
+    "code": "TM",
+    "name": "Turkmenistan",
+    "capital": "Ashgabat",
+    "shapePath": "shapes/tm.svg",
+    "flagPath": "flags/tm.png"
+  },
+  {
+    "code": "TN",
+    "name": "Tunisia",
+    "capital": "Tunis",
+    "shapePath": "shapes/tn.svg",
+    "flagPath": "flags/tn.png"
+  },
+  {
+    "code": "TO",
+    "name": "Tonga",
+    "capital": "Nuku'alofa",
+    "shapePath": "shapes/to.svg",
+    "flagPath": "flags/to.png"
+  },
+  {
+    "code": "TR",
+    "name": "Turkey",
+    "capital": "Ankara",
+    "shapePath": "shapes/tr.svg",
+    "flagPath": "flags/tr.png"
+  },
+  {
+    "code": "TT",
+    "name": "Trinidad and Tobago",
+    "capital": "Port of Spain",
+    "shapePath": "shapes/tt.svg",
+    "flagPath": "flags/tt.png"
+  },
+  {
+    "code": "TW",
+    "name": "Taiwan",
+    "capital": "Taipei",
+    "shapePath": "shapes/tw.svg",
+    "flagPath": "flags/tw.png"
+  },
+  {
+    "code": "TZ",
+    "name": "Tanzania",
+    "capital": "Dodoma",
+    "shapePath": "shapes/tz.svg",
+    "flagPath": "flags/tz.png"
+  },
+  {
+    "code": "UA",
+    "name": "Ukraine",
+    "capital": "Kyiv",
+    "shapePath": "shapes/ua.svg",
+    "flagPath": "flags/ua.png"
+  },
+  {
+    "code": "UG",
+    "name": "Uganda",
+    "capital": "Kampala",
+    "shapePath": "shapes/ug.svg",
+    "flagPath": "flags/ug.png"
+  },
+  {
+    "code": "US",
+    "name": "United States",
+    "capital": "Washington, D.C.",
+    "shapePath": "shapes/us.svg",
+    "flagPath": "flags/us.png"
+  },
+  {
+    "code": "UY",
+    "name": "Uruguay",
+    "capital": "Montevideo",
+    "shapePath": "shapes/uy.svg",
+    "flagPath": "flags/uy.png"
+  },
+  {
+    "code": "UZ",
+    "name": "Uzbekistan",
+    "capital": "Tashkent",
+    "shapePath": "shapes/uz.svg",
+    "flagPath": "flags/uz.png"
+  },
+  {
+    "code": "VA",
+    "name": "Vatican City",
+    "capital": "Vatican City",
+    "shapePath": "shapes/va.svg",
+    "flagPath": "flags/va.png"
+  },
+  {
+    "code": "VC",
+    "name": "Saint Vincent and the Grenadines",
+    "capital": "Kingstown",
+    "shapePath": "shapes/vc.svg",
+    "flagPath": "flags/vc.png"
+  },
+  {
+    "code": "VE",
+    "name": "Venezuela",
+    "capital": "Caracas",
+    "shapePath": "shapes/ve.svg",
+    "flagPath": "flags/ve.png"
+  },
+  {
+    "code": "VG",
+    "name": "British Virgin Islands",
+    "capital": "Road Town",
+    "shapePath": "shapes/vg.svg",
+    "flagPath": "flags/vg.png"
+  },
+  {
+    "code": "VI",
+    "name": "United States Virgin Islands",
+    "capital": "Charlotte Amalie",
+    "shapePath": "shapes/vi.svg",
+    "flagPath": "flags/vi.png"
+  },
+  {
+    "code": "VN",
+    "name": "Vietnam",
+    "capital": "Hanoi",
+    "shapePath": "shapes/vn.svg",
+    "flagPath": "flags/vn.png"
+  },
+  {
+    "code": "VU",
+    "name": "Vanuatu",
+    "capital": "Port Vila",
+    "shapePath": "shapes/vu.svg",
+    "flagPath": "flags/vu.png"
+  },
+  {
+    "code": "WF",
+    "name": "Wallis and Futuna",
+    "capital": "Mata-Utu",
+    "shapePath": "shapes/wf.svg",
+    "flagPath": "flags/wf.png"
+  },
+  {
+    "code": "WS",
+    "name": "Samoa",
+    "capital": "Apia",
+    "shapePath": "shapes/ws.svg",
+    "flagPath": "flags/ws.png"
+  },
+  {
+    "code": "YE",
+    "name": "Yemen",
+    "capital": "Sana'a",
+    "shapePath": "shapes/ye.svg",
+    "flagPath": "flags/ye.png"
+  },
+  {
+    "code": "YT",
+    "name": "Mayotte",
+    "capital": "Mamoudzou",
+    "shapePath": "shapes/yt.svg",
+    "flagPath": "flags/yt.png"
+  },
+  {
+    "code": "ZA",
+    "name": "South Africa",
+    "capital": "Pretoria",
+    "shapePath": "shapes/za.svg",
+    "flagPath": "flags/za.png"
+  },
+  {
+    "code": "ZM",
+    "name": "Zambia",
+    "capital": "Lusaka",
+    "shapePath": "shapes/zm.svg",
+    "flagPath": "flags/zm.png"
+  },
+  {
+    "code": "ZW",
+    "name": "Zimbabwe",
+    "capital": "Harare",
+    "shapePath": "shapes/zw.svg",
+    "flagPath": "flags/zw.png"
+  }
+]

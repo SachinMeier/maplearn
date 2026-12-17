@@ -66,7 +66,7 @@ test('home, microstate preference, guess scoring, reveal, menu, and reload', { t
   await page.getByRole('button', { name: 'Open menu' }).click();
   await page.getByRole('link', { name: 'Home', exact: true }).click();
   await expect(page.locator('#home')).toBeVisible();
-  await expect(page.getByRole('link', { name: /GeoLearn/ })).toHaveAttribute('target', '_blank');
+  await expect(page.getByRole('link', { name: 'Flashcards' })).toHaveAttribute('href', './flashcards/');
   expect(errors).toEqual([]);
 });
 

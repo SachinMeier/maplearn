@@ -89,7 +89,7 @@ async function saveMap(map, progress = () => {}) {
     }
     try {
       const cache = await caches.open(name);
-      for (const [index, path] of map.files.entries()) {
+      const downloadFile = async (path, index) => {
         progress({ done: index, total: map.files.length });
         const url = new URL(absolute(path));
         url.searchParams.set('v', map.fileHashes[path]);
@@ -99,6 +99,11 @@ async function saveMap(map, progress = () => {}) {
         const hash = [...new Uint8Array(digest)].map(byte => byte.toString(16).padStart(2, '0')).join('');
         if (hash !== map.fileHashes[path]) throw new Error('Map files changed during download.');
         await cache.put(absolute(path), response);
+      };
+      // Bound parallel requests for the hundreds of small flashcard images.
+      const batchSize = map.id === 'flashcards' ? 6 : 1;
+      for (let i = 0; i < map.files.length; i += batchSize) {
+        await Promise.all(map.files.slice(i, i + batchSize).map((path, j) => downloadFile(path, i + j)));
       }
       // Commit only a complete, validated bundle. Keep the previous copy on failure.
       await cache.put(marker, new Response(JSON.stringify({ savedAt: Date.now() })));
@@ -155,13 +160,19 @@ self.addEventListener('fetch', event => {
     })());
     return;
   }
-  const map = mapURLs.get(request.url);
+  if (request.mode === 'navigate' && url.origin + url.pathname === absolute('flashcards')) {
+    event.respondWith(Response.redirect(absolute('flashcards/')));
+    return;
+  }
+  const key = request.mode === 'navigate' && url.origin + url.pathname === absolute('flashcards/')
+    ? absolute('flashcards/index.html') : request.url;
+  const map = mapURLs.get(key);
   if (map) {
     event.respondWith((async () => {
       await initialized;
       if (saved.has(map.id)) {
         const cache = await caches.open(saved.get(map.id));
-        const response = await cache.match(request);
+        const response = await cache.match(key);
         if (response) return response;
         saved.delete(map.id);
       }

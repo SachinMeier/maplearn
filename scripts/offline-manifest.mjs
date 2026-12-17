@@ -16,9 +16,18 @@ export async function writeOfflineManifest(root) {
     return digest.digest('hex').slice(0, 20);
   };
   const catalog = [];
-  for (const map of maps) {
-    const files = [map.svg, map.countries, map.svg.replace('.svg', '.manifest.json'), ...(map.extraFiles ?? [])]
-      .map(path => path.replace(/^\.\//, ''));
+  const bundles = maps.map(map => ({
+    id: map.id,
+    files: [map.svg, map.countries, map.svg.replace('.svg', '.manifest.json'), ...(map.extraFiles ?? [])]
+      .map(path => path.replace(/^\.\//, '')),
+  }));
+  const cards = JSON.parse(await readFile(new URL('flashcards/data/cards.json', root), 'utf8'));
+  bundles.push({
+    id: 'flashcards',
+    files: ['index.html', 'app.js', 'styles.css', 'data/cards.json', 'data/countries.json',
+      ...cards.flatMap(card => [card.shapePath, card.flagPath])].map(path => 'flashcards/' + path),
+  });
+  for (const { id, files } of bundles) {
     let bytes = 0;
     const fileHashes = {};
     for (const path of files) {
@@ -26,7 +35,7 @@ export async function writeOfflineManifest(root) {
       bytes += data.length;
       fileHashes[path] = createHash('sha256').update(data).digest('hex');
     }
-    catalog.push({ id: map.id, files, fileHashes, bytes, version: await hash(files) });
+    catalog.push({ id, files, fileHashes, bytes, version: await hash(files) });
   }
   await writeFile(new URL('offline-catalog.json', root), JSON.stringify({ maps: catalog }) + '\n');
   // A map-only release must also get an isolated catalog/interface cache.
