@@ -368,3 +368,16 @@ The Map screenshots workflow compares the base and head SVGs for each changed ma
 To request screenshots for an existing map PR, push a trusted revision containing the workflow to a branch named `screenshots/pr-NUMBER`. For example, run `git push origin HEAD:refs/heads/screenshots/pr-15` for PR #15. The workflow reads the PR's current revisions. The workflow needs no App key and has read-only repository access.
 
 Signed-in users with repository read access can download the artifact for 14 days. To share it in a PR, copy the download link from the run summary into the PR description. Check the head commit before sharing. GitHub App installation tokens cannot upload native PR attachments.
+
+## Flashcards
+
+Open `/flashcards/` or select Flashcards under Other. Download the deck from
+the home page for offline practice. The download includes Outlines, Flags,
+and Capitals. The browser stores scores and filters on this site.
+
+The 243 cards and country metadata come from gquiz. The outlines come from
+[mapsicon](https://github.com/djaiss/mapsicon), with the Bahamas outline from
+Natural Earth 1:10m Admin 0 Countries v5.1.2. The flag PNGs are local copies
+of the original [FlagCDN](https://flagcdn.com/) images at 640 pixels wide.
+The build reads `flashcards/data/cards.json` to include each image in the
+offline download.

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Flashcards · Terra Cognita</title>
+    <meta name="theme-color" content="#1a2420" />
+    <link rel="icon" href="../favicon.ico" />
+    <link rel="stylesheet" href="../assets/royal/fonts/fonts.css" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app" id="app">
+      <header class="topbar">
+        <div>
+          <a class="home" href="../">← Terra Cognita</a>
+          <h1>Flashcards</h1>
+          <div class="header-selects">
+            <select id="modeSelect" aria-label="Practice mode">
+              <option value="outlines">Outlines</option>
+              <option value="flags">Flags</option>
+              <option value="capitals">Capitals</option>
+            </select>
+            <div class="continent-dropdown" id="continentDropdown">
+              <button type="button" class="continent-btn" id="continentBtn">All Continents</button>
+              <div class="continent-panel hidden" id="continentPanel">
+                <label class="continent-option"><input type="checkbox" value="Africa" checked /> Africa</label>
+                <label class="continent-option"><input type="checkbox" value="Asia" checked /> Asia</label>
+                <label class="continent-option"><input type="checkbox" value="Europe" checked /> Europe</label>
+                <label class="continent-option"><input type="checkbox" value="North America" checked /> N. America</label>
+                <label class="continent-option"><input type="checkbox" value="South America" checked /> S. America</label>
+                <label class="continent-option"><input type="checkbox" value="Oceania" checked /> Oceania</label>
+                <div class="continent-divider"></div>
+                <label class="continent-option"><input type="checkbox" id="microstateToggle" checked /> Include microstates</label>
+              </div>
+            </div>
+            <button
+              id="searchToggle"
+              class="icon-btn search-toggle"
+              type="button"
+              aria-label="Open country search"
+              aria-controls="countrySearch"
+              aria-expanded="false"
+            >
+              <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+                <path d="m21 21-4.35-4.35" />
+                <circle cx="11" cy="11" r="7" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <section class="search-wrap" aria-label="Country search">
+        <input id="countrySearch" type="text" placeholder="Search country or code (e.g. Rwanda or RW)" autocomplete="off" />
+        <ul id="searchResults" class="search-results hidden" role="listbox" aria-label="Country suggestions"></ul>
+      </section>
+
+      <section class="stats" aria-live="polite">
+        <div class="study-tools">
+          <button id="backBtn" class="back-btn" aria-label="Previous card" disabled>&#8634;</button>
+          <button id="freezeBtn" class="back-btn freeze-btn" type="button" aria-label="Freeze score lists" aria-pressed="false"><span aria-hidden="true">❄️</span></button>
+        </div>
+        <span id="progress">0 / 0</span>
+        <span id="score"><button id="wrongScore" class="score-tap" title="Wrong answers">✕ 0</button> <button id="rightScore" class="score-tap" title="Right answers">✓ 0</button></span>
+      </section>
+
+      <div class="marquee" aria-hidden="true"><span id="lamp"></span></div>
+      <section class="card-wrap">
+        <div class="face" id="under" aria-hidden="true" inert></div>
+        <div id="slide">
+          <article class="card" id="card" aria-label="Flash card">
+            <div class="face front" id="front"></div>
+            <div class="face back" id="back"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="actions">
+        <button id="wrongBtn" class="btn wrong">← Wrong</button>
+        <button id="flipBtn" class="btn neutral">Tap / Flip</button>
+        <button id="rightBtn" class="btn right">Right →</button>
+      </section>
+
+      <p class="hint">Swipe left = wrong, swipe right = right</p>
+      <div id="toast" class="toast" aria-live="assertive"></div>
+
+      <dialog id="scoreModal" class="score-modal">
+        <form method="dialog" class="score-modal-inner">
+          <header class="score-modal-header">
+            <h2 id="scoreModalTitle">Wrong Answers</h2>
+            <button class="icon-btn" aria-label="Close modal">&times;</button>
+          </header>
+          <ul id="scoreModalList" class="score-modal-list"></ul>
+          <button id="clearListBtn" type="button" class="btn neutral score-modal-clear">Clear List</button>
+        </form>
+      </dialog>
+
+    </main>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

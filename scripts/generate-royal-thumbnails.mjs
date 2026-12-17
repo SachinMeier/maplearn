@@ -12,7 +12,7 @@ const replaceColors = source => {
  return source.replace(/#[0-9a-fA-F]{3,8}\b/g, c=>colors[c.toLowerCase()]||c)
    .replace(/<style>[\s\S]*?<\/style>/g,'').replace(/<title>[\s\S]*?<\/title>/g,'').replace(/<desc>[\s\S]*?<\/desc>/g,'');
 };
-for (const map of [...maps, {id:'geolearn',name:'GeoLearn'}]) {
+for (const map of [...maps, {id:'geolearn',name:'Flashcards'}]) {
  const id=map.id;
  let viewBox,body;
  if (id==='geolearn') {
