@@ -339,13 +339,14 @@ function shuffle(arr) {
   return arr;
 }
 
-function showToast(msg) {
+function showToast(msg, { grading = false } = {}) {
   if (toastTimer) {
     clearTimeout(toastTimer);
     toastTimer = null;
   }
 
   toast.textContent = msg;
+  toast.classList.toggle('grading', grading);
   toast.classList.add('show');
   toastTimer = setTimeout(() => {
     toast.classList.remove('show');
@@ -483,11 +484,12 @@ async function grade(ok, swipeDx = null) {
   try {
     if (swipeDx === null) {
       flipped = true;
-      showToast(result);
+      showToast(result, { grading: true });
       render();
       await sleep(ANSWER_PREVIEW_MS);
     } else {
-      showToast(result + ' · ' + (mode === 'capitals' ? current.capital || 'Unknown capital' : current.name));
+      const answer = mode === 'capitals' ? current.capital || 'Unknown capital' : current.name;
+      showToast(result + ' · ' + answer, { grading: true });
       const exit = Math.sign(swipeDx) * (innerWidth + slide.offsetHeight / 3);
       slide.style.transition = 'transform 240ms cubic-bezier(.25,.55,.6,1)';
       slide.style.transform = motion(exit);
@@ -566,22 +568,27 @@ function motion(dx) {
   return `translate3d(${dx}px,0,0) rotate(${Math.max(-16, Math.min(16, dx * .045))}deg)`;
 }
 
+const SWIPE_DISTANCE = 70;
+const TOUCH_EDGE = 8;
+
 slide.addEventListener('pointerdown', e => {
+  if (!e.isPrimary || e.button !== 0) return;
   suppressClick = false;
-  if (!hasCards() || gradingInProgress || !e.isPrimary || e.button !== 0) return;
-  drag = { id: e.pointerId, start: e.clientX };
+  if (!hasCards() || gradingInProgress) return;
+  drag = { id: e.pointerId, start: e.clientX, startY: e.clientY, dx: 0 };
   card.setPointerCapture(e.pointerId);
 });
 
 slide.addEventListener('pointermove', e => {
   if (drag?.id !== e.pointerId) return;
   const dx = e.clientX - drag.start;
-  if (!suppressClick && Math.abs(dx) < 6) return;
   if (!suppressClick) {
+    if (Math.abs(dx) < 6 || Math.abs(dx) < Math.abs(e.clientY - drag.startY)) return;
     clearTimeout(lampTimer);
     under.classList.add('visible');
     suppressClick = true;
   }
+  drag.dx = dx;
   if (cards.length === 1) {
     const complete = dx > 0 && !freezeMode;
     if (complete !== !!under.querySelector('.complete-state')) {
@@ -591,14 +598,21 @@ slide.addEventListener('pointermove', e => {
   slide.style.transition = 'none';
   slide.style.transform = motion(dx);
   lamp.className = Math.abs(dx) < 15 ? '' : dx > 0 ? 'right' : 'wrong';
+
+  // The screen can stop reporting touches before we get a release.
+  if (e.pointerType === 'touch' && Math.abs(dx) >= SWIPE_DISTANCE &&
+      (dx > 0 ? e.clientX >= innerWidth - TOUCH_EDGE : e.clientX <= TOUCH_EDGE)) {
+    endDrag(e);
+  }
 });
 
 function endDrag(e) {
   if (drag?.id !== e.pointerId) return;
-  const dx = e.clientX - drag.start;
+  // Cancellation and capture loss can report stale or zero coordinates.
+  const dx = e.type === 'pointerup' ? e.clientX - drag.start : drag.dx;
   drag = null;
   if (!suppressClick) return;
-  if (e.type === 'pointerup' && Math.abs(dx) >= 70) {
+  if ((e.type === 'pointerup' || e.pointerType === 'touch') && Math.abs(dx) >= SWIPE_DISTANCE) {
     grade(dx > 0, dx);
   } else {
     slide.style.transition = 'transform 180ms ease-out';

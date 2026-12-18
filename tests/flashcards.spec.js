@@ -13,6 +13,11 @@ test('search, flip, grade, review, freeze and return to the atlas', async ({ pag
   await expect(page.locator('#back')).toContainText('Kigali');
   await page.locator('#rightBtn').click();
   await expect(page.locator('#lamp')).toHaveClass('right');
+  const toast = page.locator('#toast.show');
+  await expect(toast).toHaveText('Correct!');
+  await toast.evaluate(el => Promise.all(el.getAnimations().map(a => a.finished)));
+  await expect(toast).toHaveCSS('opacity', isMobile ? '0' : '1');
+  await expect(page.locator('#card')).toHaveClass(/flipped/);
   await expect(page.locator('#front')).not.toContainText('Rwanda');
   await page.locator('#rightScore').click();
   await expect(page.locator('#scoreModalList')).toContainText('Rwanda');
@@ -27,6 +32,37 @@ test('search, flip, grade, review, freeze and return to the atlas', async ({ pag
   await expect(page.locator('#home')).toBeVisible();
 });
 
+async function touchInput(page) {
+  const client = await page.context().newCDPSession(page);
+  return (type, x) => client.send('Input.dispatchTouchEvent', {
+    type, touchPoints: x == null ? [] : [{ x, y: 405 }],
+  });
+}
+
+test('touch swipe finishes at either screen edge or on interrupted release', async ({ page, isMobile }) => {
+  test.skip(!isMobile);
+  await page.goto('/flashcards/');
+  const touch = await touchInput(page);
+  const width = page.viewportSize().width;
+  await expect(page.locator('#progress')).toHaveText('1 / 243');
+  for (const [x, progress] of [[width - 1, 2], [0, 3]]) {
+    const next = await page.locator('#under img').getAttribute('src');
+    await touch('touchStart', 190);
+    await touch('touchMove', x);
+    // No touchEnd yet. The card must leave the screen on its own.
+    await expect(page.locator('#progress')).toHaveText(`${progress} / 243`);
+    await expect(page.locator('#front img')).toHaveAttribute('src', next);
+    await touch('touchEnd');
+  }
+  await touch('touchStart', 190);
+  await touch('touchMove', 320);
+  await touch('touchCancel');
+  await expect(page.locator('#progress')).toHaveText('4 / 243');
+  await expect(page.locator('#rightScore')).toHaveText('✓ 2');
+  await expect(page.locator('#wrongScore')).toHaveText('✕ 1');
+  await expect(page.locator('#card')).not.toHaveClass(/flipped/);
+});
+
 test('touch drag reveals the next front and can be cancelled or committed', async ({ page, isMobile }) => {
   test.skip(!isMobile);
   await page.route('**/data/cards.json', async route => {
@@ -35,10 +71,7 @@ test('touch drag reveals the next front and can be cancelled or committed', asyn
   });
   await page.goto('/flashcards/');
   await expect(page.locator('#progress')).toHaveText('1 / 2');
-  const client = await page.context().newCDPSession(page);
-  const touch = (type, x) => client.send('Input.dispatchTouchEvent', {
-    type, touchPoints: x ? [{ x, y: 405 }] : [],
-  });
+  const touch = await touchInput(page);
   for (const dx of [42, -128, 128]) {
     const front = page.locator('#front img');
     const current = await front.getAttribute('src');
