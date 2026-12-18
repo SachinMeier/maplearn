@@ -25,7 +25,7 @@
     "arcs": 2150,
     "sharedArcs": 750,
     "vertices": 235413,
-    "svgBytes": 9437033
+    "svgBytes": 9727279
   },
   "referenceWater": {
     "sources": [
@@ -184,7 +184,7 @@
         "note": "All water classes, including unnamed and ocean polygons at the Golden Gate. Native shoreline vertices retained, clipped to the recorded inlet rectangles. Complements the regional outlet snapshot; no inferred straight channel bridges."
       }
     ],
-    "note": "Continuous main stems include reservoir centerlines; Census polygons retain wide tidal outlets. Columbia and Yukon begin at the Canadian border. Colorado ends at its downstream crossing into Mexico. Rivers are geographic context, not quiz targets.",
+    "note": "Border reaches follow the Census state mesh, including historical bends. Other main stems include reservoir centerlines; Census polygons retain wide tidal outlets. Columbia and Yukon begin at the Canadian border. Colorado ends at its downstream crossing into Mexico. Rivers are geographic context, not quiz targets.",
     "rivers": [
       {
         "name": "Mississippi",
@@ -195,7 +195,7 @@
         "outlet": "coast",
         "inset": "contiguous",
         "maxSourceJoinDegrees": 0.010659261559787817,
-        "vertices": 1185,
+        "vertices": 4641,
         "outletGap": 0.079,
         "outletPoint": [
           754.261,
@@ -210,11 +210,11 @@
         "outlet": "Mississippi",
         "inset": "contiguous",
         "maxSourceJoinDegrees": 0.008073080267150241,
-        "vertices": 1329,
-        "outletGap": 0.019,
+        "vertices": 2557,
+        "outletGap": 0.366,
         "outletPoint": [
-          723.459,
-          333.519
+          723.803,
+          333.56
         ]
       },
       {
@@ -225,11 +225,11 @@
         "outlet": "Mississippi",
         "inset": "contiguous",
         "maxSourceJoinDegrees": 0.00008200000000613272,
-        "vertices": 563,
+        "vertices": 2539,
         "outletGap": 0,
         "outletPoint": [
-          746.093,
-          378.269
+          745.915,
+          378.216
         ]
       },
       {
@@ -241,10 +241,10 @@
         "inset": "contiguous",
         "maxSourceJoinDegrees": 0,
         "vertices": 615,
-        "outletGap": 0.063,
+        "outletGap": 0.422,
         "outletPoint": [
-          712.149,
-          460.486
+          712.233,
+          460.837
         ]
       },
       {
@@ -255,11 +255,11 @@
         "outlet": "Ohio",
         "inset": "contiguous",
         "maxSourceJoinDegrees": 0,
-        "vertices": 381,
-        "outletGap": 0.003,
+        "vertices": 393,
+        "outletGap": 0.07,
         "outletPoint": [
-          756.424,
-          374.711
+          756.469,
+          374.662
         ]
       },
       {
@@ -271,10 +271,10 @@
         "inset": "contiguous",
         "maxSourceJoinDegrees": 0,
         "vertices": 404,
-        "outletGap": 0,
+        "outletGap": 0.057,
         "outletPoint": [
-          759.318,
-          373.314
+          759.373,
+          373.327
         ]
       },
       {
@@ -300,11 +300,11 @@
         "outlet": "Missouri",
         "inset": "contiguous",
         "maxSourceJoinDegrees": 0,
-        "vertices": 76,
-        "outletGap": 0,
+        "vertices": 75,
+        "outletGap": 0.084,
         "outletPoint": [
-          613.393,
-          281.011
+          613.331,
+          281.067
         ]
       },
       {
@@ -315,7 +315,7 @@
         "outlet": "Platte",
         "inset": "contiguous",
         "maxSourceJoinDegrees": 0.004660355029389529,
-        "vertices": 339,
+        "vertices": 338,
         "outletGap": 0,
         "outletPoint": [
           530.824,
@@ -345,7 +345,7 @@
         "outlet": "Missouri",
         "inset": "contiguous",
         "maxSourceJoinDegrees": 0,
-        "vertices": 65,
+        "vertices": 64,
         "outletGap": 0,
         "outletPoint": [
           637.708,
@@ -358,7 +358,7 @@
         "outlet": "Atchafalaya Bay",
         "inset": "contiguous",
         "maxSourceJoinDegrees": 0,
-        "vertices": 1783,
+        "vertices": 1690,
         "outletGap": 0.047,
         "outletPoint": [
           713.53,
@@ -374,11 +374,11 @@
         "outlet": "Atchafalaya",
         "inset": "contiguous",
         "maxSourceJoinDegrees": 0.0025681779533308214,
-        "vertices": 723,
+        "vertices": 2375,
         "outletGap": 0,
         "outletPoint": [
-          701.253,
-          530.045
+          701.939,
+          529.216
         ]
       },
       {
@@ -389,11 +389,11 @@
         "outlet": "Mexico continuation",
         "inset": "contiguous",
         "maxSourceJoinDegrees": 0.004760706250117615,
-        "vertices": 708,
-        "outletGap": 0.374,
+        "vertices": 1471,
+        "outletGap": 0,
         "outletPoint": [
-          221.272,
-          456.846
+          221.288,
+          456.87
         ]
       },
       {
@@ -420,11 +420,11 @@
         "outlet": "Pacific tidal water",
         "inset": "contiguous",
         "maxSourceJoinDegrees": 0.023809491069726168,
-        "vertices": 363,
-        "outletGap": 0.003,
+        "vertices": 538,
+        "outletGap": 0,
         "outletPoint": [
-          148.08,
-          86.598
+          148.005,
+          86.438
         ]
       },
       {
@@ -435,7 +435,7 @@
         "outlet": "Columbia",
         "inset": "contiguous",
         "maxSourceJoinDegrees": 0.023809491069726168,
-        "vertices": 561,
+        "vertices": 1101,
         "outletGap": 0.053,
         "outletPoint": [
           217.856,
@@ -450,11 +450,11 @@
         "outlet": "coast",
         "inset": "contiguous",
         "maxSourceJoinDegrees": 0.001839095973566862,
-        "vertices": 1030,
-        "outletGap": 0.195,
+        "vertices": 5776,
+        "outletGap": 0,
         "outletPoint": [
-          585.084,
-          657.536
+          585.097,
+          657.755
         ]
       },
       {
@@ -480,7 +480,7 @@
         "outlet": "San Francisco Bay",
         "inset": "contiguous",
         "maxSourceJoinDegrees": 0.00020280039448219184,
-        "vertices": 258,
+        "vertices": 257,
         "outletGap": 0,
         "outletPoint": [
           119.695,
@@ -525,11 +525,11 @@
         "outlet": "Delaware Bay",
         "inset": "contiguous",
         "maxSourceJoinDegrees": 0,
-        "vertices": 202,
-        "outletGap": 0.021,
+        "vertices": 913,
+        "outletGap": 0.013,
         "outletPoint": [
-          1003.491,
-          263.431
+          1003.548,
+          263.404
         ]
       },
       {
@@ -555,7 +555,7 @@
         "outlet": "Chesapeake Bay",
         "inset": "contiguous",
         "maxSourceJoinDegrees": 0,
-        "vertices": 93,
+        "vertices": 463,
         "outletGap": 0.038,
         "outletPoint": [
           971.31,
@@ -570,7 +570,7 @@
         "outlet": "coast",
         "inset": "contiguous",
         "maxSourceJoinDegrees": 0,
-        "vertices": 199,
+        "vertices": 1125,
         "outletGap": 1.463,
         "outletPoint": [
           1044.544,
@@ -585,7 +585,7 @@
         "outlet": "coast",
         "inset": "contiguous",
         "maxSourceJoinDegrees": 0.0022394653379824683,
-        "vertices": 51,
+        "vertices": 50,
         "outletGap": 0.344,
         "outletPoint": [
           848.513,
@@ -600,11 +600,11 @@
         "outlet": "Apalachicola",
         "inset": "contiguous",
         "maxSourceJoinDegrees": 0.0022394653379824683,
-        "vertices": 245,
-        "outletGap": 0.041,
+        "vertices": 767,
+        "outletGap": 0,
         "outletPoint": [
-          847.558,
-          526.006
+          847.817,
+          526.165
         ]
       },
       {
@@ -615,11 +615,11 @@
         "outlet": "coast",
         "inset": "contiguous",
         "maxSourceJoinDegrees": 0.00025835827836259175,
-        "vertices": 158,
-        "outletGap": 0.038,
+        "vertices": 1189,
+        "outletGap": 0,
         "outletPoint": [
-          926.492,
-          482.003
+          926.131,
+          481.88
         ]
       },
       {
@@ -630,11 +630,11 @@
         "outlet": "Savannah",
         "inset": "contiguous",
         "maxSourceJoinDegrees": 0.0012920607570850544,
-        "vertices": 24,
+        "vertices": 176,
         "outletGap": 0,
         "outletPoint": [
-          878.45,
-          430.132
+          878.343,
+          430.29
         ]
       },
       {
@@ -645,11 +645,11 @@
         "outlet": "Tugaloo",
         "inset": "contiguous",
         "maxSourceJoinDegrees": 0,
-        "vertices": 30,
+        "vertices": 183,
         "outletGap": 0,
         "outletPoint": [
-          866.482,
-          423.111
+          866.598,
+          423.097
         ]
       },
       {
@@ -683,6 +683,50 @@
         ]
       }
     ],
+    "channel": {
+      "name": "Old River Outflow Channel",
+      "from": "Mississippi",
+      "to": "Atchafalaya",
+      "points": [
+        [
+          704.509,
+          528.496
+        ],
+        [
+          704.404,
+          528.754
+        ],
+        [
+          704.304,
+          528.884
+        ],
+        [
+          704.14,
+          529.016
+        ],
+        [
+          703.995,
+          529.098
+        ],
+        [
+          703.826,
+          529.13
+        ],
+        [
+          703.274,
+          529.131
+        ],
+        [
+          702.639,
+          529.172
+        ],
+        [
+          701.939,
+          529.216
+        ]
+      ],
+      "source": "assets/maps/sources/tiger-us-rivers.geojson.gz"
+    },
     "sanFranciscoBay": {
       "minimumChannelWidth": 1.3,
       "passages": [

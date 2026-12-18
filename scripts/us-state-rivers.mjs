@@ -139,7 +139,99 @@ function trimAtLongitude(points, longitude) {
   return [[longitude, a[1] + t * (b[1] - a[1])], ...points.slice(i)];
 }
 
-export async function usStateRivers(projectors, coastlines) {
+// Downstream limits of the river portions of the Census borders. Anchors pick
+// vertices, never new coordinates. Single owners denote international borders.
+// Omitted limits use the existing main-stem endpoint (including tidal outlets).
+const borderReaches = {
+  Mississippi: [['MN WI', 'IA WI', 'IA IL', 'IL MO', 'KY MO', 'MO TN', 'AR TN', 'AR MS', 'LA MS'],
+    [-92.80799, 44.75147], [-91.63694, 30.9994], 'interior'],
+  Missouri: [['NE SD', 'IA NE', 'MO NE', 'KS MO'], [-98.49853, 42.99856], [-94.6083, 39.11795], 'interior'],
+  Ohio: [['OH WV', 'KY OH', 'IN KY', 'IL KY'], [-80.51898, 40.63881], [-89.1327, 36.98218]],
+  Tennessee: [['AL MS'], [-88.09788, 34.8922], [-88.20009, 34.99564], 'interior'],
+  Red: [['OK TX', 'AR TX'], [-100.00039, 34.56052], [-94.04346, 33.55224], 'interior'],
+  Colorado: [['AZ NV', 'AZ CA', 'AZ'], [-114.04394, 36.19336], [-114.8127, 32.49402]],
+  Columbia: [['OR WA'], [-118.9872, 45.99979]],
+  Snake: [['ID OR', 'ID WA'], [-117.02666, 43.8081], [-117.03981, 46.42543], 'interior'],
+  'Rio Grande': [['NM TX', 'TX'], [-106.58266, 32.00076], [-97.14724, 25.9564]],
+  Delaware: [['NY PA', 'NJ PA'], [-75.35967, 41.99943]],
+  Potomac: [['MD WV', 'MD VA'], null, [-77.11975, 38.93436], 'head'],
+  Connecticut: [['NH VT'], [-71.46458, 45.01364], [-72.45851, 42.72684], 'interior'],
+  Chattahoochee: [['AL GA', 'FL GA'], [-85.18413, 32.87054], [-84.86468, 30.71152]],
+  Chattooga: [['GA SC'], [-83.10958, 35.0012], [-83.35558, 34.708319]],
+  Tugaloo: [['GA SC'], [-83.35558, 34.708319], [-82.818593, 34.366034], 'whole'],
+  Savannah: [['GA SC'], [-82.818593, 34.366034], [-80.90767, 32.03813], 'whole'],
+};
+
+// Walk the actual mesh in either direction. Ownership can alternate several
+// times along one bend (Kentucky Bend), and some pairs have detached islands.
+function followBorder(name, route, project, borders) {
+  const [owners, start, end, span = 'mouth'] = borderReaches[name];
+  const nodes = new Map();
+  function node(point) {
+    const key = point.join(',');
+    if (!nodes.has(key)) nodes.set(key, { point, neighbors: [] });
+    return nodes.get(key);
+  }
+  for (const owner of owners) for (const arc of borders.get(owner)) {
+    if (!distance(arc[0], arc.at(-1))) continue;
+    let previous = node(arc[0]);
+    for (const point of arc.slice(1)) {
+      const next = node(point);
+      previous.neighbors.push(next);
+      next.neighbors.push(previous);
+      previous = next;
+    }
+  }
+  const nearest = p => [...nodes.values()].reduce((a, b) => distance(p, a.point) < distance(p, b.point) ? a : b);
+  const from = nearest(start ? project(start) : route[0]);
+  const to = nearest(end ? project(end) : route.at(-1));
+  const queue = [from];
+  from.previous = null;
+  for (const current of queue) {
+    if (current === to) break;
+    for (const next of current.neighbors) if (next.previous === undefined) {
+      next.previous = current;
+      queue.push(next);
+    }
+  }
+  assert(to.previous, name + ' has a disconnected border');
+  const reach = [];
+  for (let cursor = to; cursor; cursor = cursor.previous) reach.push(cursor.point);
+  reach.reverse();
+  const entry = closestPoint(from.point, [route]), exit = closestPoint(to.point, [route]);
+  assert(entry.index < exit.index && entry.distance < 2 && exit.distance < 2, name + ' misses its border');
+  const head = span === 'whole' || span === 'head' ? [] : route.slice(0, entry.index);
+  const tail = span === 'interior' || span === 'head'
+    ? route.slice(exit.index) : [];
+  return [...head, ...reach, ...tail];
+}
+
+// Generalized centerlines traced between the banks in tiger-us-rivers.geojson.gz
+// (Red Riv, Old River Outflow Chnnl and Atchafalaya Riv). The outflow joins
+// the Red at the head of the Atchafalaya, upstream of the Natural Earth split.
+// https://pubs.usgs.gov/wri/wri97-4223/pdf/wri97-4223.pdf#page=24
+function oldRiverJunction(rivers, project) {
+  const river = name => rivers.find(r => r.name === name).points;
+  const red = river('Red'), atchafalaya = river('Atchafalaya');
+  const junction = project([-91.713, 31.064]);
+  const upper = closestPoint(project([-91.71629, 31.13487]), [red]);
+  red.splice(upper.index, red.length, upper.point.map(round),
+    ...[[-91.715, 31.116], [-91.715, 31.094], [-91.721, 31.086], [-91.718, 31.078]].map(project), junction);
+  const lower = closestPoint(project([-91.76833, 31.00551]), [atchafalaya]);
+  atchafalaya.splice(0, lower.index, junction,
+    ...[[-91.718, 31.053], [-91.723, 31.042], [-91.733, 31.034], [-91.748, 31.023]].map(project));
+
+  const mississippi = river('Mississippi');
+  const intake = closestPoint(project([-91.595, 31.084]), [mississippi]);
+  assert(intake.distance < .2, 'Missing Old River intake');
+  const start = intake.point.map(round);
+  mississippi.splice(intake.index, 0, start);
+  const points = [start, ...[[-91.596, 31.078], [-91.601, 31.073], [-91.609, 31.068],
+    [-91.616, 31.065], [-91.624, 31.064], [-91.65, 31.065], [-91.68, 31.0645]].map(project), junction];
+  return { name: 'Old River Outflow Channel', from: 'Mississippi', to: 'Atchafalaya', points };
+}
+
+export async function usStateRivers(projectors, coastlines, borders) {
   const data = await readReferenceSource('assets/maps/sources/ne_10m_rivers_lake_centerlines.v5.1.2.geojson.gz', 'bb854a900ecbd3b408df46d5e16e3e0f974ba55993f9d8b5c26e855273c0905a');
   const atchafalaya = await readReferenceSource('assets/maps/sources/ne_10m_atchafalaya.v5.1.2.geojson.gz', '96e040b31f4c1c573a192e7d69a236122cbc575d64cee93429f69a5944d71fee');
   atchafalaya.source.url = 'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_rivers_north_america.geojson';
@@ -183,8 +275,13 @@ export async function usStateRivers(projectors, coastlines) {
       route = [...route.slice(0, crossing), tail[0]];
       outlet = 'Mexico continuation';
     }
-    return { name, ids, outlet: outlet ?? 'coast', inset, maxSourceJoinDegrees, points: route.map(projectors[inset]) };
+    let points = route.map(projectors[inset]);
+    if (borderReaches[name]) points = followBorder(name, points, projectors[inset], borders);
+    return { name, ids, outlet: outlet ?? 'coast', inset, maxSourceJoinDegrees, points };
   });
+  const channel = oldRiverJunction(rivers, projectors.contiguous);
+  // Lake Seminole is both the end of the Georgia border and the start of the Apalachicola.
+  rivers.find(r => r.name === 'Apalachicola').points[0] = rivers.find(r => r.name === 'Chattahoochee').points.at(-1);
   const tidalRivers = {
     Atchafalaya: ['Atchafalaya Riv', 'Lower Atchafalaya Riv'], Columbia: ['Columbia Riv'],
     Hudson: ['Hudson Riv'], Delaware: ['Delaware Riv'], Susquehanna: ['Susquehanna Riv'],
@@ -202,8 +299,10 @@ export async function usStateRivers(projectors, coastlines) {
     assert(closest.distance < 2, `${river.name}: outlet is ${closest.distance.toFixed(3)} units from receiving water`);
     // Preserve a real confluence vertex in the receiving river as well.
     const point = closest.point.map(round);
-    if (parent) closest.points.splice(closest.index, 0, point);
-    river.points.push(point);
+    if (parent && distance(point, closest.points[closest.index - 1]) && distance(point, closest.points[closest.index])) {
+      closest.points.splice(closest.index, 0, point);
+    }
+    if (distance(end, point)) river.points.push(point);
     river.outletGap = round(closest.distance);
     river.outletPoint = point;
   }
@@ -216,15 +315,18 @@ export async function usStateRivers(projectors, coastlines) {
     return w.polygons.map(p => `<path class="reference-lake" style="${style}" data-tidal-water="${escape(w.name ?? 'Unnamed water')}" d="${p.map(r => path(r) + 'Z').join('')}"/>`);
   }).join('\n');
   const riverPaths = rivers.map(r => `<path class="reference-river" data-river="${r.name}" d="${path(r.points)}"><title>${r.name}${r.name === 'Colorado' ? ' — continues through Mexico to the Gulf of California' : ''}</title></path>`).join('\n');
+  const channelPath = `<path class="reference-river" data-channel="${channel.name}" d="${path(channel.points)}"><title>${channel.name}</title></path>`;
   const colorado = rivers.find(r => r.name === 'Colorado');
   const tip = colorado.points.at(-1), before = colorado.points.at(-2);
   const angle = Math.atan2(tip[1] - before[1], tip[0] - before[0]);
   const arrow = [-.6, .6].map(offset => [tip[0] - 3 * Math.cos(angle + offset), tip[1] - 3 * Math.sin(angle + offset)]);
   const continuation = `<path class="reference-river" data-continuation="Mexico" d="${path([arrow[0], tip, arrow[1]])}"><title>Colorado River continues through Mexico to the Gulf of California</title></path>`;
-  const svg = `${referenceStyle}<g class="reference-water" aria-hidden="true" pointer-events="none">\n${waterPaths}\n${riverPaths}\n${continuation}\n</g>`;
-  return { svg, manifest: { sources: [data.source, atchafalaya.source, tidalSource, inletSource],
-    note: 'Continuous main stems include reservoir centerlines; Census polygons retain wide tidal outlets. Columbia and Yukon begin at the Canadian border. Colorado ends at its downstream crossing into Mexico. Rivers are geographic context, not quiz targets.',
+  const svg = `${referenceStyle}<g class="reference-water" aria-hidden="true" pointer-events="none">\n${waterPaths}\n${riverPaths}\n${channelPath}\n${continuation}\n</g>`;
+  // Keep the matching state vertices when simplifying the menu thumbnails.
+  return { svg, vertices: new Set(rivers.flatMap(r => r.points)), manifest: { sources: [data.source, atchafalaya.source, tidalSource, inletSource],
+    note: 'Border reaches follow the Census state mesh, including historical bends. Other main stems include reservoir centerlines; Census polygons retain wide tidal outlets. Columbia and Yukon begin at the Canadian border. Colorado ends at its downstream crossing into Mexico. Rivers are geographic context, not quiz targets.',
     rivers: rivers.map(({ name, ids, outlet, inset, maxSourceJoinDegrees, points, outletGap, outletPoint }) => ({ name, ids, outlet, inset, maxSourceJoinDegrees, vertices: points.length, outletGap, outletPoint })),
+    channel: { ...channel, source: 'assets/maps/sources/tiger-us-rivers.geojson.gz' },
     sanFranciscoBay: { minimumChannelWidth: 1.3, passages },
     tidalWaterFeatures: waters.length } };
 }
