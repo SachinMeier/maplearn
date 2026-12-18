@@ -1,0 +1,193 @@
+name: UI screenshots
+run-name: UI screenshots for PR ${{ github.event.pull_request.number || github.ref_name }}
+
+on:
+  pull_request:
+    paths:
+      - '*.html'
+      - '*.css'
+      - '*.js'
+      - 'flashcards/**'
+      - 'assets/**'
+      - '!assets/maps/sources/**'
+      - 'data/**'
+      - 'scripts/build.mjs'
+      - 'scripts/offline-manifest.mjs'
+      - 'scripts/ui-screenshots.mjs'
+      - 'package-lock.json'
+      - '.github/workflows/ui-screenshots.yml'
+  # A bot with contents write can request a comparison for an existing PR
+  # without Actions write or a stored App secret.
+  push:
+    branches: ['screenshots/pr-*']
+
+permissions: {}
+
+concurrency:
+  group: ui-screenshots-${{ github.event.pull_request.number || github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  # Builds and runs the pull request's site, so this job has read-only access.
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      number: ${{ steps.revisions.outputs.number }}
+      base: ${{ steps.revisions.outputs.base }}
+      head: ${{ steps.revisions.outputs.head }}
+      same-repo: ${{ steps.revisions.outputs.same-repo }}
+    steps:
+      - name: Identify the two revisions
+        id: revisions
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          number=${PR:-${GITHUB_REF_NAME#screenshots/pr-}}
+          [[ "$number" =~ ^[0-9]+$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/pulls/$number" > "$RUNNER_TEMP/pr.json"
+          jq -e '.state == "open"' "$RUNNER_TEMP/pr.json" >/dev/null
+          head=$(jq -r .head.sha "$RUNNER_TEMP/pr.json")
+          # "Before" is the merge base, so later commits on the base branch
+          # do not appear as changes of the pull request.
+          base=$(gh api "repos/$GITHUB_REPOSITORY/compare/$(jq -r .base.sha "$RUNNER_TEMP/pr.json")...$head" --jq .merge_base_commit.sha)
+          [[ "$base" =~ ^[0-9a-f]{40}$ ]]
+          printf 'base=%s\nhead=%s\n' "$base" "$head" >> "$GITHUB_OUTPUT"
+          echo "number=$number" >> "$GITHUB_OUTPUT"
+          jq -r --arg repo "$GITHUB_REPOSITORY" '"same-repo=\(.head.repo.full_name == $repo)"' "$RUNNER_TEMP/pr.json" >> "$GITHUB_OUTPUT"
+      # The first checkout supplies the script and its browser driver.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ steps.revisions.outputs.base }}
+          path: before
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ steps.revisions.outputs.head }}
+          path: after
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            before/package-lock.json
+            after/package-lock.json
+      - run: npm ci --ignore-scripts
+      - name: Build the base revision
+        working-directory: before
+        run: npm ci --ignore-scripts && npm run build
+      - name: Build the head revision
+        working-directory: after
+        run: npm ci --ignore-scripts && npm run build
+      - run: npx playwright install --with-deps --only-shell chromium
+      - run: node scripts/ui-screenshots.mjs before after ui-screenshots
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        id: upload
+        with:
+          name: ui-screenshots
+          path: ui-screenshots/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Link comparison in the run summary
+        env:
+          URL: ${{ steps.upload.outputs.artifact-url }}
+          BASE: ${{ steps.revisions.outputs.base }}
+          HEAD_SHA: ${{ steps.revisions.outputs.head }}
+        run: |
+          {
+            echo "[Download UI screenshots]($URL) for $BASE → $HEAD_SHA"
+            echo
+            echo '```'
+            if [ -s ui-screenshots/changed.txt ]; then cat ui-screenshots/changed.txt; else echo 'No changed states'; fi
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  # Runs no pull request code. It stores the images in this repository and
+  # writes one comment. A pull request from a fork gets a read-only token, so
+  # the job is skipped there; the artifact stays available.
+  post:
+    needs: compare
+    if: needs.compare.outputs.same-repo == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      NUMBER: ${{ needs.compare.outputs.number }}
+      BASE: ${{ needs.compare.outputs.base }}
+      HEAD_SHA: ${{ needs.compare.outputs.head }}
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: ui-screenshots
+          path: shots
+      - name: Store the images outside the branches
+        id: store
+        working-directory: shots
+        run: |
+          # Keep only the expected PNG files.
+          find . -type f ! -regex '\./\(before\|after\)/[0-9][0-9][0-9]-[a-z0-9-]+\.png' -delete
+          mkdir -p before after
+          if ! find before after -type f | grep -q .; then
+            echo 'No changed states'
+            exit 0
+          fi
+          git init -q
+          git add before after
+          git -c user.name='github-actions[bot]' \
+              -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit -q -m "UI screenshots for PR #$NUMBER at $HEAD_SHA"
+          # One commit per PR under refs/ui-screenshots/. Each run replaces it.
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)" \
+              push -q --force "https://github.com/$GITHUB_REPOSITORY" "HEAD:refs/ui-screenshots/pr-$NUMBER"
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - name: Write the comment
+        working-directory: shots
+        env:
+          SHA: ${{ steps.store.outputs.sha }}
+        run: |
+          # This form also loads in a private repository, with the reader's session.
+          raw="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/raw/$SHA"
+          cell() { if [ -f "$1" ]; then echo "![$1]($raw/$1)"; else echo "—"; fi; }
+          {
+            echo '<!-- ui-screenshots -->'
+            echo "### UI screenshots"
+            echo
+            echo "\`${BASE:0:7}\` → \`${HEAD_SHA:0:7}\` · [run]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID)"
+            echo
+            if [ -n "$SHA" ]; then
+              echo 'Only the states that differ are shown. A map has its own rows when its files changed.'
+              echo
+              echo '| State | Before | After |'
+              echo '| --- | --- | --- |'
+              for name in $(ls before after | grep '\.png$' | sort -u); do
+                state=${name#*-}
+                state=${state%.png}
+                state=${state//-/ }
+                echo "| ${state^} | $(cell "before/$name") | $(cell "after/$name") |"
+              done
+            else
+              echo 'No state differs.'
+            fi
+          } > "$RUNNER_TEMP/comment.md"
+          cat "$RUNNER_TEMP/comment.md" >> "$GITHUB_STEP_SUMMARY"
+          # Replace the earlier comment of this workflow, if there is one.
+          comments="repos/$GITHUB_REPOSITORY/issues/$NUMBER/comments"
+          id=$(gh api --paginate "$comments" --jq '.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- ui-screenshots -->"))) | .id' | tail -n 1)
+          if [ -n "$id" ]; then
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$id" -F body=@"$RUNNER_TEMP/comment.md" --silent
+          elif [ -n "$SHA" ]; then
+            # Stay silent on a pull request that never changed the UI.
+            gh api -X POST "$comments" -F body=@"$RUNNER_TEMP/comment.md" --silent
+          fi

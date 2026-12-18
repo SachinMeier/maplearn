@@ -35,6 +35,39 @@ Playwright; the generator source and checked-in artwork are retained.
 The ordinary build copies the generated assets without launching a browser.
 Icons and the web manifest are included in the offline interface cache.
 
+## Before and after screenshots for pull requests
+
+The UI screenshots workflow runs on pull requests that change the pages, styles, scripts, assets or data of the site. It builds the merge base and the head revision. `scripts/ui-screenshots.mjs` then plays the same steps in each build and captures two groups of states:
+
+- **Fixed states:** 30 states of the home page, the setup dialogs, a World round, a Cities round and the flashcards. Some have a second capture at a phone size. A dialog state captures the dialog only. The home states capture the full page. Other states capture the viewport (1280 × 800, or 390 × 844 for a phone).
+- **Map states:** for each map whose files differ between the two builds, the start of a round (`map-ID`) and the map with all regions revealed (`map-ID-revealed`). Cities gets one state for each of World and US. A new map shows only "after". A removed map shows only "before". The script finds these maps from the file hashes in `dist/offline-catalog.json`.
+
+The script compares each state between the two builds and keeps a state only when its pixels differ. To make equal code give equal pixels:
+
+- The browser clock is frozen and reduced motion is on, so the home scene and the map do not animate.
+- `Math.random` gives each script file a fixed sequence, so the order of regions and cards is the same.
+- The service worker is blocked.
+- Chromium does not always draw the edge of a rounded or rotated element the same way. Two images are equal when at most 40 pixels differ by more than 8 of 255 levels.
+
+The workflow posts one comment on the PR with a `State | Before | After` table of the changed states. A later run replaces the comment. A PR with no changed state gets no comment. A dash in one column means that the steps could not reach the state at that revision. The run log gives the reason.
+
+- **New or changed screens:** add or update the steps in `scripts/ui-screenshots.mjs` in the same PR. Add each new state to `STATES`. A new map needs no step.
+- **Image storage:** one commit per PR at `refs/ui-screenshots/pr-NUMBER` in this repository. The ref is not a branch, so it does not appear in the branch list. Each run replaces it. To remove it, run `git push origin --delete refs/ui-screenshots/pr-NUMBER`.
+- **Permissions:** the job that builds and runs the site has read-only access. A second job, which runs no PR code, has `contents: write` and `pull-requests: write` to store the images and write the comment.
+- **Forks:** a PR from a fork gets no comment. Download the ZIP from the run page instead. The artifact is kept for 14 days.
+- **Map details:** the Map screenshots workflow is separate. It renders each changed map SVG without the site's scripts, with close views of some river areas, and uploads an artifact.
+
+To request screenshots for an existing PR, push a trusted revision that contains the workflow to a branch named `screenshots/pr-NUMBER`. For example, run `git push origin master:refs/heads/screenshots/pr-3` for PR #3. Delete the branch afterwards.
+
+To compare two checkouts locally, run `npm run build` in each, then run the following. The script needs port 41731, or the port in `SCREENSHOT_PORT`. Install the browser with `npx playwright install chromium` if required.
+
+```sh
+node scripts/ui-screenshots.mjs BEFORE_DIR AFTER_DIR test-results/ui-screenshots
+```
+
+- `SCREENSHOT_MAPS=all` captures every map. `SCREENSHOT_MAPS=europe,cities` captures the named maps.
+- `SCREENSHOT_FLOWS=game,cities` runs only the named flows of the script.
+
 ## Cities
 
 **Cities** (under Other) is played differently from the region maps. Choose
