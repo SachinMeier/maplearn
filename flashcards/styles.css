@@ -34,20 +34,34 @@ button:enabled:hover, .continent-option:hover, .search-results .active, .search-
 :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px }
 .hidden, .search-toggle, .hint { display: none }
 .home { color: var(--gold); font-size: 13px; text-decoration: none }
-h1 { text-align: center; font: 500 clamp(36px,6dvh,54px)/1 var(--serif); margin: 0 0 14px }
-h1::before, h1::after { content: '❧'; display: inline-block; color: var(--gold); font-size: .55em; vertical-align: middle; margin: 0 12px }
-h1::after { transform: scaleX(-1) }
 .header-selects, .study-tools, .stats, .score-modal-header, .actions, .score-modal-list li, .search-results li {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
 }
-.header-selects { font-size: 14px }
-.header-selects select { flex: 1; min-width: 99px; height: 40px }
+.header-selects { font-size: 14px; margin-top: 12px }
+.mode-dropdown { position: relative; flex: 1; min-width: 99px }
 .continent-dropdown { position: relative; flex: 2; min-width: 0 }
-.continent-btn { width: 100%; height: 40px; text-overflow: ellipsis; white-space: nowrap; overflow: hidden }
-.continent-btn::after { content: ' ▾'; color: var(--gold) }
+.mode-dropdown select, .continent-btn {
+  appearance: none;
+  width: 100%;
+  height: 40px;
+  padding-inline: 10px 26px;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.mode-dropdown::after, .continent-dropdown::after {
+  content: '▾';
+  position: absolute;
+  right: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--gold);
+  pointer-events: none;
+}
 .continent-panel, .search-results {
   position: absolute;
   z-index: 3;
@@ -152,13 +166,14 @@ input::placeholder { color: #bebfa9 }
 .remove-btn, .score-modal-header button { border: none; font-size: 22px; padding: 4px 10px }
 @media(max-width:768px) {
   .hint, .search-toggle { display: block }
+  /* Keep grade announcements available to screen readers. */
+  .toast.grading { opacity: 0; transition: none }
   .search-wrap { display: none }
   .search-open .search-wrap { display: block }
 }
 @media(max-height:700px) {
   .app { gap: 7px }
   .marquee { margin: 0 }
-  h1 { margin-bottom: 6px }
   .hint { display: none }
 }
 @media(prefers-reduced-motion:reduce) {
