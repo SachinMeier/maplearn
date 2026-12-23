@@ -63,18 +63,16 @@
     "gibraltar": {
       "name": "Strait of Gibraltar",
       "anchor": [
-        1746.198,
-        941.806
+        1741.918,
+        944.212
       ],
       "focusBox": [
-        1739.999,
-        935.772,
-        12,
+        1736.632,
+        937.732,
+        13.537,
         12
       ],
-      "sourceNames": [
-        "Strait of Gibraltar"
-      ],
+      "sourceNames": [],
       "artificialTarget": true,
       "schematic": false
     },
@@ -930,13 +928,13 @@
     "mediterranean": {
       "name": "Mediterranean Sea",
       "anchor": [
-        1977.377,
+        1977.378,
         967.299
       ],
       "focusBox": [
-        1743.85,
+        1746.543,
         843.843,
-        418.312,
+        415.619,
         163.836
       ],
       "sourceNames": [
