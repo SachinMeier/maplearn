@@ -43,7 +43,15 @@ function sea(code, name, names = [name], extra = {}) { specs.push({code, name, n
 // Small/nested targets are allocated first, so a click can belong to only one answer.
 sea('bering-strait','Bering Strait',[], {mask:rectangle(-170.5,65.4,-167.3,66.35), padded:true});
 sea('hormuz','Strait of Hormuz',[], {mask:shape([[55.8,26.2],[56.5,25.9],[57.1,26.3],[57.1,27.3],[55.8,27.3]]), padded:true});
-sea('gibraltar','Strait of Gibraltar',undefined,{padded:true});
+// Natural Earth's strait polygon is only coastal slivers. Its open water falls
+// under the Alboran Sea. Instead, span the strait between its classic limits:
+// Cape Trafalgar–Cape Spartel (Atlantic) and Europa Point–Punta Almina
+// (Mediterranean). Both lines start and end on coastline vertices. The rest of
+// the mask runs inland through Spain, including the Bay of Algeciras, and
+// through Morocco.
+sea('gibraltar','Strait of Gibraltar',[],{padded:true,
+  mask:shape([[-6.0368,36.1895],[-5.9272,35.7807],[-5.9,35.72],[-5.6,35.75],[-5.35,35.87],
+    [-5.31,35.895],[-5.2831,35.9117],[-5.342,36.1105],[-5.345,36.14],[-5.36,36.3],[-6,36.3]])});
 sea('malacca','Strait of Malacca');
 sea('magellan','Strait of Magellan',['Estrecho de Magellanes'],{padded:true});
 sea('james-bay','James Bay');
